@@ -1,0 +1,81 @@
+services:
+  m2k-postgres:
+    image: postgres:17-alpine
+    container_name: m2k-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: m2k_saas
+      POSTGRES_USER: m2k_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME_IN_ENV}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - m2k_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U m2k_admin -d m2k_saas"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  m2k-n8n:
+    image: n8nio/n8n:latest
+    container_name: m2k-n8n
+    restart: unless-stopped
+    ports:
+      # Loopback only: the first visitor of a fresh n8n creates the owner account.
+      - "127.0.0.1:5678:5678"
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:5678/
+      GENERIC_TIMEZONE: America/Sao_Paulo
+      TZ: America/Sao_Paulo
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - m2k_n8n_data:/home/node/.n8n
+
+  m2k-evolution:
+    image: evoapicloud/evolution-api:v2.3.7
+    container_name: m2k-evolution
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8082:8080"
+    environment:
+      - SERVER_TYPE=http
+      - SERVER_PORT=8080
+      - SERVER_URL=http://localhost:8082
+      - CORS_ORIGIN=*
+      - CORS_METHODS=POST,GET,PUT,DELETE
+      - CORS_CREDENTIALS=true
+      - AUTHENTICATION_API_KEY=${EVOLUTION_API_KEY:-CHANGE_ME_IN_ENV}
+      - DATABASE_ENABLED=true
+      - DATABASE_PROVIDER=postgresql
+      - DATABASE_CONNECTION_URI=postgresql://${POSTGRES_USER:-m2k_admin}:${POSTGRES_PASSWORD:-CHANGE_ME_IN_ENV}@m2k-postgres:5432/${POSTGRES_DB:-m2k_saas}?schema=evolution
+      - DATABASE_CONNECTION_CLIENT_NAME=evolution_exchange
+      - CACHE_REDIS_ENABLED=false
+      - CACHE_LOCAL_ENABLED=true
+      - WEBHOOK_GLOBAL_ENABLED=true
+      - WEBHOOK_GLOBAL_URL=http://m2k-n8n:5678/webhook/evolution-messages
+      - WEBHOOK_GLOBAL_WEBHOOK_BY_EVENTS=true
+      - WEBHOOK_EVENTS_MESSAGES_UPSERT=true
+    volumes:
+      - m2k_evolution_instances:/evolution/instances
+      - m2k_evolution_store:/evolution/store
+    depends_on:
+      m2k-postgres:
+        condition: service_healthy
+
+volumes:
+  m2k_postgres_data:
+    name: m2k_postgres_data
+  m2k_n8n_data:
+    name: m2k_n8n_data
+  m2k_evolution_instances:
+    name: m2k_evolution_instances
+  m2k_evolution_store:
+    name: m2k_evolution_store

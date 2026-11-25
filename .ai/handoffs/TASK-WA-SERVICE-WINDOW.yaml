@@ -1,0 +1,26 @@
+task_id: "TASK-WA-SERVICE-WINDOW"
+builder: "cursor"
+timestamp: "2026-10-28T15:10:00Z"
+git:
+  branch: "develop"
+  base_commit: "56756ab"
+  head_commit: "546b900"
+scope:
+  module: "WhatsApp"
+  controllers_touched:
+    - "Controllers/PublicWhatsAppController.cs"
+  domain_entities:
+    - "Tenant.cs"
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (WhatsAppSilenceTests 5/5)"
+qa_expectations_for_jules:
+  checks_required:
+    - "Sunday with days 1-5 returns withinServiceWindow false and a cannedReply"
+    - "Five outbound WhatsApp messages to the same phone in one minute set replyAllowed false"
+    - "Silence list still returns replyAllowed false with cannedReply null"
+    - "Prompt mentions pickup and delivery minutes only as ask-only figures"
+    - "Freight is still absent"

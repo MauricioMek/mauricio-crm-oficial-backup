@@ -1,0 +1,27 @@
+task_id: "TASK-WA-FREIGHT"
+builder: "cursor"
+timestamp: "2026-10-28T15:30:00Z"
+git:
+  branch: "develop"
+  base_commit: "c6c336f"
+  head_commit: "93f6702"
+scope:
+  module: "WhatsApp"
+  controllers_touched:
+    - "Controllers/PublicWhatsAppController.cs"
+  domain_entities:
+    - "Tenant.cs"
+    - "DeliveryDistanceCache.cs"
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (WhatsAppSilenceTests 6/6, formula only; live ViaCEP not called)"
+qa_expectations_for_jules:
+  checks_required:
+    - "3.2 km, base 5, franchise 2, price 2 yields 9.00"
+    - "Freight is null when DeliveryPricePerKm is 0"
+    - "A message asking frete without a CEP returns available false and the CEP request"
+    - "Distance cache is unique per tenant and ZIP pair"
+    - "n8n still does not read freight"

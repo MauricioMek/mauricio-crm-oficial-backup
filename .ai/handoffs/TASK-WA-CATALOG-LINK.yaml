@@ -1,0 +1,23 @@
+task_id: "TASK-WA-CATALOG-LINK"
+builder: "cursor"
+timestamp: "2026-10-30T15:50:00Z"
+git:
+  branch: "develop"
+  base_commit: "87d26b9"
+  head_commit: "b1012e2"
+scope:
+  module: "WhatsApp"
+  controllers_touched: []
+  domain_entities: []
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (WhatsAppSilenceTests 8/8)"
+qa_expectations_for_jules:
+  checks_required:
+    - "systemPrompt identifies the tenant as atendente digital da empresa"
+    - "CatalogUrl is /catalog.html?c={slug} and the same string is inside systemPrompt"
+    - "Prompt forbids closing orders in chat and requires resending the literal link on purchase intent"
+    - "n8n must still send systemPrompt to the model"

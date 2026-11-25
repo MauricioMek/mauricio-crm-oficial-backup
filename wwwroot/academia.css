@@ -1,0 +1,1301 @@
+/* ==========================================================================
+   ACADEMIA M2K NEXUS — ESTILOS OFICIAIS (LMS & PLAYER AUDIOVISUAL)
+   Identidade: Mission-Critical Titanium Emerald / Design Tokens M2K Nexus
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ESTRUTURA GERAL DA ACADEMIA
+   -------------------------------------------------------------------------- */
+.academia-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8px 12px 64px;
+  animation: academiaFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes academiaFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO & BANNER DE BOAS-VINDAS
+   -------------------------------------------------------------------------- */
+.academia-hero {
+  position: relative;
+  background: linear-gradient(135deg, rgba(18, 23, 33, 0.95) 0%, rgba(11, 14, 20, 0.98) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  border-radius: var(--radius-lg, 16px);
+  padding: 32px 36px;
+  margin-bottom: 28px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.academia-hero::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.academia-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 960px) {
+  .academia-hero-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.academia-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.academia-badge-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  width: fit-content;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34D399;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.academia-badge-lead svg {
+  width: 14px;
+  height: 14px;
+}
+
+.academia-hero-title {
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #F1F5F9;
+  line-height: 1.2;
+}
+
+.academia-hero-title span {
+  background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.academia-hero-desc {
+  font-size: 0.98rem;
+  color: #94A3B8;
+  max-width: 620px;
+  line-height: 1.6;
+}
+
+/* Card de Progresso do Aluno */
+.academia-progress-card {
+  background: rgba(15, 20, 29, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md, 12px);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  backdrop-filter: blur(12px);
+}
+
+.academia-prog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.academia-prog-label {
+  font-size: 0.82rem;
+  color: #94A3B8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.academia-prog-value {
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #34D399;
+}
+
+.academia-prog-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.academia-prog-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #10B981 0%, #34D399 100%);
+  border-radius: 9999px;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+}
+
+.academia-prog-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #64748B;
+}
+
+.academia-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.academia-resume-btn:hover {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #10B981;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   3. BARRA DE FILTROS E ABAS DE MÓDULOS
+   -------------------------------------------------------------------------- */
+.academia-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.academia-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.academia-search-box {
+  position: relative;
+  flex: 1;
+  min-width: 260px;
+  max-width: 440px;
+}
+
+.academia-search-box input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border-radius: 10px;
+  background: #121721;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #F1F5F9;
+  font-size: 0.88rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.academia-search-box input:focus {
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.academia-search-box svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748B;
+  pointer-events: none;
+}
+
+.academia-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.academia-filter-chip {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #121721;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94A3B8;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.academia-filter-chip:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #F1F5F9;
+}
+
+.academia-filter-chip.active {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #34D399;
+  font-weight: 600;
+}
+
+/* Abas de Módulos */
+.academia-module-tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.academia-module-tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.academia-module-tabs::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+.academia-mod-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #121721;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94A3B8;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.academia-mod-tab:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #F1F5F9;
+}
+
+.academia-mod-tab.active {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: #10B981;
+  color: #34D399;
+}
+
+.academia-mod-tab-badge {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #94A3B8;
+}
+
+.academia-mod-tab.active .academia-mod-tab-badge {
+  background: rgba(16, 185, 129, 0.25);
+  color: #34D399;
+}
+
+/* --------------------------------------------------------------------------
+   4. SEÇÃO DO MÓDULO & GRADE DE AULAS
+   -------------------------------------------------------------------------- */
+.academia-section-block {
+  margin-bottom: 36px;
+}
+
+.academia-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.academia-sec-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.academia-sec-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #10B981;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.academia-sec-title {
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #F1F5F9;
+}
+
+.academia-sec-stats {
+  font-size: 0.82rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.academia-lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   5. CARDS DE AULA INDIVIDUAIS
+   -------------------------------------------------------------------------- */
+.academia-lesson-card {
+  position: relative;
+  background: #121721;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.academia-lesson-card:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.6);
+}
+
+.academia-lesson-card.is-completed {
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+/* Thumbnail Visual da Aula */
+.academia-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0B0E14;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.academia-thumb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.12), transparent 70%),
+              linear-gradient(180deg, rgba(18, 23, 33, 0.6) 0%, rgba(11, 14, 20, 0.95) 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+}
+
+.academia-thumb-screen-mock {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0F141D;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.academia-mock-header {
+  height: 16px;
+  background: #18202F;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 4px;
+}
+
+.academia-mock-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.academia-mock-body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.academia-mock-line {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.academia-mock-line.accent {
+  width: 40%;
+  background: rgba(16, 185, 129, 0.4);
+}
+
+.academia-thumb-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.85);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.5);
+  transition: all 0.25s ease;
+  z-index: 2;
+}
+
+.academia-lesson-card:hover .academia-thumb-play {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: #10B981;
+}
+
+.academia-thumb-duration {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #F1F5F9;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+  z-index: 2;
+  backdrop-filter: blur(4px);
+}
+
+.academia-thumb-status {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 2;
+  backdrop-filter: blur(4px);
+}
+
+.academia-thumb-status.completed {
+  background: rgba(16, 185, 129, 0.9);
+  color: #064E3B;
+  font-weight: 800;
+}
+
+.academia-thumb-status.pending {
+  background: rgba(0, 0, 0, 0.65);
+  color: #94A3B8;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Conteúdo do Card */
+.academia-card-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.academia-card-tag {
+  font-size: 0.74rem;
+  color: #10B981;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.academia-card-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #F1F5F9;
+  line-height: 1.35;
+}
+
+.academia-card-desc {
+  font-size: 0.83rem;
+  color: #94A3B8;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.academia-card-footer {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.academia-card-action {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #34D399;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.academia-card-action svg {
+  transition: transform 0.2s ease;
+}
+
+.academia-lesson-card:hover .academia-card-action svg {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   6. TELA DE REPRODUÇÃO DA AULA (LESSON ROOM & PLAYER)
+   -------------------------------------------------------------------------- */
+.academia-room {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.academia-room-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.academia-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #121721;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94A3B8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.academia-back-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #F1F5F9;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.academia-room-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.academia-toggle-done-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.academia-toggle-done-btn.is-completed {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #34D399;
+}
+
+.academia-toggle-done-btn.is-completed:hover {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #10B981;
+}
+
+.academia-toggle-done-btn:not(.is-completed) {
+  background: #18202F;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #94A3B8;
+}
+
+.academia-toggle-done-btn:not(.is-completed):hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F1F5F9;
+}
+
+/* Grid Principal da Aula */
+.academia-room-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .academia-room-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. PLAYER AUDIOVISUAL & SIMULADOR EM TELA REAL
+   -------------------------------------------------------------------------- */
+.academia-player-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.academia-player-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 14px;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  overflow: hidden;
+  box-shadow: 0 16px 48px -12px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Moldura e Janela Real do Sistema */
+.academia-sim-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #0B0E14;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.academia-sim-window-bar {
+  height: 30px;
+  background: #121721;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  color: #64748B;
+  font-family: var(--font-mono, monospace);
+}
+
+.academia-sim-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.academia-sim-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.academia-sim-dot.red { background: #EF4444; }
+.academia-sim-dot.yellow { background: #F59E0B; }
+.academia-sim-dot.green { background: #10B981; }
+
+.academia-sim-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: calc(100% - 30px);
+  background: #0B0E14;
+  overflow: hidden;
+}
+
+/* Cursor do Mouse Virtual */
+.academia-sim-cursor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 100;
+  transition: transform 0.08s linear;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
+
+.academia-sim-cursor svg {
+  width: 100%;
+  height: 100%;
+  fill: #FFFFFF;
+  stroke: #000000;
+  stroke-width: 1.2px;
+}
+
+.academia-sim-ripple {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #34D399;
+  background: rgba(16, 185, 129, 0.35);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripplePop 0.45s ease-out forwards;
+  z-index: 99;
+}
+
+@keyframes ripplePop {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   7.1. INDICADOR DE ETAPAS VISUAL NO PLAYER
+   -------------------------------------------------------------------------- */
+.academia-step-banner {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  height: 38px;
+  background: rgba(14, 18, 27, 0.9);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  z-index: 85;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  animation: bannerFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes bannerFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.academia-step-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.academia-step-tag {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34D399;
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.academia-step-title-text {
+  color: #F1F5F9;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.academia-step-progress-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.academia-step-pill {
+  width: 18px;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: all 0.3s ease;
+}
+
+.academia-step-pill.completed {
+  background: #10B981;
+}
+
+.academia-step-pill.active {
+  background: #34D399;
+  width: 26px;
+  box-shadow: 0 0 8px #34D399;
+}
+
+/* --------------------------------------------------------------------------
+   7.2. SMART ZOOM E NOVO SISTEMA DE MARCAÇÕES VISUAIS ELEGANTE
+   -------------------------------------------------------------------------- */
+.academia-zoom-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-origin: 50% 50%;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Fundo escurecido suave e focal (Backdrop Dimmer) */
+.academia-focus-dimmer {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 14, 20, 0.45);
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.academia-focus-dimmer.active {
+  opacity: 1;
+}
+
+/* Anel de foco pulsante sutil (Pulsing Halo Ring) - Adeus Quadrado Verde Grosseiro */
+.academia-halo-ring {
+  position: absolute;
+  border: 2px solid #10B981;
+  border-radius: 10px;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22), 0 0 24px rgba(16, 185, 129, 0.45);
+  pointer-events: none;
+  z-index: 80;
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: haloPulse 2.2s infinite ease-in-out;
+}
+
+@keyframes haloPulse {
+  0% {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2), 0 0 16px rgba(16, 185, 129, 0.3);
+    border-color: #10B981;
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.35), 0 0 28px rgba(16, 185, 129, 0.65);
+    border-color: #34D399;
+  }
+  100% {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2), 0 0 16px rgba(16, 185, 129, 0.3);
+    border-color: #10B981;
+  }
+}
+
+/* Seta Indicadora Direcional Animada */
+.academia-pointer-arrow {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  color: #34D399;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
+  pointer-events: none;
+  z-index: 82;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: arrowFloat 1.8s infinite ease-in-out;
+}
+
+@keyframes arrowFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+
+/* Cartão Explicativo Flutuante (Action Tooltip / Badge) */
+.academia-action-badge {
+  position: absolute;
+  background: rgba(18, 24, 34, 0.95);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 280px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 12px rgba(16, 185, 129, 0.2);
+  pointer-events: none;
+  z-index: 83;
+  backdrop-filter: blur(8px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.academia-action-badge-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.academia-action-badge-step {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #34D399;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.academia-action-badge-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #F1F5F9;
+  line-height: 1.25;
+}
+
+.academia-action-badge-desc {
+  font-size: 0.73rem;
+  color: #94A3B8;
+  line-height: 1.35;
+}
+
+/* Legendas Flutuantes (Closed Captions) Refinadas */
+.academia-player-captions {
+  position: absolute;
+  bottom: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 82%;
+  text-align: center;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: rgba(10, 14, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F1F5F9;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  backdrop-filter: blur(10px);
+  z-index: 90;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Barra de Controles do Player */
+.academia-player-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 20, 0.95) 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 14px;
+  z-index: 95;
+}
+
+.academia-ctrl-btn {
+  background: transparent;
+  border: none;
+  color: #CBD5E1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.academia-ctrl-btn:hover {
+  color: #10B981;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.academia-ctrl-btn.active {
+  color: #34D399;
+}
+
+.academia-timeline {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.academia-timeline-bar {
+  height: 100%;
+  width: 0%;
+  background: #10B981;
+  border-radius: 9999px;
+  box-shadow: 0 0 8px #10B981;
+  transition: width 0.1s linear;
+}
+
+.academia-time-display {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  color: #94A3B8;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   8. CONTEÚDO DIDÁTICO E GUIA PASSO A PASSO
+   -------------------------------------------------------------------------- */
+.academia-lesson-details {
+  background: #121721;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.academia-details-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.academia-details-title {
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #F1F5F9;
+}
+
+.academia-details-desc {
+  font-size: 0.92rem;
+  color: #94A3B8;
+  line-height: 1.6;
+}
+
+/* Passos Práticos Numerados */
+.academia-steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.academia-step-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  align-items: flex-start;
+}
+
+.academia-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34D399;
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.academia-step-text {
+  font-size: 0.88rem;
+  color: #E2E8F0;
+  line-height: 1.5;
+}
+
+.academia-step-text strong {
+  color: #34D399;
+}
+
+/* Caixa de Dica de Ouro */
+.academia-tip-box {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: #E2E8F0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.academia-tip-box svg {
+  color: #34D399;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Navegação Entre Aulas (Anterior / Próxima) */
+.academia-nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   9. SIDEBAR / PLAYLIST DO MÓDULO
+   -------------------------------------------------------------------------- */
+.academia-playlist-card {
+  background: #121721;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.academia-playlist-head {
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.academia-playlist-title {
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #F1F5F9;
+}
+
+.academia-playlist-prog {
+  font-size: 0.78rem;
+  color: #94A3B8;
+}
+
+.academia-playlist-items {
+  display: flex;
+  flex-direction: column;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.academia-playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.academia-playlist-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.academia-playlist-item.active {
+  background: rgba(16, 185, 129, 0.12);
+  border-left: 3px solid #10B981;
+}
+
+.academia-pl-status-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.74rem;
+}
+
+.academia-pl-status-icon.done {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34D399;
+}
+
+.academia-pl-status-icon.pending {
+  background: rgba(255, 255, 255, 0.06);
+  color: #64748B;
+}
+
+.academia-pl-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.academia-pl-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #E2E8F0;
+}
+
+.academia-playlist-item.active .academia-pl-title {
+  color: #34D399;
+}
+
+.academia-pl-meta {
+  font-size: 0.72rem;
+  color: #64748B;
+}

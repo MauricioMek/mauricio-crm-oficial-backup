@@ -1,0 +1,21 @@
+task: TASK-CATALOG-SERVICES-UI
+agent: claude (builder)
+date: 2026-11-04
+summary: Catalogo publico com fluxo proprio para servicos (agendamento) em vez de entrega/frete. Somente front; o backend e feito em paralelo pelo usuario.
+files: [wwwroot/catalog.js, wwwroot/catalog.css, wwwroot/catalog.html, wwwroot/index.html (cache-bust)]
+contract_used (API publica, GET /api/public/catalog/{id}, por produto):
+  - type: 0 produto, 1 servico, 2 assinatura (ausente = produto, compat com API antiga)
+  - estimatedDurationMinutes, preparationNotes, serviceModalities: ["presencial","online","domicilio"]
+contract_used (POST /api/public/catalog/order, campos novos): scheduledDate, scheduledTimeSlot, serviceModality.
+  Tambem continua enviando preferredDate/preferredTimeSlot com os mesmos valores (compat com backend antigo).
+ui:
+  - Card de servico: badge "⏱️ 45 min / 1h / 1h30", botao "Agendar" (abre os detalhes) e selo "✓ Solicitado" (produtos seguem com "+ X no pedido").
+  - Detalhes do servico: orientacoes/requisitos previos (caixa destacada), seletor de modalidade (Presencial na unidade / Online por video / Domiciliar), botao "Solicitar agendamento".
+  - Finalizar: carrinho so de servicos troca "Como prefere receber?" por "Quando voce prefere ser atendido?" (modalidade, data a partir de hoje, turno, horario preferencial),
+    local da clinica com links Google Maps e Waze (presencial), aviso de videochamada (online) ou endereco do atendimento (domicilio, vai nas observacoes do pedido).
+  - Frete so aparece para produtos fisicos. Carrinho misto mostra os dois blocos. Pagamento "Pagar no atendimento" (oculto no online).
+  - Cabecalho: subtitulo "Agendamento de serviços" e chip "Atendimento com agendamento"; "Retirada" so se a loja vende produto.
+verified: navegador (5298) com a API simulada por uma pagina temporaria (removida), sem gravar nada no banco:
+  servico presencial e online, domiciliar sem frete (endereco nas notas), carrinho misto com entrega + servico domiciliar (frete R$ 21), data obrigatoria. Frontend 113/113.
+pending_backend (do usuario): endpoint publico devolver type/preparationNotes/serviceModalities e aceitar scheduledDate/scheduledTimeSlot/serviceModality (ja visto no working tree).
+not_done: orientacoes/modalidade por item nao sao enviadas por linha (o pedido leva uma modalidade so, a comum aos servicos do carrinho).

@@ -1,0 +1,20 @@
+task: TASK-WHATSAPP-AI-TEST-MODE-DONE
+title: "Modo de Teste (Homologação) da IA no WhatsApp"
+date: 2026-11-06
+author: claude
+source_task: TASK-WHATSAPP-AI-WHITELIST-TEST-MODE
+status: done
+
+delivered:
+  backend:
+    - "Tenant.WhatsappAiTestMode (default false) e WhatsappAiTestNumbers (até 10 números nacionais normalizados); migration 20261106150000_AddWhatsappAiTestMode + snapshot"
+    - "WhatsAppIgnoredNumbers.ShouldSilence(..., testMode, testNumbers): com o modo ligado só números autorizados passam; lista de silêncio e IA desligada continuam vencendo"
+    - "GetWhatsAppAssistantContext (ReplyAllowed=false), CheckWhatsAppIgnored e ProcessWhatsAppInbound (IsIgnored=true, mensagem continua no histórico) usam a trava"
+    - "Perfil do assistente (GET/PUT /api/crm/whatsapp/assistant-profile): settings.aiTestMode e settings.aiTestNumbers; null = não mexe; ligar exige ao menos 1 número válido; vale para todos os planos"
+  frontend: "Card 'Modo de Teste da IA (Homologação)' em /app/attendance e na gaveta do WhatsApp (selo Segurança, switch, número, aviso 'Modo Teste Ativo: a IA não responderá clientes reais')"
+  tests: "WhatsAppAiTestModeTests (9) e ai-test-mode.test.js"
+
+notes:
+  - "Migration aplicada ao banco de dev por SQL equivalente (dotnet ef bloqueado pelo build com o 5298 rodando); histórico __EFMigrationsHistory já registrado."
+  - "O fluxo n8n precisa perguntar /ignored ou assistant-context antes de responder para a trava valer; nada muda no n8n."
+  - "Verificado no navegador (instância temporária 5299): ligar/desligar e salvar o número; dados de teste removidos."

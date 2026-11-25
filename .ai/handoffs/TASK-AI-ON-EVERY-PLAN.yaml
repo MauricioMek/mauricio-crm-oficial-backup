@@ -1,0 +1,37 @@
+task_id: "AI-ON-EVERY-PLAN"
+builder: "cursor"
+timestamp: "2026-10-27T15:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "aa5c3ab"
+  head_commit: "cc8d9a8"
+scope:
+  module: "AiAndPlans"
+  controllers_touched: []
+  domain_entities:
+    - "PlanCatalog.cs"
+    - "Tenant.cs"
+  assets_touched:
+    - "src/M2K.Domain/Common/PlanCatalog.cs"
+    - "src/M2K.Infrastructure/Migrations/20261027140000_AiModuleOnEveryPlan.cs"
+    - "src/M2K.Infrastructure/Ai/CrmAiService.cs"
+    - "src/M2K.Application/Features/Ai/Commands/GenerateReplySuggestion/GenerateReplySuggestionCommand.cs"
+changes:
+  - "PlanModule.Ai is included in Basic, Professional and Custom defaults. Master stays PlanModule.All."
+  - "Migration 20261027140000 ORs bit 32 into tenants.EnabledModules and sets the column default to 35 (CoreCrm|Scheduling|Ai)."
+  - "Demo seeder enables Ai on existing demo tenants."
+  - "Suggest-reply templates in CrmAiService are Portuguese (Brazil) for friendly, concise and professional tones. This screen is still a fixed template, not an OpenAI call."
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS: PlanAndModuleTests 6/6 and AiDomainTests SuggestReply after the Portuguese templates."
+  smoke_test: "PARTIAL: live tenants already updated in Postgres (clinica-vida-saude EnabledModules 751). API process was not restarted, so the Portuguese templates are not in the running process yet."
+open_items:
+  - "Restart the API so CrmAiService returns Portuguese."
+  - "Suggest-reply is not gpt-4o-mini. The WhatsApp chatbot path in n8n is the OpenAI path and still needs OPENAI_API_KEY."
+qa_expectations_for_jules:
+  checks_required:
+    - "A Professional tenant can call POST /api/crm/ai/suggest-reply without 403."
+    - "The suggested reply is in Portuguese for tones professional, friendly and concise."
+    - "Migration applies on a database that still has EnabledModules without bit 32."

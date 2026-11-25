@@ -1,0 +1,43 @@
+task_id: "TASK-CATALOG-STRICT-FUNNELS-001"
+builder: "codex"
+timestamp: "2026-11-11T14:07:54Z"
+git:
+  branch: "develop"
+  base_commit: "8a3f735d12142cf4ff259d1337a302b7c3165bfb"
+  head_commit: "c50bd95094e49ec873d3235964ac593ae39dfbb4"
+  hotfix_commit: "cf1f40b"
+scope:
+  module: "PublicCatalogAndOrders"
+  controllers_touched: []
+  domain_entities: []
+  application_files:
+    - "src/M2K.Application/Features/Catalog/Public/SubmitCatalogOrder/SubmitCatalogOrderCommand.cs"
+    - "src/M2K.Application/Features/Orders/GetOrdersQuery.cs"
+  frontend_files:
+    - "wwwroot/catalog.html"
+    - "wwwroot/catalog.js"
+    - "wwwroot/catalog.css"
+behavior:
+  - "Rejects a payload containing both Product and Service items with a validation_error."
+  - "Requires date and time for service-only orders, stores ScheduledAt, creates a CalendarEvent and charges no physical freight."
+  - "Excludes service orders from the operational order belt; physical orders never create CalendarEvents."
+  - "Displays separate service/product catalog funnels with independent bags and context-specific checkout actions."
+  - "Preserves /d/{code} and /c/{slug}/{code} personal-link parsing."
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS - dotnet build M2K n8n Saas.sln --no-restore (0 warnings, 0 errors)"
+  backend_tests: "PASS - 287/287"
+  frontend_tests: "PASS - 210/210"
+  syntax_check: "PASS - node --check wwwroot/catalog.js"
+qa_expectations_for_jules:
+  checks_required:
+    - "Exercise a mixed catalog through POST /api/public/catalog/order and confirm HTTP 400 with the friendly split-flow message."
+    - "Book two services with durations and confirm a single contiguous CalendarEvent with their summed duration."
+    - "Confirm service cards appear only in Agenda ao Vivo and delivery/pickup cards only in Esteira de Pedidos."
+    - "Smoke-test both /c/{slug} and /d/{code} on mobile and desktop with a tenant that sells both item types."
+  invariants:
+    - "Tenant filters remain unchanged; public product lookup is explicitly constrained by TenantId."
+    - "No Meta Cloud API component was modified."
+    - "No database migration is required."

@@ -1,0 +1,19 @@
+task: TASK-CATALOG-THEME-AND-BUTTON-CONTRAST-DONE
+title: "Catálogo sem seletor de tema, cor da marca aplicada e botões legíveis no tema claro"
+date: 2026-11-06
+author: claude
+source_task: TASK-CATALOG-THEME-AND-BUTTON-CONTRAST
+status: done
+
+delivered:
+  - "Configurações da empresa: seletor 'Tema do catálogo' removido (modal de perfil do HEAD e página de perfil em andamento); o front não envia mais catalogThemeMode; fica só 'Cor do catálogo' com prévia em tempo real sobre fundo claro fixo e rótulo calculado (--on-pv)"
+  - "catalog.css: --on-brand; .pcc-book, .pcc-quick, .pcc-count, .btn-ink e .cat-dot usam background var(--brand) e color var(--on-brand); .cat-tab.active com border-bottom e cor da marca; .cat-header já usa border-top 4px var(--brand) e não há vermelho fixo"
+  - "catalog.js: --tab-brand-mix escurece só o TEXTO da aba ativa quando a cor da marca é muito clara (luminância > 0.45); a borda segue a cor exata"
+  - "app.css (tema claro): .btn-secondary, .ord-btn, .btn-ghost, .cal-btn, .cus-btn, .vit-btn e .calendar-view-btn com #0f172a sobre #ffffff e borda var(--line-hover); svg[fill=none] herda currentColor; abas e chips em #334155 com acento escuro; .ord-btn.is-on em verde legível"
+  - "catalog-theme-contrast.test.js (novo) e public-catalog.test.js atualizado"
+
+notes:
+  - "O backend continua aceitando catalogThemeMode (opcional, ignorado pelo catálogo, que é sempre claro); só o front parou de enviar."
+  - "Desvio: color da aba ativa é color-mix(brand, ink) com mistura 100% por padrão (= var(--brand)); só marcas claras ganham texto mais escuro, para não sumir no bege."
+  - "A página de perfil reescrita por outro agente (.pf-*) segue sem commit; a remoção do seletor já está nela e também no modal do HEAD, então os dois commits convergem."
+  - "ai-test-mode.test.js do working tree está desalinhado com a reescrita do card de teste por outro agente (não é desta tarefa)."

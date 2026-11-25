@@ -1,0 +1,34 @@
+task: TASK-WA-SILENCE-LIST
+agent: claude (builder)
+date: 2026-10-27
+summary: >
+  Lista de exclusao do chatbot WhatsApp ("Pausar IA para Contatos Especificos"): numeros que nunca recebem
+  resposta automatica da IA. A UI fica DENTRO do drawer do botao flutuante do WhatsApp (aba WhatsApp), conforme
+  pedido do usuario; nenhum outro local.
+backend:
+  - Tenant.WhatsappIgnoredNumbers (varchar 4000, numeros nacionais separados por virgula) + migration
+    20261027120000_TenantWhatsappIgnoredNumbers + snapshot. Aplicada no banco local (testada).
+  - GET/PUT /api/crm/whatsapp/ignored-numbers (RequirePermission Communication Read/Write). PUT valida cada
+    numero (DDD+numero, aceita 55 e formatacao), deduplica por DDD+ultimos 8 digitos, maximo 200, devolve lista normalizada.
+  - POST /api/public/webhooks/whatsapp/ignored {tenantId|instance, phone} => {ignored:bool}; mesmo segredo opcional
+    WhatsApp:IngressSecret. Usado pelo n8n ANTES de chamar a IA.
+  - Inbound (/api/public/webhooks/whatsapp) continua gravando historico no CRM e agora devolve isIgnored e
+    automationAllowed=false para numeros listados. Refactor: WhatsAppTenantResolver compartilhado (tenantId ou instancia m2k-{slug}).
+n8n (docs/n8n/workflow-whatsapp-lead.json, preservando a resposta com OpenAI adicionada em 24a041b):
+  - Novos nos apos "Mapear Mensagem": "Verificar excecoes (lista de silencio)" -> "IA liberada?" ->
+    (sim) "Restaurar mensagem" -> fluxo existente (audio/IA/Enviar ao M2K/Responder no WhatsApp);
+    (nao) "Registrar sem IA (numero excluido)" => so historico no CRM, sem OpenAI e sem sendText.
+  - Fail-safe: se a verificacao falhar, a execucao para (bot em silencio na duvida).
+frontend:
+  - wwwroot/app.js/app.css: secao no drawer (textarea + "Salvar Lista de Excecoes"), carrega do servidor ao abrir,
+    cache localStorage m2k_wa_ignored_numbers_{tenantId}, mostra erro de numero invalido.
+verified_in_browser (localhost:5299, instancia temporaria, Chrome pane):
+  - secao aparece no hub; numero invalido ("123") mostra erro; validos salvam e sao normalizados/formatados;
+    persiste ao recarregar; QR ao vivo aparece quando desconectado.
+verified_api: numero listado => ignored=true em formatos 55/sem55/formatado/sem 9o digito; desconhecido => false;
+  inbound: listado => automationAllowed=false, desconhecido => true.
+not_tested:
+  - Teste manual real no WhatsApp/n8n (Evolution + OpenAI) nao feito; o workflow JSON so foi validado como JSON.
+  - O plano pedia teste unitario (IsIgnored=true); NAO criado por orientacao do usuario (Jules faz QA).
+required: reiniciar o backend na 5298 (migration + endpoints novos); reimportar o workflow no n8n.
+cleanup: lista de teste esvaziada; lead "Teste Silencio" (11955554444) ficou no banco local.

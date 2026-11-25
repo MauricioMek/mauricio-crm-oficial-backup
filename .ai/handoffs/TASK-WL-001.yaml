@@ -1,0 +1,43 @@
+task_id: "TASK-WL-001"
+builder: "claude"
+timestamp: "2026-10-08T16:30:00Z"
+git:
+  branch: "agent/claude"
+  base_commit: "9e7c93f"
+  head_commit: "481ec4f"
+scope:
+  module: "WhiteLabel_SuperAdmin"
+  controllers_touched:
+    - "Controllers/AuthController.cs (register removed, login rate-limited)"
+    - "Controllers/Admin/AdminTenantController.cs (new)"
+  domain_entities:
+    - "Tenant.cs (PrimaryColorHex, SecondaryColorHex, LogoUrl)"
+  other:
+    - "Program.cs (SuperAdmin seed from env, rate limiter 'login', dev seed removed)"
+    - "Migrations/20261008155942_TenantBranding"
+    - "wwwroot/tokens.css (new), app.css, index.html, app.js"
+assessment:
+  declared_risk: "HIGH" # auth surface + platform-admin endpoints
+  suggested_qa_level: 3
+builder_validation:
+  build: "PASS (dotnet build, 0 errors; Release for tests project too)"
+  smoke_test: "PASS (unit: SuperAdminSeeder + TenantAdminService + AuthServiceTests = 6/6; node: frontend-auth-shell 14/14)"
+  not_run:
+    - "M2K.IntegrationTests (forbidden for Builder); Register_* tests replaced by Register_PublicEndpoint_IsRemoved"
+    - "Manual browser check of FOUC/theme switch (dev server was running and locked bin/)"
+  known_preexisting_failure: "tests/frontend/crm-shell-navigation.test.js 'API REAL CONECTADA' (fails on baseline too)"
+notes:
+  config: "Set SUPERADMIN_EMAIL and SUPERADMIN_PASSWORD (>=12 chars) in env/.env; seed is skipped with a warning if absent/weak. Optional Auth:LoginRateLimitPerMinute (default 10/IP)."
+  behavior_changes:
+    - "Dev user dr.alpha@clinica.com is no longer seeded outside the Testing factory."
+    - "New tenant owner gets TenantAccessRole.Admin (same as old register)."
+    - "ActiveTenantDto gained optional Branding; login/me return branding.primaryColorHex."
+qa_expectations_for_jules:
+  checks_required:
+    - "POST /api/auth/register returns 404/405"
+    - "/api/admin/* returns 401 anonymous and 403 for tenant Admin/Owner; only platform_admin claim passes"
+    - "GET /api/tenant/branding only returns the caller's active tenant (no tenantId param)"
+    - "Branding PUT rejects non-#RRGGBB colors and non-http(s) logo URLs (CSS/URL injection)"
+    - "Login rate limit (429 after 10/min/IP) and timing parity for unknown e-mail"
+    - "Seed idempotency and weak-password skip"
+    - "Frontend: localStorage m2k_brand_color is validated before use; no flash on F5"

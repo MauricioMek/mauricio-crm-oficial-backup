@@ -1,0 +1,39 @@
+task_id: "EVOLUTION-WHATSAPP"
+builder: "cursor"
+timestamp: "2026-10-14T16:00:00Z"
+git:
+  branch: "agent/antigravity"
+  base_commit: "c3d3999"
+  head_commit: "76b1a1d"
+scope:
+  module: "InfraEvolutionWhatsApp"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "docker-compose.yml"
+    - "docs/evolution/setup-instance.ps1"
+    - "docs/n8n/workflow-whatsapp-lead.json"
+    - "docs/test credentials.txt"
+changes:
+  - "docker-compose: m2k-evolution (evoapicloud/evolution-api:v2.3.7, host port 8082, Postgres schema evolution, volumes m2k_evolution_instances and m2k_evolution_store)."
+  - "Cache local only: CACHE_REDIS_ENABLED=false and CACHE_LOCAL_ENABLED=true so the API does not loop on redis disconnected."
+  - "Global webhook: http://m2k-n8n:5678/webhook/evolution-messages for MESSAGES_UPSERT."
+  - "setup-instance.ps1 creates instance m2k-clinica (or -InstanceName) and writes a QR HTML/base64 file."
+  - "workflow-whatsapp-lead.json: webhook evolution-messages, drop fromMe and groups, map phone/pushName/text, POST http://host.docker.internal:5298/api/public/leads with source WhatsApp. TENANT_ID must be replaced before activation."
+  - "Credentials file: Evolution URL http://localhost:8082 and apikey header."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: container recreated; GET http://localhost:8082/ returned status 200, version 2.3.7, message Welcome to the Evolution API. Logs show LocalCache initialized and no redis disconnected."
+  smoke_test: "PASS: dotnet test M2K.UnitTests 114/114; node --test tests/frontend/*.test.js 76/76. QR pairing and a live WhatsApp message were not executed."
+open_items:
+  - "Image is evoapicloud/evolution-api:v2.3.7 because atendai/evolution-api:v2.1.2 is no longer on Docker Hub."
+  - "Workflow ships with TENANT_ID 00000000-0000-0000-0000-000000000000 and throws until a real tenant GUID is set."
+  - "WhatsApp session is not connected until setup-instance.ps1 is run and the QR is scanned."
+  - "docs/test credentials.txt is tracked and now also contains the local Evolution API key."
+qa_expectations_for_jules:
+  checks_required:
+    - "GET http://localhost:8082/ with header apikey returns 200 and logs do not contain redis disconnected."
+    - "After the workflow TENANT_ID is a real tenant and the workflow is active, a messages.upsert payload with fromMe false and a direct remoteJid creates a Lead with Source WhatsApp via POST /api/public/leads."
+    - "Payloads with fromMe true or remoteJid ending in @g.us do not create a lead."

@@ -1,0 +1,24 @@
+task_id: "TENANT-THEME-MODE"
+builder: "codex"
+timestamp: "2026-10-08T20:50:00Z"
+git:
+  branch: "agent/codex"
+  base_commit: "0ec3227"
+  head_commit: "see branch tip"
+scope:
+  module: "TenantBrandingAndAdminPortal"
+  controllers_touched: []
+  domain_entities:
+    - "Tenant.cs"
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS: dotnet build M2K n8n Saas.sln; 0 errors, 0 warnings"
+  smoke_test: "NOT RUN: user explicitly requested build-only validation"
+qa_expectations_for_jules:
+  checks_required:
+    - "Verify ThemeMode rejects values other than dark/light on creation and update."
+    - "Verify platform admin always retains dark/#10b981 while tenant previews are edited."
+    - "Verify dark/light card and table contrast in tenant CRM and OTP flow in /admin."
+    - "Apply TenantThemeMode migration in staging before deployment."

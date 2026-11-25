@@ -1,0 +1,36 @@
+task_id: "M2K-CASH-REGISTER"
+builder: "antigravity"
+timestamp: "2026-11-11T13:27:00Z"
+git:
+  branch: "agent/antigravity"
+  base_commit: "eec3f28"
+scope:
+  module: "DailyCashRegister"
+  controllers_touched:
+    - "Controllers/Crm/CashController.cs"
+  domain_entities:
+    - "CustomerOrder.cs"
+  application_features:
+    - "src/M2K.Application/Features/Cash/CashDtos.cs"
+    - "src/M2K.Application/Features/Cash/GetDailyCashQuery.cs"
+    - "src/M2K.Application/Features/Cash/PayCashOrderCommand.cs"
+    - "src/M2K.Application/Features/Cash/ChangeCashOrderPaymentMethodCommand.cs"
+    - "src/M2K.Application/Features/Cash/AdjustCashOrderValueCommand.cs"
+    - "src/M2K.Application/Features/Cash/MarkAllCashOrdersPaidCommand.cs"
+  frontend_touched:
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS (dotnet build successful)"
+  unit_tests: "PASS (292/292 tests green in M2K.UnitTests)"
+  frontend_tests: "PASS (221/221 tests green across 58 suites)"
+  smoke_test: "PASS (Daily cash totals calculation, payment mutation, adjust amount, bulk settle, route /app/cash verified)"
+qa_expectations_for_jules:
+  checks_required:
+    - "Verify timezone mapping (America/Sao_Paulo UTC-3 shift bounds)"
+    - "Verify payment status transitions (Pending -> Paid)"
+    - "Verify adjust order with audit note and zero/negative total prevention"
+    - "Verify tenant isolation on cash endpoints"

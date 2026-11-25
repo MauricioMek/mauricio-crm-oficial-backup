@@ -1,0 +1,24 @@
+task_id: "CATALOG-HARDENING-E2E"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-19T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "89c61dc"
+  head_commit: "uncommitted"
+status: "NOT COMMITTED - the public catalog feature (controller, Features/Catalog, migration TenantWhatsappNumber, wwwroot/catalog.*, tests) was already untracked work-in-progress, and app.js/index.html carry unrelated in-progress edits (products CRUD, SPA /c/:slug mount, ProfilePrefs changes). Committing would bundle that unreviewed work."
+changes:
+  - "SubmitCatalogOrderCommandValidator: customer phone must be a Brazilian number (DDD + 10-11 digits, optional 55). Found by E2E: POST /api/public/catalog/order accepted phone '123'."
+  - "tests/M2K.UnitTests/Features/Catalog/CatalogOrderValidatorTests.cs: 7 cases."
+  - "wwwroot/catalog.js: catalog data (product name/description/category, company name, logo URL, slug) is now escaped/validated before innerHTML (stored XSS on a public page); only http(s) logos; hex color validated; sheet closes with Escape/backdrop."
+  - "tests/frontend/public-catalog.test.js: add-button assertion aligned to '+ Adicionar'; 3 hardening tests."
+  - "tests/e2e/catalog-order.e2e.js: HTTP-level E2E (public catalog -> order -> tenant admin login -> lead, opportunity amount, Kanban column)."
+e2e_result: "12/12 against a temporary instance (port 5299) built from the working tree: lead source catalogo_digital, opportunity amount 680 = 2x250 + 1x180 BRL, card in first stage 'Novo', invalid phone rejected with 400. Against the already-running server on 5298 (old code) 11/12: the invalid phone was accepted."
+builder_validation:
+  build: "0 errors. Warnings CS0618 ('Money' obsolete in Foundation) in SubmitCatalogOrderCommand.cs, ConvertLeadCommandHandler.cs, CreateOpportunityCommandHandler.cs - not introduced here."
+  tests: "dotnet test M2K.UnitTests 123/123; node --test tests/frontend 94/94"
+data_left_in_dev_db:
+  - "Tenant clinica-vida-saude: 2 leads named 'E2E Catalogo <timestamp>' with opportunities (680 BRL each)."
+  - "1 junk lead named 'x' (phone 123) + its opportunity, created by the first run before the validator fix."
+open_items:
+  - "Visual redesign was not changed: the existing catalog UI already has the requested structure (hero, search, category pills with counts, cards, stepper, floating bar, bottom sheet, phone mask, WhatsApp). Not viewed in a browser; no browser was available in this session."
+  - "Restart the dev server on 5298 so it picks up the validator fix."

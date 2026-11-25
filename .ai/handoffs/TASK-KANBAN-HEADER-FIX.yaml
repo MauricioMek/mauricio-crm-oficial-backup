@@ -1,0 +1,32 @@
+task_id: "KANBAN-HEADER-FIX"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-19T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "d6fa66a"
+  head_commit: "eb14757"
+scope:
+  module: "CrmPipelineFrontend"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "wwwroot/index.html"
+    - "wwwroot/app.css"
+    - "tests/frontend/crm-kanban-leads.test.js"
+root_cause: "index.html had a bare 'header { position: fixed; top:0; left:0; right:0; z-index:1000 }' (and 'header.scrolled'), which matched every <header> in the SPA; the last kanban column <header> was pinned across the top of the viewport."
+changes:
+  - "index.html: rules scoped to #mainHeader / #mainHeader.scrolled (the landing nav, which already has that id); cache keys bumped to kanban-fix-2."
+  - "app.css: .kanban-column is a flex column, relative; .kanban-column > header explicitly position: relative with top/left/right auto (defensive, no !important needed because the class selector now wins)."
+  - "tests: guard that no bare 'header {' rule exists in index.html and that the kanban header keeps its positioning rule."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: dotnet test M2K.UnitTests 114/114"
+  smoke_test: "PASS: node --test tests/frontend 78/78. Not viewed in a browser; the user must hard-refresh once (cache keys changed)."
+open_items:
+  - "Other <header> elements in the SPA (crm-topbar, modal-panel > header, admin portal) also stopped inheriting the fixed rule; their own class rules already positioned them, so no visual change is expected, but not checked in a browser."
+qa_expectations_for_jules:
+  checks_required:
+    - "/app/pipeline: no floating bar over the top; four column headers sit above their own cards."
+    - "Landing nav at / is still fixed, blurs and gains the .scrolled style on scroll."

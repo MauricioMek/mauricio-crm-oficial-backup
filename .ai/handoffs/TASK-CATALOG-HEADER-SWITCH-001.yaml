@@ -1,0 +1,33 @@
+task_id: "TASK-CATALOG-HEADER-SWITCH-001"
+builder: "codex"
+timestamp: "2026-11-11T15:09:56Z"
+git:
+  branch: "develop"
+  base_commit: "c01092f"
+  head_commit: "57b8b77"
+scope:
+  module: "PublicCatalog"
+  files_touched:
+    - "wwwroot/catalog.js"
+    - "wwwroot/catalog.css"
+    - "wwwroot/catalog.html"
+    - "wwwroot/index.html"
+    - "tests/frontend/public-catalog.test.js"
+  delivered:
+    - "Removido o botão largo de troca de catálogo."
+    - "Adicionado seletor segmentado Serviços / Produtos no cabeçalho, ao lado da empresa."
+    - "Mantidos URL, carrinhos isolados e atualização integral da visão ao alternar."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS - dotnet build, 0 warnings, 0 errors"
+  frontend_tests: "PASS - 210/210 tests/frontend/*.test.js"
+  javascript_syntax: "PASS - node --check wwwroot/catalog.js"
+  smoke_test: "PASS - Serviços e Produtos alternados no Browser in-app; URL, busca, categorias e navegação atualizadas."
+  design_qa: "PASS - design-qa.md, sem P0/P1/P2 remanescente."
+qa_expectations_for_jules:
+  checks_required:
+    - "Confirmar alinhamento do seletor ao nome da empresa em 320px, 475px e desktop."
+    - "Confirmar contraste e estado aria-selected dos dois tabs."
+    - "Confirmar que catálogos de tipo único continuam sem seletor."

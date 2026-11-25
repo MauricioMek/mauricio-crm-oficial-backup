@@ -1,0 +1,18 @@
+task: TASK-WA-HUB-LIVE-CHATS
+agent: claude (builder)
+date: 2026-11-05
+summary: >
+  Gaveta do WhatsApp (#waHubDrawer): o card "Pausar IA para contatos" (textarea de telefones) virou "Conversas em Tempo Real",
+  uma lista com scroll proprio (max 240px) e pilula de 1 toque para pausar/religar a IA por cliente.
+files: [wwwroot/app.js, wwwroot/app.css, wwwroot/index.html (cache-bust)]
+ui:
+  - Cada conversa: "Nome • (DD) numero" (ou so o telefone), ultima fala entre aspas + "ha X min", tag amarela "⚠️ [2] Agendamento" quando pediu humano (card com borda ambar).
+  - Direita: pilula "🟢 IA" (ativa, verde) ou "⏸️ Mute" (pausada, ambar) com aria-pressed e title; botao 📲 abre https://wa.me/55{telefone} em nova aba.
+  - Toggle otimista: muda na hora e reverte com toast de erro se o servidor recusar. Lista atualiza ao abrir e a cada 15 s enquanto a gaveta esta aberta (timer encerrado ao fechar/desmontar).
+  - Vazio: "Nenhuma conversa ativa no momento. As mensagens recebidas aparecerao aqui." Erro: mensagem + aviso de status (resposta nao-array = backend desatualizado).
+  - Rodape: link "Horario, prazos, frete e configuracoes avancadas →" para /app/attendance (saiu do card de IA).
+api_used (do agente de Atendimento, ainda NAO commitado no repo): GET /api/crm/attendance e PATCH /api/crm/attendance/{phone}/ai-toggle {isAiMuted}.
+verified: instancia temporaria 5299 com o backend do working tree: 14 conversas reais, toggle persiste (reabrindo a gaveta continua Mute), religar funciona, tag [2] Agendamento
+  (forcada por SQL e removida), link wa.me/556796054859 em _blank. Na 5298 (backend antigo) aparece o estado de erro "reinicie o backend". Frontend sem novas falhas.
+dependency: o commit so funciona de ponta a ponta depois que o backend de Atendimento (AttendanceController, AttendanceSession, migration) for commitado e o backend reiniciado.
+removed: a lista de numeros ignorados por textarea saiu da gaveta (o endpoint /api/crm/whatsapp/ignored-numbers continua existindo).

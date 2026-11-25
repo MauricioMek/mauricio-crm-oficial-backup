@@ -1,0 +1,37 @@
+task: TASK-PERSONAL-LINK-SHORT-AND-PHONE-LOCK
+title: "Encurtador de Link Pessoal e Trava de Identidade de WhatsApp no Checkout"
+date: 2026-11-06
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/m2k-catalog-zeropaper-ux/SKILL.md
+  - .ai/skills/frontend-workspace/SKILL.md
+  - .ai/skills/backend-domain-feature/SKILL.md
+
+context: >
+  Os links pessoais enviados no WhatsApp precisam ser curtos, esteticamente confiáveis
+  (sem extensões técnicas .html ou query strings longas) e seguros contra manipulação.
+  No checkout do catálogo, o WhatsApp do link deve ser travado como a identidade verificada
+  do cliente (impedindo corrupção de dados no CRM), permitindo apenas um campo secundário
+  opcional de contato para a entrega.
+
+objectives:
+  1_url_curta_e_limpa:
+    - Criar rota direta e limpa /c/{slug}/{shortCode} ou /p/{shortCode} no backend e no frontend.
+    - O token gerado deve ser Base62 curto (8-10 caracteres) seguro via RandomNumberGenerator.
+    - Eliminar qualquer menção a .html ou query strings feias no envio de mensagens de WhatsApp.
+    - Tratamento estrito contra LFI/Path Traversal: o shortCode é tratado unicamente como chave de busca no banco.
+  2_trava_de_identidade_no_checkout:
+    - Quando o catálogo for aberto via link pessoal (/c/{slug}/{shortCode}):
+        - O campo de WhatsApp no Checkout vem travado (readonly/disabled estilizado) exibindo badge 'Verificado via WhatsApp'.
+        - Nome e último endereço de entrega são pré-preenchidos automaticamente com base no histórico do cliente.
+        - Se o cliente precisar indicar outro número para o entregador, disponibilizar checkbox opcional:
+          '[ ] Telefone adicional para a entrega / recado'.
+  3_integridade_no_crm:
+    - O CustomerOrder gravado na esteira mantém sempre o CustomerPhone do link como o dono da conta/lead.
+    - Se houver telefone adicional de entrega, ele é salvo no campo FulfillmentText / Notas de Entrega.
+  4_governance_and_tests:
+    - Testes unitários para resolução do link curto e validação do payload de pedido com telefone travado.
+    - dotnet test 100% verde (184 testes).
+

@@ -1,0 +1,27 @@
+task_id: "TASK-PLAN-MODULES-BACKEND-001"
+builder: "antigravity"
+timestamp: "2026-10-09T15:30:00Z"
+git:
+  branch: "develop"
+  base_commit: "c1036f9"
+  head_commit: "015e646"
+scope:
+  module: "Billing/PlanFeatureGating"
+  controllers_touched:
+    - "Controllers/Admin/AdminTenantController.cs"
+    - "Controllers/Crm/AiController.cs"
+    - "Controllers/Crm/AutomationController.cs"
+  domain_entities:
+    - "src/M2K.Domain/Entities/Tenant.cs"
+    - "src/M2K.Domain/Enums/PlanTier.cs"
+    - "src/M2K.Domain/Enums/PlanModule.cs"
+    - "src/M2K.Domain/Common/PlanCatalog.cs"
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: dotnet build M2K n8n Saas.sln; 0 errors, 0 warnings"
+  tests: "PASS: dotnet test tests/M2K.UnitTests/M2K.UnitTests.csproj; 108 passed, 0 failed, 0 skipped"
+  smoke_test: "PASS: ITenantContext, AuthService and TenantAdminService contracts updated"
+  migration: "PASS: 20261009153142_TenantPlanAndModules generated and applied to development database; existing tenants default to Basic with CoreCrm and Scheduling"
+pending_tasks_for_next_agent: []

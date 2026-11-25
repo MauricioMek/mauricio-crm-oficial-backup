@@ -1,0 +1,3 @@
+# User uploads (product pictures) are runtime data, never committed.
+*
+!.gitignore

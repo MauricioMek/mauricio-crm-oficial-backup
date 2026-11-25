@@ -1,0 +1,25 @@
+task_id: "TASK-LEADS-DECOUPLING-001"
+builder: "codex"
+timestamp: "2026-10-12T16:10:00Z"
+git:
+  branch: "develop"
+  base_commit: "379ceb8"
+  head_commit: "764e7e9"
+scope:
+  module: "Leads"
+  controllers_touched: []
+  domain_entities:
+    - "Lead.cs"
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS - Release solution build, 0 warnings, 0 errors"
+  smoke_test: "PASS - 109 unit tests, including optional company/source lead creation"
+  migration: "20261012160900_LeadSourceAndOptionalOrganizationConversion applied to development database"
+qa_expectations_for_jules:
+  checks_required:
+    - "Verify conversion without OrganizationName creates Contact and Opportunity without Organization even when Lead.CompanyName is populated"
+    - "Verify explicit OrganizationName or ExistingOrganizationId still associates an organization"
+    - "Verify Source persists and appears on lead detail and paged list"
+    - "Verify TenantId boundaries on lead conversion"

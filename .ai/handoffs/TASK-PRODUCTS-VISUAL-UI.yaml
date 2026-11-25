@@ -1,0 +1,35 @@
+task: TASK-PRODUCTS-VISUAL-UI
+agent: claude (builder)
+date: 2026-11-02
+summary: >
+  Tela Produtos & Servicos (wwwroot/app.js, app.css) modernizada: modal unico de criar/EDITAR com foto (preview imediato, envio ao
+  POST /api/crm/products/upload-image da Fase 1), etiqueta de destaque, ordem na vitrine e duracao (so Servico); listagem com miniatura,
+  fallback de iniciais, selo de destaque, ordem e ordenacao. Antes a tela so criava (nao existia edicao) e usava uma tabela sem foto.
+frontend:
+  - Api.crm.products.uploadImage(file): multipart via FormData (o cliente HTTP ja deixa o Content-Type ao navegador).
+  - Listagem: <ul class="prod-list"> de linhas com miniatura 56px (foto ou iniciais; as iniciais ficam SEMPRE por baixo da foto, entao carregando ou
+    com erro o quadrado nunca fica em branco), nome + selo dourado do AccentLabel + "Inativo", SKU/categoria/tipo/duracao, preco, "Ordem N",
+    botoes Editar e Desativar/Reativar. Ordenar por: ordem da vitrine (padrao), nome, categoria, menor/maior preco (cliente, ate 100 itens);
+    contador de itens; busca com debounce; estado vazio e de erro. Responsiva (colunas -> cartoes em 900px e 520px).
+  - Modal criar/editar (openProductModal): foto com clique/arraste, "Escolher/Trocar foto" e "Remover", validacao no cliente (JPG/PNG/WEBP, 5 MB),
+    status em aria-live; chips de etiqueta (Destaque, Mais Vendido, Promocao, Novo) e de duracao (15..90 min); ordem 0..100000; duracao 1..1440
+    visivel so para Servico; edicao pre-preenche via GET /products/{id}. A foto e enviada ao SALVAR (evita arquivos orfaos de quem cancela).
+  - Semantica do PUT respeitando o contrato da Fase 1: foto nova => imageUrl; remover => imageUrl "" (servidor apaga o arquivo); sem mexer => omitido
+    (mantem). accentLabel "" limpa; duracao 0 limpa. billingCycle preservado quando o tipo nao muda.
+  - CSS .prod-* (+ regra .prod-form [hidden] porque label/.btn anulam o atributo hidden). MODULE_STATUS.products atualizado.
+verified_in_browser (instancia temporaria :5299, Chrome pane, back-end da Fase 1):
+  - lista renderiza com iniciais, selo "Promocao", item inativo esmaecido; sem estouro de layout.
+  - criar: preencher tudo + foto (PNG gerado no navegador e entregue ao campo de arquivo) => preview imediato, upload, item criado; miniatura carregou de
+    /uploads/products/{empresa}/{id}.png; selo "Mais Vendido", "45 min", "Ordem 2".
+  - campo de duracao some para Produto e reaparece para Servico.
+  - editar: abre pre-preenchido (inclui foto atual); trocar etiqueta/ordem + remover foto => lista com iniciais e arquivo apagado do disco (0 arquivos).
+  - ordenacao (ordem, nome, menor e maior preco) correta; SVG e arquivo >5 MB recusados no cliente; ordem invalida mostra erro e mantem o modal aberto.
+  - celular (375px): cartoes empilhados, sem estouro.
+  - validacao basica: node --check, frontend 113 ok.
+not_done:
+  - catalog.js (catalogo publico) ainda NAO mostra foto/destaque/duracao; a API ja os expoe. Fora do escopo (tela administrativa).
+  - Reordenar arrastando e ordenar pelo servidor (so ate 100 itens carregados). Sem testes novos (orientacao do usuario; Jules faz QA).
+notes:
+  - O bloco "Catalogo Digital da sua Empresa" no topo da tela e de outro agente (tarefa catalog-hub) e nao foi alterado; no celular seu layout de
+    cor/tema fica apertado (observado, nao corrigido).
+  - Dados de teste (SKUs TST-*, SHOW-*) removidos do banco local.

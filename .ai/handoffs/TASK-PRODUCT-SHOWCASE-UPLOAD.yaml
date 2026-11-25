@@ -1,0 +1,45 @@
+task: TASK-PRODUCT-SHOWCASE-UPLOAD
+agent: claude (builder)
+date: 2026-11-02
+summary: >
+  Produtos ganham campos de vitrine (ImageUrl, AccentLabel, DisplayOrder, EstimatedDurationMinutes) e o endpoint autenticado
+  POST /api/crm/products/upload-image (multipart) com validacao em camadas, rate limit e gravacao em wwwroot/uploads/products/{tenantId}/.
+domain:
+  - Product: ImageUrl (<=2048), AccentLabel (<=40), DisplayOrder (0..100000, default 0), EstimatedDurationMinutes (1..1440, so Service).
+    Invariantes no dominio (ApplyShowcase). Update() zera a duracao se o tipo deixar de ser Service. Construtor com novos params opcionais ao final.
+application:
+  - ProductImageRules (pura): extensao .jpg/.jpeg/.png/.webp + MIME + assinatura real do arquivo (JPEG FFD8FF, PNG 8 bytes, WEBP RIFF....WEBP)
+    precisam concordar; maximo 5 MB; SVG/GIF/.php recusados. TryNormalizeUrl: aceita vazio, upload DA PROPRIA empresa
+    (/uploads/products/{tenant}/{32hex}.ext) ou https absoluta sem credenciais; recusa outra empresa, http, data:, javascript:, ../, caminhos soltos.
+  - UploadProductImageCommand (le no maximo 5 MB reais, nao confia no Content-Length) + IProductImageStorage (Save/Delete).
+  - Create/Update com campos novos e validators. UPDATE: null = manter (cliente antigo nunca apaga a vitrine); "" limpa imagem/destaque; 0 limpa duracao.
+    Trocar/limpar a imagem apaga o arquivo antigo (so uploads da propria empresa).
+  - DTOs (Summary/Detail) e catalogo publico (imageUrl, accentLabel, estimatedDurationMinutes). Ordenacao: DisplayOrder, depois nome (CRM) /
+    DisplayOrder, categoria, nome (publico).
+infrastructure_api:
+  - Config EF + migration 20261102120000_ProductShowcaseFields (4 colunas + indice TenantId,DisplayOrder) + snapshot. Aplicada no Postgres local;
+    o EF subiu sem apontar mudanca de modelo pendente.
+  - Storage/LocalProductImageStorage (nome gerado pelo servidor, nunca o do cliente; Delete so dentro da pasta do tenant).
+  - ProductsController: upload-image com RequirePermission(Products.Update), EnableRateLimiting("product-image-upload") (20/min por IP, configuravel
+    ProductImages:UploadsPerMinute), RequestSizeLimit/FormLimits 6 MB. PublicCatalogController repassa os campos novos.
+  - wwwroot/uploads/.gitignore (uploads nunca sao versionados).
+verified (instancia temporaria :5299, HTTP real): 43/43
+  - upload PNG/WEBP/JPEG validos servidos como imagem; script .png, SVG, .php, JPG com conteudo PNG, MIME text/html, GIF, >5MB, vazio, sem arquivo => 400;
+    sem login => 401; nome com ../ cai na pasta da empresa com nome gerado; 6o upload no minuto => 429.
+  - create/update: imagem de outra empresa, http, javascript:, data:, ../, /etc/passwd => 400; duracao em produto ou >1440, destaque >40, ordem negativa => 400;
+    PUT sem campos novos preserva a vitrine; trocar/limpar apaga o arquivo; mudar para produto remove a duracao.
+  - listagem e catalogo publico ordenados por DisplayOrder e expondo os campos.
+  - dotnet build 0 erros; unit 149 ok; integracao filtro Products 2/2.
+not_done:
+  - Testes unitarios NOVOS das regras (o plano pede) nao foram criados por orientacao do usuario (Builder nao cria testes; Jules faz QA). As regras
+    estao em ProductImageRules/Product, puras e faceis de cobrir.
+  - Tela de Produtos (upload/preview/destaque/ordem) e uso das imagens em catalog.js: fora do escopo desta tarefa (back-end/API).
+  - Pasta vazia wwwroot/uploads/products/<tenant> deixada pelos testes (ignorada pelo git); remocao foi bloqueada pela verificacao de seguranca.
+warnings: >
+  Build tem 17 avisos CS0618 (Money obsoleto) pre-existentes em Opportunity/Product e outros; "0 avisos" exigiria migrar para Foundation.Money (outra tarefa).
+  Corrigido 1 aviso CS8602 em PublicCatalogTests.
+security_notes:
+  - Rate limit roda antes da autenticacao, entao e por IP (igual aos outros). O endpoint exige login e permissao de update de produtos.
+  - Imagens ficam publicas por URL (necessario para o catalogo). Nomes sao GUID; nao ha SVG.
+  - Nao ha antivirus nem reencode da imagem: a defesa e assinatura+extensao+MIME+tamanho+nome gerado. Reencodar (ex.: ImageSharp) e melhoria futura.
+required: reiniciar o backend na 5298 (migration + endpoints novos).

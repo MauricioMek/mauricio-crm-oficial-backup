@@ -1,0 +1,32 @@
+task: TASK-DASHBOARD-CLEAN
+agent: claude (builder)
+date: 2026-10-30
+summary: >
+  Front-end: dashboard redesenhado e limpo; removidos o selo de status do cabecalho ("PARCIAL . API CONECTADA"),
+  o cartao "Link publico" e o aviso "Dashboard parcial". So front-end (wwwroot) e testes de front que descreviam o comportamento antigo.
+frontend:
+  - wwwroot/app.js: cabecalho sem o span de status do modulo (todas as telas). Views.renderDashboard reescrito: saudacao com o primeiro nome
+    (pula Dr./Dra./Sr.), data e atalhos (Pipeline, Leads, Calendario, Atendimento Virtual, respeitando o plano); 4 KPIs com icone;
+    funil por etapa com barras; proximas acoes com prioridade; atividade recente; estados de carregamento, vazio (com botao de acao) e erro
+    (com "Tentar de novo"). Removidos: cartao de link publico, aviso "Dashboard parcial", mapa "O que ja funciona no CRM", Origem dos Leads.
+  - wwwroot/app.css: CSS antigo do dashboard e do link publico trocado por .dash-*; barra do topo no celular com busca so em icone.
+  - tests/frontend/crm-dashboard.test.js: atualizado ao novo comportamento (classes .dash-*, sem link/aviso/dados inventados, sem selo no topo).
+decisao_sobre_dados: >
+  O back-end (GetDashboardMetricsQuery) devolve texto FIXO apresentado como dado real. O front nao os exibe mais:
+  variacoes "+12.5% / +8.1% / +19.4% / +2.3%", "Media de ciclo: 14 dias" (taxa de conversao agora mostra a definicao real:
+  ganhos sobre negocios encerrados), a "Origem dos Leads" (distribuicao 46/23/17/14% fabricada), "Responsavel: Equipe CRM" e a entidade
+  generica "CRM Timeline". "Deals Ganhos (Mes)" aparece como "Negocios ganhos" porque o valor e o total de ganhos, nao do mes.
+open_items_backend:
+  - Calcular de verdade (ou remover do DTO) Change/IsPositive, ciclo medio, LeadSources (agrupar Lead.Source), "Deals Ganhos (Mes)" so do mes
+    e o responsavel das tarefas. O funil tem fallback com 0.4x do pipeline quando nao ha etapas.
+  - Selos Real/Parcial/Demo da sidebar e tooltips "Teste/Falta" continuam (ruido de engenharia para o cliente); remover se desejado.
+  - O link do catalogo publico saiu do dashboard; a rota /c/:slug continua. Link por conversa/pedido (criptografado) fica para etapa futura.
+verified_in_browser (instancia temporaria :5299): cabecalho sem selo em /app e /app/leads; saudacao "Boa tarde, Roberto"; KPIs, funil, estados
+  vazios e feed renderizam; layout no celular ok. Validacao basica: node --check, frontend 113 ok.
+provenance_warning: >
+  O commit 62dc030 foi feito com `git add wwwroot` e levou junto alteracoes em andamento de OUTRO agente (tarefa catalog-hub):
+  wwwroot/catalog.html, wwwroot/catalog.js (parametro ?c= do link do catalogo), wwwroot/index.html (cache-bust ?v=catalog-hub) e, dentro de
+  wwwroot/app.js, o bloco saveCatalogLook/copiar link na tela de Produtos. Nao foi revertido (historico ja enviado). Revisar com o dono dessa tarefa.
+fix_followup: >
+  Teste frontend ficou vermelho porque o ouvinte do meu formulario (`el.form.addEventListener('submit', async e`) virou o primeiro match do
+  fatiamento do teste de cores do catalogo; renomeado para `$('attForm').addEventListener('submit', async submitEvent`. Frontend 113 ok.

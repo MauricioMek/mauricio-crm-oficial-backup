@@ -1,0 +1,101 @@
+/* ==========================================================================
+   M2K DESIGN TOKENS — white-label ready.
+   Only --brand-primary is injected at runtime (tenant branding / localStorage
+   cache). Every other brand shade is derived from it, so one value re-themes
+   the whole CRM. Legacy --emerald-* names are kept as aliases of --brand-*.
+   ========================================================================== */
+:root {
+  /* Dynamic brand (overridable via Branding.apply) */
+  --brand-primary: #10b981;
+  --brand-secondary: #059669;
+  --brand-primary-hover: color-mix(in srgb, var(--brand-primary) 80%, black);
+  --brand-secondary-hover: color-mix(in srgb, var(--brand-secondary) 80%, black);
+  --brand-50: color-mix(in srgb, var(--brand-primary) 8%, white);
+  --brand-100: color-mix(in srgb, var(--brand-primary) 20%, white);
+  --brand-300: color-mix(in srgb, var(--brand-primary) 45%, white);
+  --brand-400: color-mix(in srgb, var(--brand-primary) 75%, white);
+  --brand-700: color-mix(in srgb, var(--brand-secondary) 55%, black);
+  --brand-primary-light: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+  --brand-secondary-light: color-mix(in srgb, var(--brand-secondary) 12%, transparent);
+  --brand-glow: 0 0 35px -8px color-mix(in srgb, var(--brand-primary) 35%, transparent);
+  --brand-border: color-mix(in srgb, var(--brand-primary) 28%, transparent);
+  --brand-border-subtle: color-mix(in srgb, var(--brand-primary) 14%, transparent);
+  --brand-secondary-border: color-mix(in srgb, var(--brand-secondary) 28%, transparent);
+  --brand-secondary-border-subtle: color-mix(in srgb, var(--brand-secondary) 14%, transparent);
+  --brand-secondary-glow: 0 0 30px -6px color-mix(in srgb, var(--brand-secondary) 25%, transparent);
+  --brand-grad: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+  /* Readable text on brand fills. Branding.apply (app.js / catalog.js) recomputes both from the WCAG luminance of the chosen color. */
+  --on-brand-primary: #04110c;
+  --on-brand-secondary: #ffffff;
+  --brand-border-dual: linear-gradient(135deg, var(--brand-border) 0%, var(--brand-secondary-border) 100%);
+
+  /* Neutral application surfaces */
+  --surface-base: #080a0d;
+  --surface-elevated: #0e1217;
+  --surface-card: #131920;
+  --surface-card-hover: #18202a;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-hover: rgba(255, 255, 255, 0.16);
+
+  /* Legacy aliases (existing CSS/JS reference these names) */
+  --bg-base: var(--surface-base);
+  --bg-surface: var(--surface-elevated);
+  --bg-card: var(--surface-card);
+  --bg-card-hover: var(--surface-card-hover);
+  --emerald-50: var(--brand-50);
+  --emerald-100: var(--brand-100);
+  --emerald-300: var(--brand-300);
+  --emerald-400: var(--brand-400);
+  --emerald-500: var(--brand-primary);
+  --emerald-600: var(--brand-primary-hover);
+  --emerald-700: var(--brand-700);
+  --emerald-grad: var(--brand-grad);
+  --emerald-glow: var(--brand-glow);
+  --emerald-border: var(--brand-border);
+  --emerald-border-subtle: var(--brand-border-subtle);
+
+  --titanium-100: #ffffff;
+  --titanium-200: #f1f5f9;
+  --titanium-300: #cbd5e1;
+  --titanium-400: #94a3b8;
+  --titanium-500: #64748b;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --container: 1240px;
+  --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface-base: #f4f7fb;
+  --surface-elevated: #ffffff;
+  --surface-card: #ffffff;
+  --surface-card-hover: #f1f5f9;
+  --line: rgba(15, 23, 42, 0.12);
+  --line-hover: rgba(15, 23, 42, 0.22);
+  --titanium-100: #0f172a;
+  --titanium-200: #1e293b;
+  --titanium-300: #334155;
+  --titanium-400: #475569;
+  --titanium-500: #64748b;
+  /* Information stays readable on the light page whatever brand color the customer picks (WCAG AA >= 4.5:1). */
+  --nav-active-text: #065f46;
+  --nav-active-bg: color-mix(in srgb, var(--brand-primary) 12%, #ffffff);
+  --badge-real-text: #166534;
+  --badge-real-bg: #dcfce7;
+  --badge-real-border: #86efac;
+  --badge-plan-text: #92400e;
+  --badge-plan-bg: #fef3c7;
+  --badge-plan-border: #fde68a;
+}
+
+/* Design System utility: text that stays readable on any brand-colored surface. */
+.text-on-brand { color: var(--on-brand-primary) !important; }

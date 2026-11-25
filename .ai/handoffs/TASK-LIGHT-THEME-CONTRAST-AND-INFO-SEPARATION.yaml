@@ -1,0 +1,39 @@
+task: TASK-LIGHT-THEME-CONTRAST-AND-INFO-SEPARATION
+title: "Separação de Design de Informação e Contraste Estrito no Tema Claro (Light Mode)"
+date: 2026-11-06
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/frontend-workspace/SKILL.md
+  - .ai/skills/m2k-catalog-zeropaper-ux/SKILL.md
+
+context: >
+  No tema claro (data-theme="light"), textos de itens ativos da sidebar (.crm-nav-item.active),
+  badges informativas (.badge-real, .badge-plan) e dados do usuário no rodapé utilizam tons
+  misturados com branco (--brand-300, #e2b96e), tornando-os quase invisíveis contra o fundo claro.
+  É mandatório aplicar o princípio de Separação de Design de Informação: a personalização cosmética
+  não pode comprometer o contraste funcional dos dados e textos do sistema.
+
+objectives:
+  1_itens_ativos_da_sidebar_no_light_mode:
+    - Em :root[data-theme="light"]:
+        - .crm-nav-item.active deve ter color: var(--brand-700, #065f46) ou texto ardósia escuro com stroke/fill escuro.
+        - O background do item ativo deve ser suave com borda de acento perceptível.
+  2_badges_informativas_de_alto_contraste:
+    - No tema claro, refatorar .crm-nav-badge:
+        - .badge-real: background #dcfce7, border #86efac, color #166534 (legível e com contraste WCAG 4.5:1).
+        - .badge-plan: background #fef3c7, border #fde68a, color #92400e (legível e nítido).
+  3_rodape_do_usuario_e_metadados:
+    - No tema claro, .user-profile-card:
+        - .user-name deve ser var(--titanium-100, #0f172a) com peso 700.
+        - .user-tenant deve ser var(--titanium-300, #475569) ou tom escuro da marca.
+        - A borda e fundo do card devem ter separação nítida da barra lateral.
+  4_regra_do_design_system_tokens:
+    - Criar tokens semânticos no tokens.css para Light Mode:
+        --nav-active-text, --nav-active-bg, --badge-real-text, --badge-real-bg, --badge-plan-text, --badge-plan-bg.
+    - Impedir que variáveis calculadas com clareamento (--brand-300) sejam atribuídas a textos no Light Mode.
+  5_governance_and_tests:
+    - Testes de frontend validando contraste dos elementos no modo claro (data-theme="light").
+    - dotnet test 100% verde (184 testes).
+

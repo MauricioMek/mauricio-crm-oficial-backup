@@ -1,0 +1,43 @@
+task: TASK-N8N-ASSISTANT-CONTEXT
+agent: claude (builder)
+date: 2026-10-29
+summary: >
+  Workflow publicado "M2K - WhatsApp Lead (Evolution)" (id GyetCwpAQPqSPzza) agora consome
+  POST /api/public/webhooks/whatsapp/assistant-context e roteia pelo contrato: cannedReply, replyAllowed e OpenAI com
+  systemPrompt + recentTurns + mensagem atual, com fallbackMessage se a OpenAI falhar.
+n8n_published_state:
+  - Exportado, alterado e reimportado via CLI do container (n8n import:workflow + publish:workflow + restart). 16 nos, ativo.
+  - Credencial Bearer da OpenAI (GNmwlaDs560NVLGr) preservada; ids dos nos existentes preservados.
+  - Backup do estado anterior: scratchpad n8n/live_before_GyetCwpAQPqSPzza.json (nao versionado).
+  - Removidos "Verificar excecoes" e "Restaurar mensagem": o assistant-context ja cobre silencio, IA desligada, horario e fusivel.
+  - Novos: "Contexto do assistente", "Resposta fixa?", "Montar resposta fixa", "Montar chamada OpenAI". "IA: extrair intencao" virou
+    "OpenAI: responder" (onError continueRegularOutput, timeout 25 s). "Montar payload" usa fallbackMessage em erro/timeout/vazio.
+  - Se a chamada do contexto falhar (M2K fora), a execucao para: na duvida, silencio.
+  - Template do repo atualizado: docs/n8n/workflow-whatsapp-lead.json (sem ids de ambiente) + README.
+backend (necessario para o contrato funcionar de ponta a ponta):
+  - ProcessWhatsAppInboundCommand ganhou ReplyText: a resposta enviada e gravada como mensagem de SAIDA (segundo SaveChanges para
+    manter a ordem recebida -> resposta). Antes nada gravava a resposta da IA: o fusivel nunca disparava e o historico nao tinha as
+    falas do assistente.
+  - Bug corrigido em WhatsAppAssistantContext: casar telefone por Contains(DDD+8 digitos) nunca acertava celular de 9 digitos
+    (1199998888 nao e substring de 11999998888). Agora StartsWith(DDD) && EndsWith(8 digitos). Afetava fusivel e recentTurns.
+verified (copia de teste do workflow no mesmo n8n, M2K temporario :5299, OpenAI e Evolution substituidos por stub local :5390; NADA foi
+enviado ao WhatsApp real nem a OpenAI): 17/17
+  - Caso 3: systemPrompt no papel system, mensagem atual no papel user, resposta sai pelo sendText, CRM grava recebida+resposta em ordem,
+    2a mensagem leva recentTurns (system, system, user, assistant, user).
+  - Caso 1: fora do horario envia cannedReply e NAO chama a OpenAI.
+  - Fusivel: 5 respostas da IA e a 6a recebe o aviso de pausa, sem OpenAI.
+  - Caso 2: numero em silencio e IA desligada: nenhuma resposta, nenhuma chamada OpenAI, mensagem registrada no CRM.
+  - Fallback: erro 500 e timeout (4 s no teste) da OpenAI => cliente recebe a fallbackMessage.
+  - Contexto: frete calculado entra no systemPrompt.
+  - Validacao basica: dotnet build 0/0, unit 147 ok, frontend 112 ok.
+not_tested:
+  - Mensagem real de WhatsApp ponta a ponta com Evolution e OpenAI reais (por seguranca: enviaria mensagens de verdade).
+  - Os scripts de verificacao (stub + roteiro) ficaram na pasta temporaria e NAO foram versionados (regra: Builder nao cria testes).
+    Ficam disponiveis para o Jules se quiser.
+required:
+  - Reiniciar o backend na 5298: o build atual ainda e anterior ao settings/ReplyText (assistant-context ja responde 200, mas o
+    fusivel e o historico completo so funcionam com o build novo).
+  - A cópia "TEST - M2K assistant-context (stub)" ficou DESPUBLICADA no n8n (a CLI nao exclui): apagar pela interface.
+open_items:
+  - Reenvio do mesmo webhook pela Evolution: o M2K nao duplica, mas o n8n responderia duas vezes (sem dedupe no n8n).
+  - Respostas em paralelo: "Responder no WhatsApp" e "Enviar ao M2K" rodam juntos; se o sendText falhar, o CRM ja gravou a resposta.

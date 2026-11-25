@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>M2K_n8n_Saas</RootNamespace>
+    <UserSecretsId>6638ed18-b8c8-4363-9a5c-ff0f0a0d9a09</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <DockerfileContext>.</DockerfileContext>
+  </PropertyGroup>
+
+  <!--
+    This API project lives at the repository root, so its default source glob
+    would otherwise pull in the sibling src/ and tests/ projects. Exclude them;
+    each of those folders is its own project referenced explicitly below.
+  -->
+  <ItemGroup>
+    <Compile Remove="src\**\*.cs;tests\**\*.cs;vendor\**\*.cs" />
+    <Content Remove="src\**;tests\**;vendor\**" />
+    <None Remove="src\**;tests\**;vendor\**" />
+    <EmbeddedResource Remove="src\**;tests\**;vendor\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.24.2-preview.1" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="src\M2K.Application\M2K.Application.csproj" />
+    <ProjectReference Include="src\M2K.Infrastructure\M2K.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

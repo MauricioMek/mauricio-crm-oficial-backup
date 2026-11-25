@@ -1,0 +1,30 @@
+task_id: "UI-SECONDARY-CONTRAST"
+builder: "claude"
+timestamp: "2026-10-09T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "da4321d"
+  head_commit: "eb4550c"
+scope:
+  module: "FrontendDesignSystem"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "wwwroot/tokens.css"
+  notes:
+    - "Commit eb4550c touches ONLY wwwroot/tokens.css. The matching app.css card/spinner/contrast CSS had already been committed to develop by 4d8e9ee before this commit; this commit supplies the secondary-brand tokens that app.css consumes (without them the color-mix() references fall back / resolve to nothing)."
+    - "Branding.fromTenant() in wwwroot/app.js injects --brand-primary and --brand-secondary at runtime; all secondary accents derive from --brand-secondary via color-mix and re-theme per tenant. No app.js change."
+changes:
+  - "tokens.css: added --brand-secondary-border (28%), --brand-secondary-border-subtle (14%), --brand-secondary-glow and --brand-border-dual, derived from --brand-secondary with institutional fallbacks (#10b981 / #059669) preserved."
+  - "Already shipped in 4d8e9ee (app.css, verified present on develop): spinner now uses brand-primary color-mix instead of a fixed white border; .state-box h4 uses var(--titanium-100) instead of #fff; .data-card / entity-card / opportunity-card / kanban-column secondary-border accents on rest/hover; light-theme card contour reinforcement."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: dotnet test tests/M2K.UnitTests/M2K.UnitTests.csproj, 0 warnings and 0 errors"
+  smoke_test: "PASS: 108/108 unit tests (CSS-only change, no C# surface touched)"
+qa_expectations_for_jules:
+  checks_required:
+    - "Visual: confirm spinner, .state-box h4 and card contours are legible in BOTH light and dark themes."
+    - "Visual: confirm secondary-color accents appear on card hover across Dashboard, Opportunities (Kanban), Agenda and SuperAdmin portal."
+    - "Confirm white-label tenant color changes propagate to the new secondary accents at runtime via Branding.fromTenant()."

@@ -1,0 +1,16 @@
+task: TASK-WA-FLOATING-HUB
+agent: claude (builder)
+date: 2026-10-26
+summary: >
+  Botao flutuante arrastavel (FAB) global no shell do CRM, com drawer lateral: aba WhatsApp (status, gerar QR,
+  desconectar, polling 8s enquanto aberto) e aba Teste IA (simula mensagem do cliente e usa /api/crm/ai/suggest-reply).
+frontend:
+  - wwwroot/app.js: Views.initFloatingWaHub/unmountWaHub; montado em document.body (persiste entre rotas),
+    removido em login/admin; pointer events (mouse+touch), limiar de 5px entre clique e arrasto, posicao em
+    localStorage m2k_wa_fab_pos reajustada ao redimensionar; Escape e clique no backdrop fecham; badge verde/laranja/vermelho/cinza.
+  - wwwroot/app.css: .wa-floating-fab, .wa-hub-drawer, .wa-hub-backdrop.
+  - Usa os endpoints existentes /api/crm/whatsapp/{status,prepare,disconnect}; visivel so com o modulo Comunicacao no plano.
+notes:
+  - Nao existe API de System Prompt: a aba Teste IA usa o assistente de resposta existente e avisa isso na tela.
+  - Sem testes novos (orientacao do usuario); validacao basica: node --check, frontend 112 ok, unit 141 ok.
+  - NAO testado em navegador.

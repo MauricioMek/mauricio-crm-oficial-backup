@@ -1,0 +1,35 @@
+task: TASK-AI-PLAN-TIERING-AND-ALERTS
+title: "Tiering de IA nos Planos Comerciais e Governança de Alertas"
+date: 2026-11-05
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/backend-domain-feature/SKILL.md
+  - .ai/skills/m2k-central-atendimento-inteligente/SKILL.md
+  - .ai/skills/m2k-whatsapp-ai-attendance/SKILL.md
+
+context: >
+  A inteligência artificial com atendimento 24h e integração ao cardápio/catálogo é o produto
+  central do M2K e DEVE estar inclusa em 100% dos planos comerciais (inclusive no plano de entrada).
+  A estratégia de monetização e upsell baseia-se em níveis de sofisticação da IA e no canal de alertas
+  para o WhatsApp do gestor/dono da loja.
+
+objectives:
+  1_regra_petrea_ia_em_todos_planos:
+    - O plano de menor valor (Básico) já nasce com IA ativa 24h, catálogo público e respostas de autoatendimento.
+    - Nenhum tenant ou plano pode ser privado de atendimento automático por IA e vitrine.
+  2_tiering_de_recursos_ia:
+    - Nível Básico (Entrada): Atendimento IA padrão (prompt do sistema padronizado, envio de catálogo, consulta de horários e frete). Sem alertas automáticos para o gestor.
+    - Nível Pro / Avançado (Upsell):
+        - Personalização do Prompt e Mensagem de Boas-Vindas da IA (AiWelcomeMessage customizada).
+        - Central de Alertas ativa: envio de notificação em tempo real no WhatsApp do dono/gerente (OwnerAlertPhone) quando houver transbordo humano ou novo pedido finalizado.
+        - Regras avançadas de triagem e exceções.
+  3_governance_ui_superadmin_and_tenant:
+    - Expor com clareza nos detalhes de planos (SuperAdmin e tela de Configurações do Tenant) quais recursos de IA estão habilitados no plano contratado.
+    - Travar campos de customização avançada e alertas nos tenants que estiverem no plano básico com CTA amigável de upgrade.
+
+governance_and_tests:
+  - Validar compatibilidade com a enum e flags de PlanModule / Tenant.
+  - Testes unitários para regras de permissão de alerta e personalização de IA.
+

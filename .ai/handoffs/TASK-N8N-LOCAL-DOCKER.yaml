@@ -1,0 +1,38 @@
+task_id: "N8N-LOCAL-DOCKER"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-14T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "187b375"
+  head_commit: "9d86751"
+scope:
+  module: "InfraN8n"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "docker-compose.yml"
+    - "appsettings.Development.json"
+    - "docs/n8n/workflow-inbound-lead-test.json"
+    - "docs/n8n/README.md"
+    - "docs/test credentials.txt"
+changes:
+  - "docker-compose: m2k-n8n (n8nio/n8n:latest, port published on 127.0.0.1:5678 only, volume m2k_n8n_data, TZ America/Sao_Paulo, host.docker.internal mapped)."
+  - "appsettings.Development.json: N8n { BaseUrl http://localhost:5678/, Enabled true } so N8nAutomationClient posts to webhook/{eventName}."
+  - "Workflow template: Webhook(POST inbound-lead-test) -> Code (normalize, default source n8n_automation) -> HTTP POST http://host.docker.internal:5298/api/public/leads."
+  - "Credentials file: n8n URL and first-access note only (no password)."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: docker compose config; container m2k-n8n Up, /healthz 200, n8n 2.43.5"
+  smoke_test: "PASS: dotnet test M2K.UnitTests 114/114; workflow JSON imported in a throwaway n8n container; container reaches M2K at host.docker.internal:5298/health. End-to-end webhook->lead not run (needs the n8n owner account and a real tenant GUID)."
+open_items:
+  - "Port bound to 127.0.0.1 (plan said 0.0.0.0) so nobody on the LAN can claim the n8n owner account first."
+  - "Image uses :latest as requested; pin a version before any shared environment."
+  - "docs/test credentials.txt is tracked in git and contains dev passwords; consider untracking it."
+  - "docs/integracao-landing-pages.md still says POST /api/public/leads does not exist; it now does (tenantId in the body, rate limited), which differs from the token-based form endpoint."
+  - "/api/public/leads takes tenantId from the body: anyone who knows a tenant GUID can create leads in it (mitigated only by the per-IP rate limit)."
+qa_expectations_for_jules:
+  checks_required:
+    - "With the M2K app on :5298, importing the workflow and POSTing to the n8n webhook with a valid tenantId creates a Lead with Source n8n_automation in that tenant; missing tenantId/name fails inside n8n."
+    - "With N8n:Enabled true, a failing/absent n8n never breaks M2K requests (client only logs)."

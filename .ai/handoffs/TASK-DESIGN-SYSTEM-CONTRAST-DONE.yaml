@@ -1,0 +1,18 @@
+task: TASK-DESIGN-SYSTEM-CONTRAST-DONE
+title: "Contraste automático (WCAG) para cores de marca"
+date: 2026-11-06
+author: claude
+source_task: TASK-DESIGN-SYSTEM-CONTRAST-AUTO
+status: done
+
+delivered:
+  - "app.js e catalog.js: relativeLuminance + getContrastColor (WCAG 2.1; luminância > 0.45 => #090d14, senão #ffffff); Branding.paint(slot, hex) injeta --brand-* e --on-brand-* juntos (primária e secundária) em resetPlatform, fromTenant, preferências e catálogo"
+  - "tokens.css: --on-brand-primary #04110c, --on-brand-secondary #ffffff e .text-on-brand"
+  - "app.css/index.html: .user-avatar, .tenant-avatar-badge, .calendar-view-btn.active, .catalog-preview-btn, .btn-emerald, botões/pílulas/ícones sobre brand (cus, ord, att, crm-brand-mark) usam var(--on-brand-primary); prévias usam --on-pv / --on-preview"
+  - "Branding.clashesWithBackground: alerta e bloqueio quando a cor principal tem contraste < 1.5 com o fundo (tema claro/escuro)"
+  - "tests/frontend/design-contrast.test.js executa o bloco real: #ffffff => escuro, #04110c/#000000 => branco"
+
+notes:
+  - "A cor padrão #10b981 mantém o rótulo escuro #04110c (senão ficaria branco, contraste 2.5:1); só cores personalizadas usam o cálculo."
+  - "O limiar 0.45 foi seguido como pedido: cores médias (ex.: #0ea5e9) ficam com texto branco, com contraste abaixo de 4.5:1 em alguns casos."
+  - "Parte da validação de cor no modal de perfil (--on-pv, alerta e bloqueio no salvar) está no app.js de trabalho mas NÃO foi commitada: está misturada com a reescrita da página de perfil de outro agente (TASK-PROFILE-PAGE-REDESIGN) e `.pf-swatch b` também. Entra no commit dele."

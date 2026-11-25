@@ -1,0 +1,42 @@
+task: TASK-CATALOG-ZEROPAPER-UX
+date: 2026-11-03
+status: BACKEND_READY_FRONTEND_PENDING
+summary: >
+  Contexto e handoff completo para lapidação do Catálogo & Cardápio M2K no padrão Zero Paper.
+  Backend (.NET 10/EF Core) 100% concluído com 155 testes aprovados e endpoints de categorias,
+  produtos, frete e pagamento ativos. Frontend (Painel do Lojista e Vitrine Pública) mapeado
+  em backlog detalhado para execução.
+skill_reference: .ai/skills/m2k-catalog-zeropaper-ux/SKILL.md
+completed_backend:
+  - ProductCategory entity, configuration, migration 20261103152100_ProductCategories
+  - Product.CategoryId FK, ImageUrl, AccentLabel, DisplayOrder, EstimatedDurationMinutes
+  - CategoriesController (CRUD + aggregations total/visible/missingPhotos)
+  - ProductsController PATCH /api/crm/products/{id}/status (1-click iOS toggle)
+  - ProductsController GET /api/crm/products/missing-photos
+  - PublicCatalogDto & GetPublicCatalogQuery returning Categories list
+  - SubmitCatalogOrderCommand with PaymentMethod and ChangeFor
+  - 155/155 unit tests green
+frontend_backlog:
+  backoffice_lojista:
+    - Clean up header (remove dark card with broken radio/color pickers)
+    - Clean metrics chips (X Categorias, Y Produtos, Z Visíveis, W Sem Foto)
+    - Interactive "Sem Foto" chip opening batch photo upload modal
+    - [ 🔗 Link do Cardápio ] button with QR Code and copy link modal (/d/ and /c/)
+    - Visual categories grid with cover photos and counters
+    - Open category drawer with iOS-style toggle switches for instant active/inactive
+  vitrine_cliente:
+    - Zero Paper mobile ergonomics: #faf7f2 off-white background, white horizontal cards, #18181b black high-contrast buttons
+    - Categories carousel tabs at the top with circular photos and scroll spy
+    - Horizontal product cards (photo on right, title/desc/price on left)
+    - Item customization modal (stepper, dynamic line total, observation textarea)
+    - 3-step bottom bar (Cardápio -> Carrinho -> Finalizar)
+    - Checkout with payment methods (Pix, Dinheiro c/ troco, Cartão, Balcão)
+    - Desktop 2-column layout (wide showcase on left, open side cart on right)
+test_environment:
+  url: "http://localhost:5298"
+  credentials: "dr.clinica@m2kmatrix.com / Password123!"
+  public_catalog: "http://localhost:5298/c/clinica-vida-saude"
+cleanup_after_done:
+  - Delete folder .ai/skills/m2k-catalog-zeropaper-ux/
+  - Delete file .ai/handoffs/TASK-CATALOG-ZEROPAPER-UX.yaml
+

@@ -1,0 +1,24 @@
+task: TASK-PRODUCT-LOGIC-BLUEPRINT
+created_at: 2026-11-10T12:57:00-03:00
+author: Alexssander & Antigravity
+status: PENDING_EXECUTION
+context:
+  summary: "Consolidação mestre de produto e arquitetura de negócio: separação estrita de Serviços vs Produtos na vitrine, matriz de 3 planos (Start, Pro, Enterprise), caixa simples, análise de vendas e onboarding guiado."
+  skill_reference: ".ai/skills/m2k-product-logic-blueprint/SKILL.md"
+
+core_decisions:
+  catalog_flow_separation:
+    description: "Separar no front o fluxo de Agendamento de Serviços (que vai para /app/agenda) do fluxo de Pedido de Produtos/Delivery (que vai para /app/orders), eliminando o risco de colisão de datas na mesma cesta."
+  commercial_tiers:
+    start: "Automação base com limites claros, vitrine ou catálogo básico, esteira/agenda básica."
+    pro: "Marca própria, Landing Page institucional, IA personalizada profunda, Caixa diário simples, Análise de vendas."
+    enterprise: "Alertas no WhatsApp do Dono (OwnerAlertPhone), múltiplos atendentes, suporte prioritário, Meta Cloud API oficial quando homologada."
+  onboarding:
+    interactive_tours: "Adicionar balõezinhos explicativos (tours passo a passo) nos módulos principais para guiar o lojista sem necessidade de manual."
+
+next_steps_for_tomorrow:
+  step_1: "Afunilar o front do catálogo (/c/{slug}) para ter abas ou fluxos separados entre Agendamento e Delivery."
+  step_2: "Ajustar os cadeados da sidebar e a tela de planos para refletir exatamente os 3 tiers oficiais (Start, Pro, Enterprise)."
+  step_3: "Implementar o Caixa Diário simples no padrão funcional do Zero Paper."
+  step_4: "Conectar 1 número de WhatsApp real via QR Code na Evolution API para validar o ciclo ao vivo."
+

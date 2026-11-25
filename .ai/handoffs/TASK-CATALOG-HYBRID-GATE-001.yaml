@@ -1,0 +1,39 @@
+task_id: "TASK-CATALOG-HYBRID-GATE-001"
+builder: "codex"
+timestamp: "2026-11-11T14:37:29Z"
+git:
+  branch: "develop"
+  base_commit: "ed47059"
+  head_commit: "64ed05d"
+scope:
+  module: "PublicCatalog"
+  files_touched:
+    - "src/M2K.Infrastructure/Identity/DemoTenantsSeeder.cs"
+    - "wwwroot/catalog.js"
+    - "wwwroot/catalog.css"
+    - "wwwroot/catalog.html"
+    - "wwwroot/index.html"
+    - "tests/frontend/public-catalog.test.js"
+  delivered:
+    - "Gate clean exibido somente quando o catálogo possui serviços e produtos ativos."
+    - "Acesso direto preservado para catálogos de tipo único e para os parâmetros tipo=servico e tipo=produto."
+    - "Alternância discreta entre Catálogo de Serviços e Catálogo de Produtos, com sacolas isoladas."
+    - "Seed idempotente da Clínica Vida & Saúde com três serviços e três produtos físicos ativos."
+  persistence:
+    migration_required: false
+    local_database: "Atualizado pelo DemoTenantsSeeder idempotente no startup."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS - dotnet build, 0 warnings, 0 errors"
+  backend_tests: "PASS - 287/287 M2K.UnitTests"
+  frontend_tests: "PASS - 210/210 tests/frontend/*.test.js"
+  javascript_syntax: "PASS - node --check wwwroot/catalog.js"
+  smoke_test: "PASS - gate híbrido, duas escolhas, troca de catálogo, URLs diretas e layout mobile verificados no navegador em localhost:5298."
+qa_expectations_for_jules:
+  checks_required:
+    - "Confirmar que tenant híbrido sem parâmetro exibe o gate apenas uma vez por entrada neutra."
+    - "Confirmar que ?tipo=servico e ?tipo=produto abrem diretamente a visão correspondente."
+    - "Confirmar que tenants de tipo único não exibem o gate."
+    - "Confirmar que os carrinhos de serviços e produtos permanecem isolados."

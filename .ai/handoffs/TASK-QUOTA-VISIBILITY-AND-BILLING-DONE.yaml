@@ -1,0 +1,23 @@
+task: TASK-QUOTA-VISIBILITY-AND-BILLING-DONE
+title: "Cotas visíveis para o lojista, alertas de franquia, política de estouro e fechamento mensal no SuperAdmin"
+date: 2026-11-09
+author: claude
+status: done
+
+delivered:
+  merchant_visibility:
+    - "GET /api/crm/whatsapp/usage (Communication.Read): period, usedCount, tier1Limit, tier1Rate, tier2Rate, tier1Cost, tier2Cost, totalCost, percentage, channel, allowOverquota, level (ok, warning >= 80%, limit = 100%, over) e ownerWhatsApp (Platform:OwnerWhatsApp)"
+    - "Card de consumo na gaveta do Hub WhatsApp e em /app/whatsapp: barra com porcentagem (verde até 79%, âmbar de 80 a 99%, roxo/vermelho no limite e no excedente), 'X de Y mensagens da franquia (R$ 0,20/msg). Próxima faixa: R$ 0,35/msg', custo de API no mês e botão 'Solicitar aumento de franquia' (wa.me do dono da plataforma com mensagem pronta; sem número configurado copia o texto)"
+    - "Canal Evolution: selo 'Conexão direta via aparelho — Sem cobrança de cota por mensagem'"
+  alerts_and_policy:
+    - "Banner a 80% ('Atenção: sua empresa utilizou 80% da franquia mensal de mensagens.') e a 100% (limite atingido, com a tarifa de excedente; sem permissão de estouro, avisa que o envio automático está pausado)"
+    - "Tenant.AllowOverquota (padrão true, migration 20261109150000). Com false, MetaWhatsAppService bloqueia o envio quando o mês já usou toda a faixa 1: erro quota_exceeded (HTTP 402 em /api/crm/whatsapp/send), nada é enviado nem cobrado; a última mensagem da faixa ainda sai. Com true segue cobrando a faixa 2. Checkbox no modal 'Mensageria & cotas' do admin"
+  admin_closing:
+    - "GET /api/admin/messaging/billing-summary?period=AAAA-MM (PlatformAdmin): todas as empresas ativas, canal, mensagens, custo faixa 1, faixa 2 e total a cobrar, ordenado pelo maior valor, com totalizador; período inválido = erro; sem período = mês atual"
+    - "Botão 'Fechamento Mensal de Cotas' no painel /admin: seletor de mês, tabela, total da plataforma, 'Copiar resumo' e 'Exportar CSV' (separador ; e BOM para Excel)"
+  tests: "258 unit (QuotaVisibilityTests: níveis 80/100%, endpoint de uso com isolamento por tenant e mês, política de estouro, fechamento) e 200 frontend (quota-visibility.test.js carrega o componente real e testa textos, cores e banners)"
+
+notes:
+  - "Verificado em instância temporária 5299 com dados de teste (removidos): banner de 80% e de excedente, card na gaveta e na página, link wa.me com mensagem, Evolution sem cota, POST /send 402 quota_exceeded sem permissão de estouro e 200 com permissão, fechamento com CSV (total 448,00 = 430,00 + 18,00)."
+  - "Pendência do dono da plataforma: preencher Platform:OwnerWhatsApp (variável Platform__OwnerWhatsApp) com o WhatsApp que recebe os pedidos de aumento de franquia."
+  - "Migration aplicada no banco de dev por SQL equivalente; reiniciar o 5298 para usar o código novo."

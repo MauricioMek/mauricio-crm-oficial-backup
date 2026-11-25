@@ -1,0 +1,40 @@
+task_id: "CALENDAR-CATALOG-SCHEDULING"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-19T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "89c61dc"
+  head_commit: "1c5b125"
+scope:
+  module: "PublicCatalogAndCalendar"
+  controllers_touched:
+    - "Controllers/PublicCatalogController.cs"
+changes:
+  - "SubmitCatalogOrderCommand: optional PreferredDate (DateOnly) + PreferredTimeSlot (manha 09:00 / tarde 14:00 / noite 18:30 / HH:mm). With a date it creates a '[Catalogo] <cliente> - <servico>' CalendarEvent (Meeting, 1h) linked to lead and opportunity in the same SaveChanges; stored as UTC (Npgsql rejects other offsets - found by E2E as a 500). Date validated between today and +12 months (Brasilia UTC-3). Result/response now include calendarEventId."
+  - "Server-side Brazilian phone validation (E2E found '123' accepted)."
+  - "Calendar DTOs/handlers: LeadName, OpportunityTitle/Amount/Currency in the list; plus LeadPhone in the detail (all optional trailing params)."
+  - "catalog.js: date, period and exact-time fields; shows the pre-scheduled date on the confirmation; escaping and URL/color validation; Esc closes the sheet."
+  - "Calendar (renderCalendar rewritten): week/day time grid 07h-20h with lanes for overlaps, current-time line, click an empty slot to schedule, month chips with +N mais, filters (all/mine/catalog and by type), stats (today, 7 days, catalog, next), detail with lead/deal/value, WhatsApp, open pipeline, reschedule/cancel; link search in the form."
+  - "tests/e2e/catalog-order.e2e.js (E2E_PASSWORD env)."
+provenance_warning:
+  - "This commit also contains work that was already uncommitted in the tree when this task started and was NOT written by this task: the whole public catalog backend (controller, Features/Catalog, migration TenantWhatsappNumber, Tenant.WhatsappNumber, AuthService/seeder), catalog.html/css base, SPA mount of /c/:slug, products CRUD wiring in app.js, ProfilePrefs company overrides, and edits in crm-dashboard/frontend-auth-shell tests. It was validated as a whole (tests + E2E) but not reviewed line by line here."
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 3
+builder_validation:
+  build: "0 errors; warnings CS0618 (Money obsolete in Foundation) in 3 pre-existing spots"
+  tests: "dotnet test M2K.UnitTests 133/133; node --test tests/frontend 101/101"
+  e2e: "20/20 on a temporary instance built from the tree (public catalog -> order -> scheduled order -> tenant admin login -> lead, opportunity, kanban, calendar event with names/phone)"
+  not_run: "M2K.IntegrationTests (reserved for QA); no browser available, so the calendar and catalog UI were never viewed."
+open_items:
+  - "UI not visually verified (time grid, chips, filters, responsive). Needs a browser pass."
+  - "'Concluir' event action not implemented: events have no completed state (only cancel)."
+  - "'Minha agenda' filters by organizer = current user; catalog events have no organizer, so they only show under Todos/Catalogo."
+  - "No automatic default date (next business day) when the customer gives none: only explicit dates create events."
+  - "Restart the dev server on 5298 to load the new backend (it runs the old build)."
+  - "Dev DB test data: leads/opportunities named 'E2E Catalogo <timestamp>' (and the 'x' lead from the first run) in tenant clinica-vida-saude, plus a few scheduled catalog events."
+qa_expectations_for_jules:
+  checks_required:
+    - "POST /api/public/catalog/order with and without preferredDate; past date and bad phone return 400; event is UTC 14:00-03:00 => 17:00Z for 'tarde'."
+    - "Tenant isolation: order for tenant A never creates events/leads in tenant B; calendar list only returns the caller's tenant events."
+    - "Calendar UI: week/day grid, overlap lanes, click-to-create, filters, detail actions; light and dark themes."

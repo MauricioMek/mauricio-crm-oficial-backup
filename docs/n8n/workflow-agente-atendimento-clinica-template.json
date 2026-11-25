@@ -1,0 +1,1858 @@
+{
+  "name": "Agente com UAZAPI Template Final",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "7febd9ae-4fc9-41f5-8baf-cc9636bb5cba",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        16,
+        32
+      ],
+      "id": "4750fb54-c762-4160-9819-bd2ddfd09203",
+      "name": "Webhook",
+      "webhookId": "7febd9ae-4fc9-41f5-8baf-cc9636bb5cba"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d6fe5730-76a5-4cfa-a241-cbd7c6211761",
+              "name": "Instância",
+              "value": "={{ $json.body.instanceName }}",
+              "type": "string"
+            },
+            {
+              "id": "f1798e49-bce0-4bf7-9224-200b2d9a49fa",
+              "name": "ChatId",
+              "value": "={{ $json.body.message.chatid }}",
+              "type": "string"
+            },
+            {
+              "id": "f0e2c6f6-5093-42a0-8cc7-9c48867a5887",
+              "name": "Text",
+              "value": "={{ $json.body.message.content.text || $json.body.message.content }}",
+              "type": "string"
+            },
+            {
+              "id": "fea5c723-d544-4e06-bf0d-f523b6d2ff7a",
+              "name": "fromMe",
+              "value": "={{ $json.body.message.fromMe }}",
+              "type": "string"
+            },
+            {
+              "id": "937aa694-c40f-4f39-a536-e6c6ad4586d9",
+              "name": "MessageType",
+              "value": "={{ $json.body.message.messageType }}",
+              "type": "string"
+            },
+            {
+              "id": "23e0e391-f844-4b1e-a11a-9e9b33ec3bbd",
+              "name": "MessageId",
+              "value": "={{ $json.body.message.messageid }}",
+              "type": "string"
+            },
+            {
+              "id": "c23cc446-c99f-4e85-a139-03ae4ad0ee91",
+              "name": "Nome Whatsapp",
+              "value": "={{ $json.body.message.senderName }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        32
+      ],
+      "id": "21939321-4f3e-4369-9b2f-3012e7537f6a",
+      "name": "Dados"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Set Message').item.json.message }}",
+        "options": {
+          "systemMessage": "Você é um amigo amigável que conversa sobre hobbies com os usuários."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        4704,
+        48
+      ],
+      "id": "aaf8133c-67e1-47de-b3f3-2290d496813c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        4592,
+        304
+      ],
+      "id": "ec4e0ac3-4c4e-431f-8581-6fa7275d5899",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "yiSU8tBfAg9kvOgM",
+          "name": "Curso UAZAPI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Dados').item.json['Instância'] }} {{ $('Dados').item.json.ChatId }} chats",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        4720,
+        304
+      ],
+      "id": "369edd25-daf3-46b3-8ab3-0b31983ba33a",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "MFUtYtVxAHXcSGQm",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "COLOQUE SUA URL AQUI",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('Dados').item.json.ChatId }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $('Envio de mensagens').item.json.message }}"
+            },
+            {
+              "name": "delay",
+              "value": "={{ $json.delay }}"
+            },
+            {
+              "name": "readchat",
+              "value": "true"
+            },
+            {
+              "name": "linkPreview",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        6368,
+        48
+      ],
+      "id": "a45afce7-d0af-47a5-95da-2a94bf86d706",
+      "name": "Enviar Mensagem",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gd5oqobgVMUK8qkR",
+          "name": "Header Instância Gui"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.MessageType }}",
+                    "rightValue": "=ExtendedTextMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "02810191-96d0-44b7-a0d2-c5e268093137"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "49198993-1142-4e5c-b667-869308b76a54",
+                    "leftValue": "={{ $json.MessageType }}",
+                    "rightValue": "Conversation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "48a9d8a2-8160-4edd-b0d4-04bdb4d204b8",
+                    "leftValue": "={{ $json.MessageType }}",
+                    "rightValue": "AudioMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6d55907b-4223-4712-a4c9-44e569f5f196",
+                    "leftValue": "={{ $json.MessageType }}",
+                    "rightValue": "ImageMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6db68674-7b92-4448-9f96-b6d5f350871a",
+                    "leftValue": "={{ $json.MessageType }}",
+                    "rightValue": "DocumentMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        480,
+        -16
+      ],
+      "id": "9f0bc8db-00ed-4746-856b-7a89255ba497",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cc4a2e13-ff2d-4ca5-b0f8-038eeeb10ebd",
+              "name": "message",
+              "value": "={{ $('Dados').item.json.Text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1376,
+        -224
+      ],
+      "id": "4723f654-fc49-4f10-b626-10d8ee2629ca",
+      "name": "Set Text Message"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3de11a6b-5fb5-41d9-93b0-a343b71f9ef0",
+              "name": "message",
+              "value": "={{ $json.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1744,
+        32
+      ],
+      "id": "9219b5e3-eb27-46c4-9e89-274c3f8ceff8",
+      "name": "Set Message"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "{{ SUA URL}}/message/download",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "{{ SEU TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "id",
+              "value": "={{ $('Dados').item.json.MessageId }}"
+            },
+            {
+              "name": "return_base64",
+              "value": "false"
+            },
+            {
+              "name": "generate_mp3",
+              "value": "true"
+            },
+            {
+              "name": "return_link",
+              "value": "false"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        736,
+        16
+      ],
+      "id": "f43edc3c-3590-43dd-a4c5-6cd7b8ed0d64",
+      "name": "Obter URL do áudio"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.fileURL }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        912,
+        16
+      ],
+      "id": "3e20a761-ddb2-4684-b8f3-5b37a768783c",
+      "name": "Baixar áudio"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        16
+      ],
+      "id": "74c52bb3-7b74-4eeb-829e-a1878ee4df03",
+      "name": "Transcrever áudio",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ViwZcelOzlXznM5c",
+          "name": "Aulas UAZAPI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e98c794e-ee22-4819-9159-54c1de3de3cd",
+              "name": "message",
+              "value": "={{ $json.content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1376,
+        16
+      ],
+      "id": "394e8401-fdfe-4260-b513-ce41ce7a8e5e",
+      "name": "Set Audio Message"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "{{ SUA URL}}/message/download",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "{{ SEU TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "id",
+              "value": "={{ $('Dados').item.json.MessageId }}"
+            },
+            {
+              "name": "return_base64",
+              "value": "false"
+            },
+            {
+              "name": "generate_mp3",
+              "value": "true"
+            },
+            {
+              "name": "return_link",
+              "value": "false"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        736,
+        224
+      ],
+      "id": "59a4537f-8448-4fff-a122-47540a71f098",
+      "name": "Obter URL da imagem"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.fileURL }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        912,
+        224
+      ],
+      "id": "252d2522-a15a-4b9a-b5ba-3f347034007f",
+      "name": "Baixar imagem"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "text": "**Análise detalhada da imagem (em Português):**\n1. **Descrição Geral:** Descreva o cenário e o assunto principal da imagem de forma concisa.\n2. **Detalhes e Elementos Chave:** Identifique e liste os elementos visuais mais importantes. Inclua cores proeminentes, objetos, pessoas, ações, e o ambiente (interno/externo).\n3. **Texto/Legendas (Se Houver):** Transcreva qualquer texto visível na imagem (placas, rótulos, legendas, etc.). Se não houver texto, mencione isso.\n4. **Contexto/Interpretação:** Forneça uma breve interpretação do que a imagem representa ou sugere (ex: tipo de lugar, emoção, evento).\n\n**A resposta final DEVE ser integralmente em Português.**",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        224
+      ],
+      "id": "06da311e-38e2-4c74-8103-43a34f9c899e",
+      "name": "Analisar Imagem",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CRrnPdEKwE6aURV4",
+          "name": "Equipe"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1e9455f-0a8d-4b76-8799-e61497bca78e",
+              "name": "message",
+              "value": "=O usuário enviou uma imagem. O conteúdo da imagem é o seguinte:\n\n{{ $json.content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1376,
+        224
+      ],
+      "id": "a7488c67-1eac-4aff-b1b7-b35b335973d8",
+      "name": "Set Image Message"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "{{ SUA URL}}/message/download",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "{{ SEU TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "id",
+              "value": "={{ $('Dados').item.json.MessageId }}"
+            },
+            {
+              "name": "return_base64",
+              "value": "false"
+            },
+            {
+              "name": "generate_mp3",
+              "value": "true"
+            },
+            {
+              "name": "return_link",
+              "value": "false"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        736,
+        432
+      ],
+      "id": "b05db835-d9dd-4aed-a007-180c14624997",
+      "name": "Obter URL do documento"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.fileURL }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        912,
+        432
+      ],
+      "id": "5e6f8cba-f39f-4bc6-8d22-87bd81748684",
+      "name": "Baixar documento"
+    },
+    {
+      "parameters": {
+        "resource": "document",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "text": "=**Tarefa: Análise e Transcrição de Documento (em Português)**\n\n1.  **Transcrição Integral:** Transcreva o texto completo do documento com a maior fidelidade possível. Mantenha a formatação essencial (parágrafos, listas) quando aplicável.\n2.  **Extração de Dados Chave:** Identifique e extraia as informações mais importantes do documento. Apresente estes dados em um formato de lista ou tabela (se for um documento estruturado como um formulário ou fatura).\n    * *Exemplos de dados chave:* Títulos, datas, nomes, valores monetários, números de referência, endereços.\n3.  **Resumo Funcional:** Forneça um resumo conciso (3-4 linhas) sobre a finalidade ou o conteúdo principal do documento.\n4.  **Estrutura de Resposta:** Use o idioma **Português** e utilize subtítulos ou marcadores (`*`) para organizar os três pontos acima. Se o documento estiver em outro idioma, transcreva-o fielmente no idioma original e inclua a tradução do Resumo Funcional para o Português.",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        432
+      ],
+      "id": "8a2b2f91-4f58-4ec9-bfea-c6c26976ac17",
+      "name": "Analisar documento",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CRrnPdEKwE6aURV4",
+          "name": "Equipe"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa1d56be-a62b-4076-b726-eadd72a60849",
+              "name": "message",
+              "value": "=O usuário enviou um documento. Segue a análise completa do documento:\n\n{{ $json.content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1376,
+        432
+      ],
+      "id": "cce276d6-3d14-41b7-917b-7e18690fbbd6",
+      "name": "Set Document Message"
+    },
+    {
+      "parameters": {
+        "content": "## Entrada de dados",
+        "height": 352,
+        "width": 400,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -16,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "be7c152b-fc8d-4a66-9f3a-47e5b5cb9db2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        736,
+        -224
+      ],
+      "id": "61c1b0a4-d886-4e98-a023-a8d83e36240c",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "content": "## Tratamento de mídias",
+        "height": 1056,
+        "width": 1408,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        432,
+        -336
+      ],
+      "typeVersion": 1,
+      "id": "55713abe-7ad0-413d-88ae-1139a735d328",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Agente de IA",
+        "height": 592,
+        "width": 720,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4512,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "13109631-b839-4f94-9050-4c1684293827",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Envio de mensagens (Saída)",
+        "height": 544,
+        "width": 1264,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5248,
+        -64
+      ],
+      "typeVersion": 1,
+      "id": "357371a2-583d-417c-bd5d-ddb55e0aec43",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "16dda1a8-c566-4d5a-867a-cea0a6740456",
+              "leftValue": "={{ $('Dados').item.json.fromMe }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2016,
+        32
+      ],
+      "id": "93720a50-93a3-49cc-a4e7-7f4a1fca14f4",
+      "name": "fromMe"
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "={{ $('Dados').item.json['Instância'] }} {{ $('Dados').item.json.ChatId }} block",
+        "value": "true",
+        "expire": true,
+        "ttl": 300
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        2368,
+        -272
+      ],
+      "id": "a4e237b2-d1fd-42af-a980-fd24f4b7ec57",
+      "name": "Bloqueio",
+      "credentials": {
+        "redis": {
+          "id": "zP1RadDSPlTXKYEG",
+          "name": "Aulas UAZAPI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "messages": {
+          "messageValues": [
+            {
+              "type": "ai",
+              "message": "={{ $('Set Message').item.json.message }}"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryManager",
+      "typeVersion": 1.1,
+      "position": [
+        2592,
+        -272
+      ],
+      "id": "1889bfc6-38d6-42cc-94ed-06c97063de22",
+      "name": "Inserir mensagem atendente"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "isBlocked",
+        "key": "={{ $('Dados').item.json['Instância'] }} {{ $('Dados').item.json.ChatId }} block",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        2368,
+        48
+      ],
+      "id": "25d654a0-5061-4e77-bec9-2f075c0d3385",
+      "name": "Buscar Chave Block",
+      "credentials": {
+        "redis": {
+          "id": "zP1RadDSPlTXKYEG",
+          "name": "Aulas UAZAPI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "497e723a-694a-4928-a797-316aa7c4a230",
+              "leftValue": "={{ $json.isBlocked }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2592,
+        48
+      ],
+      "id": "e065c3a5-3a5e-48e4-91b0-b31055498335",
+      "name": "isBlocked"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "messages": {
+          "messageValues": [
+            {
+              "type": "user",
+              "message": "={{ $('Set Message').item.json.message }}"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryManager",
+      "typeVersion": 1.1,
+      "position": [
+        2960,
+        -272
+      ],
+      "id": "d963751f-e066-47ff-8449-dd9220d3479d",
+      "name": "Inserir mensagem cliente"
+    },
+    {
+      "parameters": {
+        "content": "## Bloqueio",
+        "height": 784,
+        "width": 1408,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1952,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "d3afd4a5-7536-4f78-8972-1fb6f94dc9c2",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "operation": "push",
+        "list": "={{ $('Dados').item.json['Instância'] }} {{ $('Dados').item.json.ChatId }} temp",
+        "messageData": "={{ $('Set Message').item.json.message }}",
+        "tail": true
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        3488,
+        -320
+      ],
+      "id": "9aa255f0-8336-4c3b-9bf9-b4691a4986bd",
+      "name": "Mensagem temporária",
+      "credentials": {
+        "redis": {
+          "id": "zP1RadDSPlTXKYEG",
+          "name": "Aulas UAZAPI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3488,
+        -112
+      ],
+      "id": "5af2a884-2b0b-4be6-9e80-5a8a5c7da24d",
+      "name": "Espera",
+      "webhookId": "c4832a1d-2b78-4ad4-ab11-fdb457c62b48"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "messages",
+        "key": "={{ $('Dados').item.json['Instância'] }} {{ $('Dados').item.json.ChatId }} temp",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        3488,
+        64
+      ],
+      "id": "568e44ca-0486-4f70-8b83-ae39c725a4c4",
+      "name": "Buscar Mensagens",
+      "credentials": {
+        "redis": {
+          "id": "zP1RadDSPlTXKYEG",
+          "name": "Aulas UAZAPI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dfb1c34c-4f42-4e70-ae2c-a63779831717",
+              "leftValue": "={{ $json.messages.last() }}",
+              "rightValue": "={{ $('Set Message').item.json.message }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3712,
+        64
+      ],
+      "id": "02c52675-eb12-45b6-a023-db5aa8ce16b4",
+      "name": "Mensagem final?"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "={{ $('Dados').item.json['Instância'] }} {{ $('Dados').item.json.ChatId }} temp"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        3936,
+        48
+      ],
+      "id": "53d843a2-8ef3-4c12-8c2b-238d68110d9f",
+      "name": "Deletar Lista Temporária",
+      "credentials": {
+        "redis": {
+          "id": "hjGfT8c5XIqpv4N1",
+          "name": "Redis curson8n"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e6e60eb4-674c-4115-8b5c-284c9e3d2f7b",
+              "name": "message",
+              "value": "={{ $json.messages.join(\" \") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4144,
+        48
+      ],
+      "id": "0c8fb90d-13e4-4505-a57d-19e6f7fd75e4",
+      "name": "Mensagem Final"
+    },
+    {
+      "parameters": {
+        "content": "## Buffer",
+        "height": 688,
+        "width": 896
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3424,
+        -400
+      ],
+      "typeVersion": 1,
+      "id": "a15306a4-a015-4d1c-9bca-676c8d5871a4",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Formate e separe a seguinte mensagem de forma natural para ser enviada no Whatsapp sem alterar nada do conteúdo original, apenas divida.\n\nRegras gerais:\n1. Não utilize markdown, apenas textos simples.\n\nMensagem para dividir:\n\n{{ $json.output }}",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        5280,
+        48
+      ],
+      "id": "9be03f22-862c-422b-a993-bf342a4bbb3b",
+      "name": "Dividir Mensagens"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"messages\": [\"Splitted Message 1\", \"Splitted Message 2\", \"Splitted Message 3\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        5440,
+        336
+      ],
+      "id": "1dd5fd2a-eac1-485c-a4ae-b47860eaa89d",
+      "name": "Formato"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-nano"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        5280,
+        336
+      ],
+      "id": "2cfd743f-80b6-47b1-bb57-692402a7bd5b",
+      "name": "4.1 Nano",
+      "credentials": {
+        "openAiApi": {
+          "id": "Qt3FVxZczWq0a6nH",
+          "name": "Equipe"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        5856,
+        48
+      ],
+      "id": "ed4fa611-8c96-4213-8711-f7d5c9a4915d",
+      "name": "Envio de mensagens"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.messages",
+        "options": {
+          "destinationFieldName": "message"
+        }
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        5648,
+        48
+      ],
+      "id": "3b75d801-f15a-4cfb-9933-abd122fe26b3",
+      "name": "Mensagens"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Entrada esperada: uma string chamada \"text\" (pode vir de um campo anterior)\nconst text = $input.first().json.message || \"\"; \n\n// Tempo médio de digitação por caractere (em milissegundos)\nconst msPerChar = 80; \n\n// Cálculo básico do tempo\nlet delay = text.length * msPerChar;\n\n// Limita entre 1s (mínimo) e 10s (máximo)\ndelay = Math.min(Math.max(delay, 1000), 10000);\n\n// Retorna o delay em milissegundos\nreturn [{ delay }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6112,
+        48
+      ],
+      "id": "ad979d78-1833-4d52-943f-37427c20514c",
+      "name": "Calcular tempo de digitação"
+    },
+    {
+      "parameters": {
+        "content": "## Altere aqui!\n\nInsira a sua SERVER URL da UAZAPI\nE\nHEADER AUTH com token da sua instância\n\n(Reveja Aula 4)",
+        "height": 464,
+        "width": 304,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6256,
+        -192
+      ],
+      "typeVersion": 1,
+      "id": "7368ff84-dc90-42d4-b358-c0ffa53b6de9",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## Altere aqui!\n\nInsira a sua SERVER URL da UAZAPI\nE\nHEADER AUTH com token da sua instância\n\n(Reveja Aula 4)",
+        "height": 720,
+        "width": 176,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        720,
+        -112
+      ],
+      "typeVersion": 1,
+      "id": "bdd5dec7-3d87-4f04-8f38-3977e11634e2",
+      "name": "Sticky Note7"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-queue-n8n-webhook.2qhmpw.easypanel.host",
+            "user-agent": "uazapiGO-Webhook/1.0",
+            "content-length": "2721",
+            "accept-encoding": "gzip",
+            "content-type": "application/json",
+            "x-forwarded-for": "187.45.178.254",
+            "x-forwarded-host": "n8n-queue-n8n-webhook.2qhmpw.easypanel.host",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "964bce9ec9ad",
+            "x-real-ip": "187.45.178.254"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "BaseUrl": "https://curson8n.uazapi.com",
+            "EventType": "messages",
+            "chat": {
+              "chatbot_agentResetMemoryAt": 0,
+              "chatbot_disableUntil": 0,
+              "chatbot_lastTriggerAt": 0,
+              "chatbot_lastTrigger_id": "",
+              "id": "r1218ecfd81cee7",
+              "image": "",
+              "imagePreview": "https://pps.whatsapp.net/v/t61.24694-24/453965997_838242848276694_2943125526054993193_n.jpg?stp=dst-jpg_s96x96_tt6&ccb=11-4&oh=01_Q5Aa3AGnPNDIIu_0lU2V2RErSv5ROzd_dSfccRGnQ6j-qNrKMA&oe=6920B118&_nc_sid=5e03e0&_nc_cat=102",
+              "lead_assignedAttendant_id": "",
+              "lead_email": "",
+              "lead_field01": "",
+              "lead_field02": "",
+              "lead_field03": "",
+              "lead_field04": "",
+              "lead_field05": "",
+              "lead_field06": "",
+              "lead_field07": "",
+              "lead_field08": "",
+              "lead_field09": "",
+              "lead_field10": "",
+              "lead_field11": "",
+              "lead_field12": "",
+              "lead_field13": "",
+              "lead_field14": "",
+              "lead_field15": "",
+              "lead_field16": "",
+              "lead_field17": "",
+              "lead_field18": "",
+              "lead_field19": "",
+              "lead_field20": "",
+              "lead_fullName": "",
+              "lead_isTicketOpen": false,
+              "lead_kanbanOrder": 0,
+              "lead_name": "",
+              "lead_notes": "",
+              "lead_personalid": "",
+              "lead_status": "",
+              "lead_tags": [],
+              "name": "Guilherme Eu",
+              "owner": "554591579063",
+              "phone": "+55 45 8417-8988",
+              "wa_archived": false,
+              "wa_chatid": "554584178988@s.whatsapp.net",
+              "wa_contactName": "Guilherme Eu",
+              "wa_ephemeralExpiration": 0,
+              "wa_fastid": "554591579063:554584178988",
+              "wa_isBlocked": false,
+              "wa_isGroup": false,
+              "wa_isGroup_admin": false,
+              "wa_isGroup_announce": false,
+              "wa_isGroup_community": false,
+              "wa_isGroup_member": false,
+              "wa_isPinned": false,
+              "wa_label": [],
+              "wa_lastMessageSender": "554584178988@s.whatsapp.net",
+              "wa_lastMessageTextVote": "Me fala sobre os tipos de jogos existentes",
+              "wa_lastMessageType": "ExtendedTextMessage",
+              "wa_lastMsgTimestamp": 1762968186000,
+              "wa_muteEndTime": 0,
+              "wa_name": "Guilherme Lazarotto",
+              "wa_unreadCount": 14
+            },
+            "instanceName": "Gui",
+            "message": {
+              "buttonOrListid": "",
+              "chatid": "554584178988@s.whatsapp.net",
+              "content": {
+                "text": "Me fala sobre os tipos de jogos existentes",
+                "previewType": 0,
+                "contextInfo": {
+                  "ephemeralSettingTimestamp": 1761773061,
+                  "disappearingMode": {
+                    "initiator": 0,
+                    "trigger": 1,
+                    "initiatedByMe": false
+                  }
+                },
+                "inviteLinkGroupTypeV2": 0
+              },
+              "convertOptions": "",
+              "edited": "",
+              "fromMe": false,
+              "groupName": "Unknown",
+              "id": "554591579063:3EB0FDC4B7A7570251AEC4",
+              "isGroup": false,
+              "mediaType": "",
+              "messageTimestamp": 1762968186000,
+              "messageType": "ExtendedTextMessage",
+              "messageid": "3EB0FDC4B7A7570251AEC4",
+              "owner": "554591579063",
+              "quoted": "",
+              "reaction": "",
+              "sender": "554584178988@s.whatsapp.net",
+              "senderName": "Guilherme Lazarotto",
+              "sender_lid": "207369627779146@lid",
+              "sender_pn": "554584178988@s.whatsapp.net",
+              "source": "web",
+              "status": "",
+              "text": "Me fala sobre os tipos de jogos existentes",
+              "track_id": "",
+              "track_source": "",
+              "type": "text",
+              "vote": "",
+              "wasSentByApi": false
+            },
+            "owner": "554591579063",
+            "token": "50c540b7-a9bc-4a12-b237-352ab8434d05"
+          },
+          "webhookUrl": "https://n8n-queue-n8n-webhook.2qhmpw.easypanel.host/webhook/f65a7979-89c9-478d-95b1-a18bf65e116c",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Inserir mensagem atendente",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Inserir mensagem cliente",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Dividir Mensagens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Obter URL do áudio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Obter URL da imagem",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Obter URL do documento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Text Message": {
+      "main": [
+        [
+          {
+            "node": "Set Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Message": {
+      "main": [
+        [
+          {
+            "node": "fromMe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obter URL do áudio": {
+      "main": [
+        [
+          {
+            "node": "Baixar áudio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baixar áudio": {
+      "main": [
+        [
+          {
+            "node": "Transcrever áudio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcrever áudio": {
+      "main": [
+        [
+          {
+            "node": "Set Audio Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Audio Message": {
+      "main": [
+        [
+          {
+            "node": "Set Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obter URL da imagem": {
+      "main": [
+        [
+          {
+            "node": "Baixar imagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baixar imagem": {
+      "main": [
+        [
+          {
+            "node": "Analisar Imagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analisar Imagem": {
+      "main": [
+        [
+          {
+            "node": "Set Image Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Image Message": {
+      "main": [
+        [
+          {
+            "node": "Set Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obter URL do documento": {
+      "main": [
+        [
+          {
+            "node": "Baixar documento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baixar documento": {
+      "main": [
+        [
+          {
+            "node": "Analisar documento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analisar documento": {
+      "main": [
+        [
+          {
+            "node": "Set Document Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Document Message": {
+      "main": [
+        [
+          {
+            "node": "Set Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "Set Text Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fromMe": {
+      "main": [
+        [
+          {
+            "node": "Bloqueio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Buscar Chave Block",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bloqueio": {
+      "main": [
+        [
+          {
+            "node": "Inserir mensagem atendente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Chave Block": {
+      "main": [
+        [
+          {
+            "node": "isBlocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "isBlocked": {
+      "main": [
+        [
+          {
+            "node": "Inserir mensagem cliente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mensagem temporária",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagem temporária": {
+      "main": [
+        [
+          {
+            "node": "Espera",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Espera": {
+      "main": [
+        [
+          {
+            "node": "Buscar Mensagens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Mensagens": {
+      "main": [
+        [
+          {
+            "node": "Mensagem final?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagem final?": {
+      "main": [
+        [
+          {
+            "node": "Deletar Lista Temporária",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deletar Lista Temporária": {
+      "main": [
+        [
+          {
+            "node": "Mensagem Final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagem Final": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formato": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Dividir Mensagens",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4.1 Nano": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Dividir Mensagens",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dividir Mensagens": {
+      "main": [
+        [
+          {
+            "node": "Mensagens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar Mensagem": {
+      "main": [
+        [
+          {
+            "node": "Envio de mensagens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envio de mensagens": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Calcular tempo de digitação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagens": {
+      "main": [
+        [
+          {
+            "node": "Envio de mensagens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular tempo de digitação": {
+      "main": [
+        [
+          {
+            "node": "Enviar Mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ae790422-a349-467a-9110-965720c456e5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "565daf89db6fa90c1687cea7cc5a050936df2963cf8a738a3fc829e314413369"
+  },
+  "id": "Ru5SD9OpPbHjwNbV",
+  "tags": []
+}

@@ -1,0 +1,41 @@
+task: TASK-WHATSAPP-AI-WHITELIST-TEST-MODE
+title: "Modo Homologação e Whitelist de Números para Teste Seguro da IA no WhatsApp"
+date: 2026-11-06
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/backend-domain-feature/SKILL.md
+  - .ai/skills/m2k-central-atendimento-inteligente/SKILL.md
+  - .ai/skills/m2k-whatsapp-ai-attendance/SKILL.md
+  - .ai/skills/frontend-workspace/SKILL.md
+
+context: >
+  Durante a fase de testes e configuração do atendimento virtual, ativar a IA globalmente
+  na instância do WhatsApp traz o risco de responder clientes reais, fornecedores ou contatos
+  pessoais indevidamente. O lojista/desenvolvedor precisa de um Modo de Homologação (Whitelist)
+  onde a IA responda EXCLUSIVAMENTE a números de teste autorizados, ignorando 100% dos demais.
+
+objectives:
+  1_domain_and_persistence:
+    - Adicionar à entidade Tenant:
+        - bool WhatsappAiTestMode (default false)
+        - string? WhatsappAiTestNumbers (números de teste autorizados normalizados)
+    - Gerar migration do EF Core e atualizar ApplicationDbContextModelSnapshot.
+  2_backend_filtering_logic:
+    - Em WhatsAppAssistantContext.cs e ProcessWhatsAppInboundCommand.cs:
+        - Validar se tenant.WhatsappAiTestMode está ativo.
+        - Se ativo: a IA só gera resposta (AiShouldReply / AssistantContext) se o remetente bater com um dos números autorizados em WhatsappAiTestNumbers.
+        - Se o número não for autorizado durante o modo de teste, a mensagem é registrada como histórico, mas a IA NÃO responde (silêncio total).
+        - Se inativo (produção): fluxo normal de atendimento público, respeitando a lista de silêncio existente.
+  3_api_and_frontend_ui:
+    - Expor leitura e atualização de WhatsappAiTestMode e WhatsappAiTestNumbers nos endpoints de configurações de atendimento.
+    - Na tela /app/attendance (Atendimento Virtual) e no drawer flutuante do WhatsApp:
+        - Inserir card com destaque 'Modo de Homologação (Teste Seguro)':
+            - Switch liga/desliga 'Responder somente a números de teste'.
+            - Input para cadastrar o(s) número(s) autorizado(s) (ex: WhatsApp pessoal do lojista).
+            - Alerta visual claro quando ativo: 'Modo Teste Ativo: a IA não responderá clientes reais'.
+  4_governance_and_tests:
+    - Adicionar testes de unidade em tests/M2K.UnitTests cobrindo a trava do modo teste (permitido vs silenciado).
+    - Garantir que dotnet test continue 100% verde.
+

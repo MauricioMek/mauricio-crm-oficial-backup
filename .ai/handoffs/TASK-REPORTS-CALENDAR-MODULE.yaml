@@ -1,0 +1,33 @@
+task_id: "M2K-REPORTS-CALENDAR"
+builder: "antigravity"
+timestamp: "2026-11-11T13:54:00Z"
+git:
+  branch: "agent/antigravity"
+  base_commit: "c51bdcd"
+scope:
+  module: "SalesAnalyticsAndCalendar"
+  controllers_touched:
+    - "Controllers/Crm/ReportsController.cs"
+  domain_entities:
+    - "CustomerOrder.cs"
+  application_features:
+    - "src/M2K.Application/Features/Reports/DTOs/ReportDtos.cs"
+    - "src/M2K.Application/Features/Reports/Queries/GetDailySalesReport/GetDailySalesReportQuery.cs"
+    - "src/M2K.Application/Features/Reports/Queries/GetMonthlySalesSummary/GetMonthlySalesSummaryQuery.cs"
+  frontend_touched:
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS (dotnet build successful)"
+  unit_tests: "PASS (296/296 tests green in M2K.UnitTests)"
+  frontend_tests: "PASS (229/229 tests green across 62 suites)"
+  smoke_test: "PASS (Daily sales closing, average ticket, freight segregation, products vs services split, monthly calendar summary, and CSV export verified)"
+qa_expectations_for_jules:
+  checks_required:
+    - "Verify America/Sao_Paulo UTC-3 day and month bounds"
+    - "Verify Zero Paper average ticket formula (TotalSalesAmount / PaidOrdersCount)"
+    - "Verify delivery freight segregation from physical products total"
+    - "Verify tenant isolation on daily-sales and monthly-summary endpoints"

@@ -1,0 +1,24 @@
+task_id: "TASK-WHATSAPP-AI-OFF"
+builder: "cursor"
+timestamp: "2026-10-28T13:46:00Z"
+git:
+  branch: "develop"
+  base_commit: "e0f4155"
+  head_commit: "6cf594c"
+scope:
+  module: "WhatsApp"
+  controllers_touched:
+    - "Controllers/Crm/WhatsAppConnectionController.cs"
+  domain_entities:
+    - "Tenant.cs"
+assessment:
+  declared_risk: "HIGH"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (live workflow active, silence node wired before OpenAI, API migrated and restarted)"
+qa_expectations_for_jules:
+  checks_required:
+    - "POST /api/public/webhooks/whatsapp/ignored returns ignored true for 556796054859 on clinica-vida-saude"
+    - "PUT /api/crm/whatsapp/assistant with enabled false silences every number"
+    - "Listed numbers still create the CRM record and never call Evolution sendText"

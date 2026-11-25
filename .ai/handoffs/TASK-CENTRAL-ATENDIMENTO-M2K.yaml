@@ -1,0 +1,28 @@
+task: TASK-CENTRAL-ATENDIMENTO-M2K
+date: 2026-11-04
+status: SPECIFIED_READY_FOR_IMPLEMENTATION
+summary: >
+  Especificação e blueprint completo da Central de Atendimento Profissional M2K com IA.
+  Abrange transbordo humano seguro via menu numérico anti-injection, sinalizador sonoro/visual,
+  notificação no WhatsApp pessoal do dono, switch granular da IA (bolinha por conversa),
+  separação formal de Link de Acompanhamento (/status/) vs Link Pessoal (/d/),
+  expiração LGPD de dados de visitantes (24h) e fluxo dedicado para agendamento de serviços.
+skill_reference: .ai/skills/m2k-central-atendimento-inteligente/SKILL.md
+components:
+  - backend_ai_tools:
+      - tool: request_human_intervention (reasonCode 1..6, mute AI, trigger alert)
+      - owner_alert: WhatsApp notification to OwnerAlertPhone with direct wa.me link
+      - real_time_signaling: web panel badge + Web Audio API chime
+  - lgpd_governance:
+      - ephemeral_order_status_link: /status/{orderId} (read-only, no account required)
+      - personal_delivery_link: /d/{code} (only created upon post-checkout opt-in consent)
+      - transient_session_ttl: 24h cleanup job for unregistered visitors
+  - live_attendance_ui:
+      - toggle_switch: 1-click mute/unmute AI per conversation (green/orange)
+      - configurable_welcome_message: max 300 chars
+  - services_vs_products:
+      - services: date/slot scheduling, duration, presencial/online/domicilio modality
+      - products: cart, delivery/pickup, freight
+test_suite_status:
+  unit_tests: 155/155 passing
+  backend_build: 0 errors

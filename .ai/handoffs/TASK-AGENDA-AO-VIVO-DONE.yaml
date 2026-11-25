@@ -1,0 +1,26 @@
+task: TASK-AGENDA-AO-VIVO-DONE
+title: "Agenda ao Vivo (/app/agenda) e alternância rápida com Pedidos ao Vivo"
+date: 2026-11-09
+author: claude
+status: done
+
+decision: "Um só componente (Views.renderLiveBoard) em dois modos, em vez de duas telas copiadas: 'orders' mostra produtos, 'agenda' mostra agendamentos (kind service ou com horário). Zero duplicação do drag and drop, do OrderWatch e do som."
+
+delivered:
+  - "Rota /app/agenda, item 'Agenda ao Vivo' no menu logo abaixo de Pedidos ao Vivo, atalho na paleta e bolha própria com o número de agendamentos aguardando"
+  - "Alternador [📦 Pedidos ao Vivo] [🗓️ Agenda ao Vivo] no cabeçalho das duas telas, com a contagem de 'recebidos' do outro lado"
+  - "Colunas da agenda: Aguardando Confirmação, Confirmado, Em Atendimento, Atendido / Concluído (received, preparing, ready, completed)"
+  - "Mesmo drag and drop de 2c89c79 (draggable, alvo válido, rejeição de etapa inválida, faixa 'Solte aqui para cancelar o agendamento' com confirmModal, atualização otimista, PATCH /api/crm/orders/{id}/status e rollback com toast)"
+  - "Cards de agendamento: faixa com data e hora e 'começa em X min' / 'horário passou há X min', selo de modalidade, nome, telefone, wa.me de confirmação; ordenados pelo horário mais próximo"
+  - "OrderWatch: bolhas separadas (pedidos x agenda), aviso 'Novo agendamento de X' e bip quando entra um agendamento novo ou um card reaberto de cancelado volta para a primeira coluna"
+  - "Resumo e contadores de cada tela agora saem do que está na tela (antes usavam o resumo do servidor com todos os tipos misturados)"
+  - "agenda-live.test.js (novo) e alerts-center.test.js ajustado ao novo paintBadges; 176 de frontend verdes"
+
+changes_of_behavior:
+  - "Pedidos ao Vivo deixa de mostrar agendamentos: eles aparecem só em Agenda ao Vivo. O alternador e a bolha do menu avisam quando há agendamento aguardando."
+  - "O sino da Central de Alertas continua somando pedidos + agendamentos + conversas."
+
+notes:
+  - "Backend sem mudança. Verificado em 5298 com linhas inseridas na tabela: agenda ordenada, alternador, arraste de serviço persistido e coluna inválida recusada; dados de teste removidos."
+  - "O toast 'Novo agendamento' foi coberto por teste estático (a bolha atualizou no poll real)."
+  - "Pedidos 'Abrir Cardápio' e 'Simular Pedido de Teste' (outro agente) ainda estão só no working tree: no modo agenda o simulador não aparece."

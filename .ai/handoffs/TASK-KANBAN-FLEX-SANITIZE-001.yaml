@@ -1,0 +1,40 @@
+task_id: "TASK-KANBAN-FLEX-SANITIZE-001"
+builder: "codex"
+timestamp: "2026-10-13T00:00:00-03:00"
+git:
+  branch: "develop"
+  base_commit: "337a157"
+  head_commit: "4af421c"
+scope:
+  module: "PipelinesAndOpportunities"
+  files:
+    - "src/M2K.Domain/Entities/Opportunity.cs"
+    - "src/M2K.Domain/Events/OpportunityEvents.cs"
+    - "src/M2K.Application/Features/Opportunities/Commands/ChangeOpportunityStage/ChangeOpportunityStageCommand.cs"
+    - "src/M2K.Application/Features/Pipelines/Commands/CreatePipeline/CreatePipelineCommandHandler.cs"
+    - "src/M2K.Application/Features/Pipelines/Queries/GetPipelineBoard/GetPipelineBoardQueryHandler.cs"
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+    - "wwwroot/index.html"
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS - Release solution build, 0 warnings, 0 errors"
+  unit_tests: "PASS - 110/110"
+  frontend_tests: "PASS - 72/72"
+  javascript_syntax: "PASS - node --check wwwroot/app.js"
+  integration_tests: "NOT RUN - only a missing namespace import was repaired so the solution could compile"
+behavior:
+  - "Moving Won or Lost opportunities reopens them and emits OpportunityReopened"
+  - "Reopening and stage movement are audit-recorded"
+  - "New API-created pipelines receive Novo, Qualificação, Proposta and Fechamento when no valid stages are supplied"
+  - "Existing empty pipelines are provisioned when their board is loaded"
+  - "Closed cards are draggable and retain optimistic rollback on API failure"
+  - "Landing content is hidden/inert outside the landing route and Kanban headers are contained below a solid topbar"
+qa_expectations_for_jules:
+  checks_required:
+    - "Move Won and Lost opportunities across stages and verify status becomes Open"
+    - "Load a tenant pipeline with zero stages and verify exactly four ordered defaults are created"
+    - "Create a pipeline without InitialStages and verify the four defaults"
+    - "Verify landing header never overlaps authenticated CRM routes"

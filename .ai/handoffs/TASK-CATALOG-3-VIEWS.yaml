@@ -1,0 +1,22 @@
+task: TASK-CATALOG-3-VIEWS
+agent: claude (builder)
+date: 2026-11-04
+summary: >
+  Catalogo publico refeito como SPA de 3 telas no padrao Zero Paper: #view-menu (Cardapio), #view-cart (Revise os itens) e
+  #view-checkout (Finalizar pedido), sem modal de carrinho/checkout. Modal so para escolher quantidade e observacao do item.
+files: [wwwroot/catalog.js, wwwroot/catalog.css, wwwroot/catalog.html, wwwroot/index.html (cache-bust), tests/frontend/public-catalog.test.js (asserts)]
+ui:
+  - Menu: logo + nome + subtitulo + badge (Aberto/Fechado), busca arredondada, carrossel de categorias com miniatura circular
+    (foto da categoria, senao foto do 1o item, senao inicial) e underline preto na ativa; cards horizontais com foto 80px a direita.
+  - Carrinho: card "Revise os itens" (chip SEU PEDIDO, contagem + total, serifada, linhas com foto, "1x · R$ un.", stepper bege,
+    Editar, Remover, Subtotal, botao preto "Finalizar pedido").
+  - Finalizar: modalidade, frete por CEP, dados, pagamento (Pix, Cartao, Dinheiro com troco, Pagar no caixa), botao Confirmar e Enviar Pedido.
+  - Barra inferior (mobile): Cardapio / Carrinho (badge) / Finalizar + TOTAL; aba ativa em pilula bege.
+  - Desktop >=1024px: container 1100px centralizado, carrinho fixo na lateral, barra inferior oculta, checkout centralizado.
+api: sem mudancas (mesmos endpoints /api/public/catalog/{id}, /freight, /order); WhatsApp final preservado.
+verified (navegador, 5298): mobile 375 e desktop 1280; adicionar, modal do item (qtd+observacao), carrinho, checkout, troco invalido barrado,
+  pedido enviado e mensagem do WhatsApp; pedido de teste removido do banco por SQL. Frontend 113/113.
+not_done:
+  - Pix com copia de chave: nao ha chave Pix no cadastro da empresa; hoje o card diz que a empresa envia a chave no WhatsApp.
+  - Adicionais/opcionais com acrescimo (sem modelo no backend).
+notes: sem navegacao por history API (o catalogo tambem monta dentro do SPA do app em /c/..., pushState poderia remontar a tela).

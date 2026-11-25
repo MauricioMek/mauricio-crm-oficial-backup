@@ -1,0 +1,35 @@
+task_id: "KANBAN-SIMPLIFY"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-13T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "d8f606a"
+  head_commit: "6978dac"
+scope:
+  module: "CrmPipeline"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+    - "src/M2K.Infrastructure/Identity/TenantAdminService.cs"
+notes:
+  - "The working-tree changes were authored by another agent; this task reviewed, fixed and committed them."
+changes:
+  - "renderPipeline: removed 'Novo pipeline'/'Etapas' buttons and modals; selector hidden when the tenant has a single pipeline; empty-column hint 'Solte aqui para mover' kept in sync on drop."
+  - "Frontend auto-creates 'Pipeline Comercial' (Novo, Qualificacao, Proposta, Fechamento) via Api.crm.pipelines.create when the tenant has no pipeline."
+  - "TenantAdminService.CreateTenant seeds the same 4-stage pipeline. FIX: stages are stamped with tenant.Id explicitly, because StampTenant is a no-op when the SuperAdmin (no tenant in context) saves; otherwise stages would be saved with an empty TenantId."
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS: web project built to alternate OutDir, 0 warnings, 0 errors"
+  smoke_test: "PASS: dotnet test M2K.UnitTests 109/109; node --test tests/frontend/*.test.js 72/72; node --check app.js"
+open_items:
+  - "Walkthrough/plan mention seeding in GetPipelineBoardQueryHandler; not done (a query handler writing data). Seeding is in tenant provisioning and the frontend instead. Existing tenants rely on the frontend auto-create, which needs Pipeline.Manage permission and can race (duplicate pipelines) if two tabs open at once."
+  - "Dropzone min-height unchanged (existing 390px), not the 450-480px in the plan."
+qa_expectations_for_jules:
+  checks_required:
+    - "Create tenant via POST /api/admin/tenants: the tenant has one pipeline with 4 stages visible to that tenant only (TenantId set on pipeline and stages)."
+    - "Tenant without pipelines opens /app/pipeline: board appears with 4 columns; a user without Pipeline.Manage gets a clear error."
+    - "Empty-column hint toggles correctly while dragging cards in and out."

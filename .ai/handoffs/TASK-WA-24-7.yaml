@@ -1,0 +1,24 @@
+task_id: "TASK-WA-24-7"
+builder: "cursor"
+timestamp: "2026-10-30T15:30:00Z"
+git:
+  branch: "develop"
+  base_commit: "9142682"
+  head_commit: "85ffe3e"
+scope:
+  module: "WhatsApp"
+  controllers_touched:
+    - "Controllers/PublicWhatsAppController.cs"
+  domain_entities: []
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (WhatsAppSilenceTests 7/7)"
+qa_expectations_for_jules:
+  checks_required:
+    - "systemPrompt contains the tenant name as atendente virtual da empresa"
+    - "withinServiceWindow false still leaves replyAllowed true when the number is not silenced and the fuse is closed"
+    - "Closed prompt includes FECHADO and the configured hours"
+    - "n8n still must read systemPrompt for the customer to hear this"

@@ -1,0 +1,25 @@
+task: TASK-ORDERS-DND-AND-SERVICE-CARDS-DONE
+title: "Drag-and-drop nativo e cards distintos de produto e serviço em /app/orders"
+date: 2026-11-09
+author: claude
+status: done
+
+delivered:
+  drag_and_drop:
+    - "Cards ativos draggable=true (cancelados não); dragstart grava o id em dataTransfer 'text/plain' e aplica .is-dragging; colunas viram alvo com data-drop; .is-dragover destaca com a cor da marca; colunas que o backend recusa ficam .is-drop-no e não aceitam o drop"
+    - "Só as transições que CustomerOrder.MoveTo aceita são alvos (uma etapa por vez); faixa 'Solte aqui para cancelar' aparece durante o arraste e usa o confirmModal"
+    - "moveOrder: atualização otimista, PATCH /api/crm/orders/{id}/status e, se falhar, o card volta para a coluna anterior com toast de erro; polls não desfazem um movimento em andamento; o quadro não é reconstruído no meio do arraste"
+    - "Botões de avançar/voltar (data-move) continuam para toque e teclado e usam a mesma rotina"
+  cards:
+    - "Produto: selo Entrega (endereço) ou Retirada no Balcão, itens em destaque, tempo decorrido com alerta de atraso acima de 10 min (recebido ou em preparo)"
+    - "Serviço: faixa com dia e hora do agendamento, selo Presencial / Online / Em Domicílio, estado em linguagem de agenda (Aguardando confirmação, Confirmado, Em atendimento, Atendido), borda lateral roxa, wa.me com mensagem de confirmação do horário; ordenado pelo horário do agendamento; alerta quando o horário passou"
+  backend: "Sem mudança: OrderDto já devolve kind, scheduledAt e serviceModality"
+  tests: "orders-live.test.js ganhou 2 blocos (drag and drop; produto vs serviço). 167 de frontend verdes na árvore de trabalho"
+
+proposal_for_services:
+  - "Serviço não é 'preparado': as mesmas 4 colunas funcionam, mas o card troca a linguagem (confirmar, atender) e a ordenação passa a ser pelo horário marcado, não pela espera."
+  - "Proposta melhor (não feita): uma visão 'Agenda do dia' por hora para serviços, com a esteira ficando só para produtos. Também faltam dados: link de vídeo da modalidade online e endereço do atendimento em domicílio não são campos do pedido (o endereço só existe nas observações)."
+
+notes:
+  - "Verificado em 5298 com eventos de drag reais disparados por script: movimento válido persiste, coluna inválida recusa, falha simulada da API reverte e mostra o erro. Dados de teste removidos."
+  - "O catálogo de teste só tem serviços presenciais; os cards de produto foram vistos com linhas inseridas na tabela."

@@ -1,0 +1,23 @@
+task_id: "TASK-WA-CATALOG-HUB"
+builder: "cursor"
+timestamp: "2026-10-30T16:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "e777f01"
+  head_commit: "7c07010"
+scope:
+  module: "Catalog"
+  controllers_touched: []
+  domain_entities: []
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (products hub on /app/products; public catalog lists a new active item and drops it after deactivate)"
+qa_expectations_for_jules:
+  checks_required:
+    - "Products screen shows Catálogo Digital da sua Empresa with /catalog.html?c={slug}"
+    - "Copy shows the check state when clipboard is allowed"
+    - "Color and theme PUT /api/tenant/catalog-appearance"
+    - "An active product appears on the public catalog without a republish step"

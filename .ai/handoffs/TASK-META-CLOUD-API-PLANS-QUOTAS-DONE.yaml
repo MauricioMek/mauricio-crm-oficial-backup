@@ -1,0 +1,34 @@
+task: TASK-META-CLOUD-API-PLANS-QUOTAS-DONE
+title: "Meta Cloud API, 3 planos com vitrine de recursos e cotas de mensageria no SuperAdmin"
+date: 2026-11-09
+author: claude
+status: code_done_pending_external_setup
+
+delivered:
+  meta_webhook_and_sender:
+    - "GET /api/public/webhooks/whatsapp: handshake hub.mode=subscribe + hub.verify_token (WhatsApp:Meta:VerifyToken, comparação em tempo constante) devolve hub.challenge em texto puro 200; sem token configurado ou token errado = 403"
+    - "POST na mesma URL aceita os dois formatos: payload oficial da Meta (object=whatsapp_business_account, assinatura X-Hub-Signature-256 validada com WhatsApp:Meta:AppSecret; sem AppSecret = 503; assinatura errada = 401) e o payload do relay n8n (comportamento antigo preservado)"
+    - "MetaWebhookParser lê entry[].changes[].value.messages[] (texto, botão, resposta interativa, mídia com legenda, áudio/figurinha como [tipo]), ignora recibos de entrega, e ProcessMetaWebhookCommand encaminha cada mensagem ao ProcessWhatsAppInboundCommand do tenant dono do phone_number_id (tenants.MetaPhoneNumberId); retentativas da Meta não duplicam (MessageId meta:wamid)"
+    - "IMetaWhatsAppService / MetaWhatsAppService: POST https://graph.facebook.com/v21.0/{phoneNumberId}/messages com Bearer; só envia quando o canal do tenant é Meta; SEM token configurado roda como mock seguro (não envia, não conta); recusa da Meta vira erro legível; envio real incrementa o consumo do mês"
+    - "POST /api/crm/whatsapp/send (permissão Communication.Write) envia pelo canal ativo do tenant"
+  plans:
+    - "3 planos vendáveis: Start (Basic), Pro (Professional), Enterprise (Master); Custom só legado. Quatro bits novos em PlanModule: Alerts, Pipeline, BrandColors, AiTone"
+    - "Start = Clientes, Vitrine, Agenda, Pedidos/Agenda ao Vivo e IA padrão (sem Central de Alertas, Kanban, cores da marca, tom da IA, relatórios). Pro = Start + os 4 recursos + Comunicação, Formulários, Arquivos, Campos. Enterprise = All"
+    - "Migration 20261109120000_MeteringAndThreePlans: colunas, tabela tenant_message_usage e atualização dos tenants Professional (+61440) e Master (=65535)"
+    - "Cor da marca no catálogo: o servidor recusa trocar a cor em plano Start"
+  frontend:
+    - "Sidebar sem selos [Real]; itens de plano superior continuam visíveis com 🔒 e abrem modal de upgrade com o benefício e o plano que libera; URL direta de módulo bloqueado mostra o mesmo cartão"
+    - "Perfil: pickers de cor ficam desabilitados com aviso no Start; cores salvas localmente só valem com o plano que inclui BrandColors"
+    - "Admin: plano com 3 opções; novo botão 'Mensageria & cotas' no detalhe do tenant: canal, Phone Number ID, franquia e tarifas da faixa 1 e 2, consumo do mês com barra, e botão 'Consultar câmbio USD/BRL' (AwesomeAPI, só sob demanda) com conversor US$ -> R$ que preenche as tarifas"
+  quota:
+    - "MessageQuota.Calculate: primeiras N mensagens a tarifa 1, o resto a tarifa 2, arredondado em centavos; mês em horário de Brasília; Tenant ganhou MessageTier1Limit (1800), MessageTier1Rate (0,20), MessageTier2Rate (0,35)"
+  tests: "228 unit (inclui MetaAndQuotaTests: parser, assinatura, tenant por phone_number_id, retentativa, faixas, envio com Bearer, mock, recusa, política, câmbio) e 187 frontend (plans-and-messaging.test.js)"
+
+pending_external:
+  - "Cadastrar o app na Meta, gerar o token de System User e preencher WhatsApp:Meta:VerifyToken, AppSecret e AccessToken (ver checklist na resposta)"
+  - "Cadastrar o Phone Number ID da empresa no admin e trocar o canal para Meta"
+
+notes:
+  - "Backend verificado em instância temporária: handshake 200/403, POST sem assinatura 401, assinado 200, relay n8n intacto; câmbio real consultado com sucesso."
+  - "Migration aplicada no banco de dev por SQL equivalente (dotnet ef trava com o 5298 aberto). Reiniciar o 5298 para usar o código novo."
+  - "Sem n8n para a IA no canal Meta: o webhook grava a mensagem no CRM, mas a resposta da IA ainda é montada pelo fluxo n8n; o envio pela Meta já existe (POST /api/crm/whatsapp/send). Ligar a IA ao canal Meta é o próximo passo depois dos dados reais."

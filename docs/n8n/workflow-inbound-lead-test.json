@@ -1,0 +1,90 @@
+{
+  "name": "M2K - Inbound Lead (teste)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "inbound-lead-test",
+        "options": {}
+      },
+      "id": "6f1f6c4e-0001-4a5b-9a10-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "6f1f6c4e-0001-4a5b-9a10-0000000000a1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normaliza o corpo recebido no webhook para o contrato de POST /api/public/leads.\nconst body = $input.first().json.body || {};\nconst clean = v => (v === undefined || v === null) ? undefined : String(v).trim();\nconst lead = {\n  tenantId: clean(body.tenantId),\n  name: clean(body.name || body.nome),\n  phone: clean(body.phone || body.telefone || body.whatsapp),\n  email: clean(body.email),\n  notes: clean(body.notes || body.mensagem),\n  source: clean(body.source) || 'n8n_automation'\n};\nif (!lead.tenantId || !lead.name) {\n  throw new Error('tenantId e name sao obrigatorios no corpo do webhook.');\n}\nreturn [{ json: lead }];"
+      },
+      "id": "6f1f6c4e-0002-4a5b-9a10-000000000002",
+      "name": "Normalizar Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5298/api/public/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "6f1f6c4e-0003-4a5b-9a10-000000000003",
+      "name": "Enviar ao M2K",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalizar Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar Lead": {
+      "main": [
+        [
+          {
+            "node": "Enviar ao M2K",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

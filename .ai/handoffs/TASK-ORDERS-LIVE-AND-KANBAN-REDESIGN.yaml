@@ -1,0 +1,37 @@
+task: TASK-ORDERS-LIVE-AND-KANBAN-REDESIGN
+title: "Esteira Operacional em Tempo Real e Redesign do Pipeline de Negociações"
+date: 2026-11-05
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/frontend-workspace/SKILL.md
+  - .ai/skills/backend-domain-feature/SKILL.md
+  - .ai/skills/m2k-catalog-zeropaper-ux/SKILL.md
+
+context: >
+  Atualmente, os pedidos do catálogo público e agendamentos caem automaticamente como cards
+  na etapa 'Novo' do Pipeline Kanban comercial (/app/pipeline), misturando delivery/atendimento
+  rápido com negociações consultivas B2B. Além disso, as colunas do Kanban não possuem scroll
+  interno nem paginação, acumulando dezenas de cards e estourando o layout vertical da tela.
+
+objectives:
+  1_esteira_operacional_tempo_real:
+    - Criar ou refinar a tela inicial de operação (/app/orders ou /app/live) inspirada no modelo ZeroPaper.
+    - Etapas da esteira: [Recebido] -> [Em Preparo] -> [Pronto] -> [Entregue / Concluído].
+    - Todos os pedidos do catálogo público e agendamentos entram diretamente nesta esteira operacional.
+    - Suporte a atualização dinâmica, alerta sonoro discreto de novo pedido e botão de ação rápida (avançar etapa e chamar no WhatsApp wa.me).
+    - Definir esta tela operacional como a rota padrão após o login para perfis operacionais/lojistas.
+  2_desacoplamento_kanban_negociacoes:
+    - Isolar o Pipeline Kanban (/app/pipeline) exclusivamente para Negociações e Vendas Consultivas.
+    - Interromper a injeção automática de pedidos de catálogo e mensagens soltas de WhatsApp como oportunidades de venda simples.
+    - Manter as etapas do funil de vendas: [Novo] -> [Qualificação] -> [Proposta] -> [Fechamento].
+  3_redesign_ui_kanban:
+    - Fixar a altura das colunas do Kanban à viewport com scroll vertical independente (overflow-y: auto) para cada coluna.
+    - Adicionar barra superior de pesquisa/filtro rápido por cliente, valor ou título da oportunidade.
+    - Implementar paginação ou limite visual de 15 cards por coluna com botão "Carregar mais".
+
+governance_and_tests:
+  - Garantir que todos os testes existentes continuem passando (dotnet test e testes de frontend).
+  - Adicionar testes de unidade e frontend cobrindo a esteira e os filtros do Kanban.
+

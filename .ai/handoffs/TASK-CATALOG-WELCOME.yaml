@@ -1,0 +1,24 @@
+task_id: "TASK-CATALOG-WELCOME"
+builder: "cursor"
+timestamp: "2026-11-02T14:20:00Z"
+git:
+  branch: "develop"
+  base_commit: "c019d2c"
+  head_commit: "88cab82"
+scope:
+  module: "Catalog"
+  controllers_touched:
+    - "Controllers/PublicDeliveryLinksController.cs"
+  domain_entities: []
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (personal link opens catalog, welcome and checkout prefill verified in the browser)"
+qa_expectations_for_jules:
+  checks_required:
+    - "/d/{code} and catalog.html?k= load the tenant catalog"
+    - "Welcome uses the resolved display name as text, not HTML"
+    - "Checkout prefills name, phone and last address and still allows edits"
+    - "localStorage is written only when the remember checkbox is checked"

@@ -1,0 +1,27 @@
+task: TASK-CUSTOMERS-BY-PHONE
+agent: claude (builder)
+date: 2026-11-05
+summary: >
+  /app/leads virou "Clientes": um cliente por numero de WhatsApp, com pedidos e agendamentos do catalogo, metricas no topo,
+  busca em tempo real, filtros e ficha lateral com anotacoes. Sem CPF/CNPJ na entrada.
+backend:
+  - GET /api/crm/customers?search=&filter=todos|recorrentes|novos|whatsapp -> { summary{totalCustomers,newThisWeek,recurringCount,totalRevenue}, items[] }
+    item: id (lead de referencia), name, phone (formatado), whatsappPhone (55+DDD+numero, p/ wa.me), sourceChannel (whatsapp|instagram_bio|qr_balcao|catalogo|site|manual),
+    totalOrders, totalSpent, lastInteractionAt, statusBadge (novo|recorrente), hasPersonalLink.
+  - GET /api/crm/customers/{id}/history e GET /api/crm/leads/{id}/history: dados, email, endereco salvo (link pessoal), anotacoes, totais e linha do tempo
+    (pedido/agendamento: itens, pagamento, status, data agendada).
+  - PUT /api/crm/customers/{id}/preferences { notes } (<=1000): anotacoes por cliente. Nova tabela crm_customer_profiles (migration 20261105160000_CustomerProfiles).
+  - Chave do cliente = DDD + ultimos 8 digitos (tolera formatacao, 55 e nono digito); lead sem telefone valido aparece sozinho. Pedidos perdidos nao contam.
+  - Isolamento multi-tenant pelo filtro global do EF; lead de outra empresa => 404 na ficha e nas anotacoes.
+frontend (app.js/app.css): 4 cards de metricas, busca "Buscar cliente por nome ou WhatsApp...", pilulas Todos/Recorrentes/Novos/WhatsApp, cards com avatar,
+  badges de canal e recorrencia, total gasto e botao verde WhatsApp (wa.me em nova aba); gaveta lateral com cabecalho (ligar/WhatsApp/LGPD), endereco padrao,
+  linha do tempo, anotacoes e atalhos Editar cadastro / Qualificar-converter (fluxo antigo de lead preservado). "Novo cliente" pede so nome, WhatsApp e origem.
+tests: 8 testes novos em tests/M2K.UnitTests/Features/Customers (pedido pelo usuario nesta tarefa): agrupamento por telefone, resumo, filtros/busca, isolamento
+  entre tenants (lista, ficha, anotacoes), historico, anotacoes. frontend-auth-shell.test.js atualizado para a nova tela.
+verified: build 0 erros; suite unitaria 175/175; HTTP real em instancia temporaria (5299) 16/17 (a falha era minha checagem de busca por parte do telefone,
+  que casava clientes antigos do banco); navegador desktop e mobile 375; dados de teste removidos.
+decisions:
+  - hasPersonalLink = existe link pessoal nao expirado. Quando o outro agente publicar ConsentAt (opt-in LGPD), trocar para exigir consentimento.
+  - totalSpent soma Amount sem separar moeda (hoje tudo BRL).
+required: reiniciar o backend na 5298 (migration CustomerProfiles; a AddAttendanceAlertSettings do outro agente tambem foi aplicada ao subir a instancia temporaria).
+note: tests/frontend/public-catalog.test.js tem 2 falhas por mudancas em andamento do outro agente em catalog.js (nao relacionadas a esta tarefa).

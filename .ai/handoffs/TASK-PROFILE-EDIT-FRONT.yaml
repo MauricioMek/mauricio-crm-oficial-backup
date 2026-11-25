@@ -1,0 +1,37 @@
+task_id: "PROFILE-EDIT-FRONT"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-19T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "d02d627"
+  head_commit: "68d7301"
+scope:
+  module: "CrmShellFrontend"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+    - "tests/frontend/crm-shell-navigation.test.js"
+changes:
+  - "Header: the Nexus square is the button #sidebarCollapseBtn (aria-pressed, hover scale); the separate arrow button was removed; collapsed state centers a 42px mark."
+  - "Profile modal is a form with tabs Meu perfil / Minha empresa / Plano e modulos: photo URL + live preview + remove, display name, masked phone, brand colors (with reset to tenant colors), logout."
+  - "ProfilePrefs (localStorage key m2k-profile-prefs:<userId>) overlays photo/name/phone/colors on AuthStore at shell render; Views.refreshShellProfile updates the sidebar without reload."
+  - "Validation: name required, photo must be http(s), phone 10-11 digits; storage errors reported."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: node --check app.js; dotnet test M2K.UnitTests 116/116"
+  smoke_test: "PASS: node --test tests/frontend 91/91; phone mask and avatar regex checked by running the generated functions in node. Not viewed in a browser."
+open_items:
+  - "NOT persisted server-side: no API exists to update a user profile or tenant branding (only /api/admin/tenants/{id}/branding for PlatformAdmin). Edits live in this browser only, so they do not follow the user across devices and are invisible to the catalog/other users. The toast and the modal state this."
+  - "Not editable on purpose: company name, logo and official WhatsApp (shown read-only; WhatsappNumber comes from uncommitted backend work in the tree), e-mail (login identity), password change."
+  - "Plan asked for an upload; only a photo URL is supported."
+  - "Brand color override is a per-browser preference that differs from the tenant's real colors."
+  - "Next step if wanted: backend PUT profile + tenant branding self-service endpoints with RBAC and persistence, then switch ProfilePrefs.save to call them."
+qa_expectations_for_jules:
+  checks_required:
+    - "Click the Nexus square: sidebar collapses to 72px with the mark centered; click again expands; no extra arrow; state survives reload."
+    - "Profile modal: enter a photo URL and a new name, save: sidebar avatar and name update immediately; reload keeps them; invalid URL/phone show an error."
+    - "Photo URL with javascript: or data: scheme is rejected."

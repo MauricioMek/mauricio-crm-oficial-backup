@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\M2K.Domain\M2K.Domain.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Core\Foundation.Core.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Auditing\Foundation.Auditing.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Storage\Foundation.Storage.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Assistant\Foundation.Assistant.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
+    <PackageReference Include="MediatR" Version="14.2.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.12" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

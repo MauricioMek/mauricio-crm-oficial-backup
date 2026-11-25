@@ -1,0 +1,23 @@
+task: TASK-CATALOG-APPEARANCE
+agent: claude
+date: 2026-10-20
+summary: >
+  Cor, tema e WhatsApp do catalogo publico independentes do app, salvos no tenant
+  (coluna CatalogPrimaryColorHex/CatalogThemeMode, migration 20261020120000), endpoint
+  PUT /api/tenant/catalog-appearance (Owner/Admin) em controller proprio. Aba "Minha empresa"
+  reorganizada em 3 grupos (Identidade, Aparencia do app, Link publico). Catalogo sem
+  "Atendimento Online" e sem botao Tema, com modal de detalhes do servico. Logo Nexus com
+  indicador, tooltip e Ctrl+B.
+bugs_fixed:
+  - Cores do app nao aplicavam quando a chamada do catalogo falhava (return antes de aplicar).
+  - AdminTenantController tem Authorize(PlatformAdmin) na classe; metodos com [Authorize] herdam e
+    GET /api/tenant/branding retorna 403 para admins de tenant (preexistente, nao corrigido).
+validation:
+  - node --test tests/frontend/*.test.js (107 ok)
+  - dotnet test M2K.UnitTests (135 ok)
+  - tests/e2e/catalog-order.e2e.js em instancia temporaria (28/28)
+  - NAO testado em navegador (extensao Chrome indisponivel)
+requires_restart: true (backend aplica a migration no startup)
+open_items:
+  - GET /api/tenant/branding inacessivel a tenants (policy herdada).
+  - Nome e logo da empresa ainda so no navegador; catalogo publico usa os do servidor.

@@ -1,0 +1,33 @@
+task_id: "KANBAN-FRONTEND"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-12T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "6854118"
+  head_commit: "9dfd619"
+scope:
+  module: "CrmPipelineFrontend"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+changes:
+  - "Column header: stage name, card count and total per currency (money()), recomputed client-side on drop."
+  - "Card: amount highlighted, 'Lead:'/'Contato:' badge from leadName||contactName, organization, Ganho/Perdido tag for closed cards."
+  - "Drag-and-drop: optimistic move, dragging/drag-over/saving states, no API call when dropped in same column; on API error toast + authoritative loadBoard reload (kept: existing frontend test asserts that catch)."
+  - "'+ Negocio' in toolbar and '+' per stage; editOpportunity(entity, refresh, preset) preselects pipeline/stage."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: node --check wwwroot/app.js; dotnet test M2K.UnitTests passes"
+  smoke_test: "node --test tests/frontend/crm-workspace.test.js: Kanban test passes; 1 pre-existing failure ('delivers real Lead lifecycle', expects app.js to contain result.opportunityId) also fails on the base commit, unrelated to this task. Not exercised in a browser."
+open_items:
+  - "Source badge on cards not added: board DTO has no source field. FRONT-02 (leads/contacts directory, Source field, convert-lead redirect, menu) not done in this task."
+  - "Cross-currency: totals are shown per currency, not converted."
+qa_expectations_for_jules:
+  checks_required:
+    - "Drag a card between stages: totals/counts update immediately; forced API failure restores the board and shows an error toast."
+    - "'+ Negocio' (toolbar and per stage) opens the form with the right pipeline/stage and the new card appears after save."
+    - "Closed (Won/Lost) cards are not draggable."

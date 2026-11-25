@@ -1,0 +1,35 @@
+task: TASK-CATALOG-THEME-AND-BUTTON-CONTRAST
+title: "Remoção do Modo Escuro do Catálogo, Unificação da Cor de Marca e Contraste dos Botões no Light Mode"
+date: 2026-11-06
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/m2k-catalog-zeropaper-ux/SKILL.md
+  - .ai/skills/frontend-workspace/SKILL.md
+
+context: >
+  O catálogo público não deve ter seletor de Claro/Escuro nas configurações, pois possui
+  identidade fixa bege/off-white acolhedora inspirada no ZeroPaper. Além disso, a cor de catálogo
+  escolhida pelo lojista não está sendo aplicada onde importa (categoria ativa, botões de ação e topo),
+  e os botões no tema claro do CRM estão com textos claros ilegíveis fora das regras de contraste.
+
+objectives:
+  1_remover_seletor_claro_escuro_do_catalogo:
+    - Nas configurações de empresa e perfil (/app/profile ou drawer de branding), remover o seletor de
+      'Tema do catálogo (Claro/Escuro)'. O catálogo é 100% fixo no tom bege suave (--bg: #faf7f2).
+    - Deixar apenas a seleção da 'Cor principal do catálogo' (com color picker visual e prévia).
+  2_aplicacao_consistente_da_cor_da_marca_no_catalogo:
+    - A cor do catálogo (--brand) deve ser injetada dinamicamente com base na cor salva pelo tenant:
+        - A barra superior do cabeçalho (.cat-header) usa border-top com a cor da marca (eliminar qualquer vermelho genérico fixo).
+        - A aba da categoria ativa (.cat-tab.active) deve ter border-bottom-color e cor com a cor da marca (--brand).
+        - Botões de adicionar, botões CTA de compra e barra inferior de checkout devem usar a cor da marca com contraste automático (--on-brand).
+  3_correcao_dos_botoes_no_light_mode_do_crm:
+    - Em :root[data-theme="light"]:
+        - Botões secundários (.btn-secondary, .ord-btn, .cal-btn): devem ter border: 1px solid var(--line-hover), background: #ffffff, color: #0f172a (texto escuro legível).
+        - Botões com texto claro/pastel (.btn-ghost, botões de abas) devem ter color: #334155 no estado normal e acento escuro no hover/ativo.
+        - Eliminar qualquer texto claro/branco em botões com fundo branco ou transparente.
+  4_governance_and_tests:
+    - Atualizar testes de frontend cobrindo a ausência do seletor de tema do catálogo e o contraste dos botões no Light Mode.
+    - dotnet test 100% verde (184 testes).
+

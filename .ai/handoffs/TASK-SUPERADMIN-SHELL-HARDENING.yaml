@@ -1,0 +1,30 @@
+task_id: "SUPERADMIN-SHELL-HARDENING"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-12T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "29efe61"
+  head_commit: "8ffdd7e"
+scope:
+  module: "SuperAdminPortalFrontend"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+changes:
+  - "renderAdminPortal now uses .crm-layout with sidebar (Clientes, Seguranca Master, profile + logout) and topbar (hamburger, title, API status, + Novo Cliente); mobile drawer with backdrop under 900px."
+  - "KPIs reduced to Clientes ativos and Total de contas (with suspended count); database-provider and platform-theme cards removed from the UI."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: node --check wwwroot/app.js; dotnet test M2K.UnitTests 108/108"
+  smoke_test: "Not exercised in a browser in this session."
+open_items:
+  - "GET /api/admin/metrics still returns databaseProvider (ITenantAdminService metrics record, TenantAdminService.cs). Frontend no longer shows it, but it remains in the PlatformAdmin-only API response; removing it is a backend/DTO change left out of this frontend scope."
+qa_expectations_for_jules:
+  checks_required:
+    - "Desktop: sidebar left, sticky topbar; tab switching updates title and hides the other panel."
+    - "375px: sidebar closed, hamburger opens drawer with backdrop, selecting a tab closes it."
+    - "No Npgsql/PostgreSQL/Matrix institucional text in the rendered portal."

@@ -1,0 +1,11 @@
+namespace M2K.Domain.Enums;
+
+public enum CustomFieldType
+{
+    Text = 1,
+    Number = 2,
+    Date = 3,
+    Boolean = 4,
+    Select = 5,
+    MultiSelect = 6
+}

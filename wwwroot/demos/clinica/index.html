@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Vida & Saúde · Medicina de Precisão e Diagnóstico</title>
+  <meta name="tenant-slug" content="clinica-vida-saude">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --primary-glow: rgba(14, 165, 233, 0.25);
+      --bg: #090d12;
+      --surface: #101720;
+      --surface-card: #141f2d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(14, 165, 233, 0.5);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-link { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    .nav-link:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 20px var(--primary-glow);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 4rem;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 9999px;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--primary);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #fff 30%, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-lead {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-lbl {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Form Card */
+    .card-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      position: relative;
+    }
+    .card-form::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 15%; right: 15%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    }
+    .card-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .card-form p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: #cbd5e1;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+    .form-textarea { resize: vertical; min-height: 80px; }
+    
+    .alert {
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      display: none;
+    }
+    .alert-success {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      color: #38bdf8;
+    }
+    .alert-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+    }
+
+    /* Specialties Grid */
+    .section-title {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .section-title h2 {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+      margin-bottom: 5rem;
+    }
+    .spec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.25s;
+    }
+    .spec-card:hover {
+      border-color: rgba(14, 165, 233, 0.35);
+      transform: translateY(-3px);
+    }
+    .spec-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .spec-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      font-family: var(--font-display);
+    }
+    .spec-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#inicio" class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
+        </div>
+        Clínica Vida & Saúde
+      </a>
+      <nav class="nav-links">
+        <a href="#especialidades" class="nav-link">Especialidades</a>
+        <a href="#corpo-clinico" class="nav-link">Corpo Clínico</a>
+        <a href="#agendamento" class="btn btn-primary">Agendar Consulta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span> Medicina Preventiva & Diagnóstica
+          </div>
+          <h1>Cuidado de excelência e <span>diagnósticos precisos</span> para a sua vida.</h1>
+          <p class="hero-lead">
+            Tecnologia médica avançada, atendimento humanizado e acompanhamento contínuo em um só lugar. Agende sua consulta em minutos.
+          </p>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-val">+18k</div>
+              <div class="stat-lbl">Pacientes atendidos</div>
+            </div>
+            <div>
+              <div class="stat-val">35+</div>
+              <div class="stat-lbl">Médicos especialistas</div>
+            </div>
+            <div>
+              <div class="stat-val">99.4%</div>
+              <div class="stat-lbl">Satisfação comprovada</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="agendamento" class="card-form">
+          <h3>Agendamento Rápido</h3>
+          <p>Preencha seus dados para receber horários disponíveis da nossa equipe.</p>
+          <form id="leadForm">
+            <div class="form-group">
+              <label class="form-label" for="leadName">Nome Completo *</label>
+              <input type="text" id="leadName" class="form-input" placeholder="Ex: Roberto Mendes" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="leadEmail">E-mail *</label>
+              <input type="email" id="leadEmail" class="form-input" placeholder="seuemail@exemplo.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="leadPhone">WhatsApp / Telefone *</label>
+              <input type="tel" id="leadPhone" class="form-input" placeholder="(11) 98765-4321" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="leadNotes">Especialidade ou Sintomas</label>
+              <textarea id="leadNotes" class="form-textarea" placeholder="Ex: Consulta com cardiologista, check-up de rotina..."></textarea>
+            </div>
+            <button type="submit" id="btnSubmit" class="btn btn-primary" style="width: 100%; border-radius: 10px; margin-top: 0.5rem;">
+              Solicitar Agendamento
+            </button>
+            <div id="alertSuccess" class="alert alert-success">
+              ✅ Solicitação enviada com sucesso! Nossa equipe entrará em contato em breve via WhatsApp.
+            </div>
+            <div id="alertError" class="alert alert-error"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="especialidades" class="container" style="padding: 4rem 0;">
+      <div class="section-title">
+        <h2>Especialidades Integradas</h2>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Equipe multidisciplinar preparada para oferecer diagnósticos precisos e tratamentos personalizados.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="spec-card">
+          <div class="spec-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <h4>Cardiologia Avançada</h4>
+          <p>Eletrocardiograma, ecocardiograma e mapeamento cardiovascular preventivo completo.</p>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+          </div>
+          <h4>Diagnóstico por Imagem</h4>
+          <p>Ressonância, tomografia e ultrassonografia com laudos rápidos emitidos por especialistas.</p>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V17a1 1 0 0 1-2 0v-.07A7.003 7.003 0 0 1 5.07 11H5a1 1 0 0 1 0-2h.07A7.003 7.003 0 0 1 11 3.07V3a1 1 0 0 1 2 0v.07A7.003 7.003 0 0 1 18.93 9H19a1 1 0 0 1 0 2h-.07A7.003 7.003 0 0 1 13 16.93z"/></svg>
+          </div>
+          <h4>Medicina Preventiva</h4>
+          <p>Check-ups executivos e rastreamento periódico para garantir longevidade com qualidade.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Clínica Vida & Saúde · CRM Integrado M2K Nexus · Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    const TENANT_SLUG = 'clinica-vida-saude';
+    let resolvedTenantId = null;
+
+    async function resolveTenant() {
+      try {
+        const resp = await fetch('/api/admin/tenants');
+        if (resp.ok) {
+          const tenants = await resp.json();
+          const match = tenants.find(t => t.slug === TENANT_SLUG);
+          if (match) resolvedTenantId = match.id;
+        }
+      } catch (err) {
+        console.warn('Could not auto-resolve tenant ID, fallback mode active:', err);
+      }
+    }
+    resolveTenant();
+
+    document.getElementById('leadForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      const alertSuccess = document.getElementById('alertSuccess');
+      const alertError = document.getElementById('alertError');
+      
+      alertSuccess.style.display = 'none';
+      alertError.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+
+      // Fallback: If tenant not yet resolved, use public forms or try lookup again
+      if (!resolvedTenantId) {
+        await resolveTenant();
+      }
+
+      const payload = {
+        tenantId: resolvedTenantId || '00000000-0000-0000-0000-000000000000',
+        name: document.getElementById('leadName').value.trim(),
+        email: document.getElementById('leadEmail').value.trim(),
+        phone: document.getElementById('leadPhone').value.trim(),
+        source: 'Landing Page Clínica',
+        notes: document.getElementById('leadNotes').value.trim()
+      };
+
+      try {
+        const resp = await fetch('/api/public/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (resp.ok) {
+          alertSuccess.style.display = 'block';
+          document.getElementById('leadForm').reset();
+        } else {
+          const errData = await resp.json().catch(() => ({}));
+          alertError.textContent = '❌ Erro ao enviar solicitação: ' + (errData.message || 'Tente novamente em instantes.');
+          alertError.style.display = 'block';
+        }
+      } catch (err) {
+        alertError.textContent = '❌ Falha de conexão com o servidor. Verifique sua rede.';
+        alertError.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Solicitar Agendamento';
+      }
+    });
+  </script>
+</body>
+</html>
+

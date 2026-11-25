@@ -1,0 +1,25 @@
+task: TASK-ORDERS-LIVE-KANBAN-DONE
+title: "Pedidos ao Vivo (esteira) + Kanban só de negociações"
+date: 2026-11-05
+author: claude
+source_task: TASK-ORDERS-LIVE-AND-KANBAN-REDESIGN
+status: done
+
+delivered:
+  backend:
+    - "Entidade CustomerOrder (tabela crm_orders) + enum OrderStatus; migration 20261105170000_CustomerOrders e snapshot"
+    - "GET api/crm/orders (ativos + fechados nas últimas 24h, busca) e PATCH api/crm/orders/{id}/status (transições validadas, auditoria)"
+    - "Pedido do catálogo/agendamento entra direto na esteira (SubmitCatalogOrder não cria mais Opportunity); OpportunityId mantido como alias de OrderId"
+    - "Primeira mensagem de WhatsApp cria só o Lead (sem Opportunity)"
+    - "GetPipelineBoard esconde oportunidades legadas do catálogo e 'WhatsApp — ' (não apaga)"
+    - "Clientes: totais e histórico somam pedidos da esteira"
+  frontend:
+    - "/app/orders (Pedidos ao Vivo) é a tela inicial pós-login: Recebido > Em Preparo > Pronto > Entregue/Concluído, avançar etapa, wa.me, cancelar, busca"
+    - "OrderWatch: polling 12s, bolha no menu, título da aba, toast e bip opcional (WebAudio, preferência por tenant)"
+    - "Kanban: colunas fixas na viewport com rolagem própria, busca por título/cliente/valor/telefone, 15 cards + 'Carregar mais'"
+  tests: "OrdersBeltTests (8) + orders-live.test.js; 178 unit e 121 frontend verdes na árvore staged"
+
+notes:
+  - "Não validado no navegador: só testes unitários/estáticos e node --check. Reiniciar o backend 5298 aplica a migration."
+  - "Oportunidades antigas do catálogo ficam ocultas do Kanban, sem backfill para a esteira."
+  - "public-catalog.test.js tem 2 falhas na árvore de trabalho vindas de edições não commitadas de catalog.js de outro agente."

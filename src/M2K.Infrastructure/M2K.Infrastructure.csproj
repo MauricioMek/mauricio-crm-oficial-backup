@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\M2K.Application\M2K.Application.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Core\Foundation.Core.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Domain\Foundation.Domain.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Access\Foundation.Access.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Auditing\Foundation.Auditing.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.ExternalApis\Foundation.ExternalApis.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Storage\Foundation.Storage.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Assistant\Foundation.Assistant.csproj" />
+  </ItemGroup>
+
+  <!-- Enables ASP.NET Core extensions (authentication, health checks) inside this class library -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="10.0.12" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,30 @@
+task: TASK-ATTENDANCE-MODULE
+agent: claude (builder)
+date: 2026-10-30
+summary: >
+  Modulo "Atendimento Virtual" (/app/attendance) na sidebar, grupo "Inteligencia & Negocios", com tela completa para horario,
+  entrega/frete, prazos e instrucoes da empresa. O hub flutuante do WhatsApp ficou so com a governanca do canal
+  (conexao/QR, liga/desliga da IA, lista de silencio, Teste IA).
+frontend:
+  - wwwroot/app.js: registro do modulo (NAV_MODULE_BITS attendance=4 / Comunicacao, rota crm-attendance, item da sidebar com icone de
+    fone, titulo "Atendimento Virtual", despacho, MODULE_STATUS). Views.renderAttendance consome GET/PUT /api/crm/whatsapp/assistant-profile.
+    Calculos em AttendanceCalc (mascara de CEP, aberto agora em Sao Paulo, frete = km inteiros menos franquia) espelhando o servidor.
+  - Visual: cabecalho com icone e pill "IA ligada/desligada"; 4 cartoes de metrica com icone (atendimento agora, frete simulado, prazo de
+    entrega, prazo de retirada); dias como botoes grandes + atalhos Seg-Sex/Todos/Limpar; linha do tempo do dia com faixa aberta e marcador
+    de agora; simulador de frete com slider 1-20 km e grafico de barras por distancia; atalhos de prazo; sugestoes de instrucao em 1 clique;
+    barra de salvar fixa com "Alteracoes nao salvas" / "Tudo salvo".
+  - Hub: removidas a aba Atendimento e as instrucoes da empresa; WhatsApp tab em 3 cartoes (conexao, IA com indicador e link para o modulo,
+    lista de silencio). Ids e comportamentos existentes preservados.
+  - wwwroot/app.css: .att-* e .wa-hub-card/.wa-hub-ai-btn/.wa-hub-link; removido o bloco .wa-att* do hub.
+skills: m2k-whatsapp-hub-settings reescrita (modulo = regras da empresa; hub = governanca do canal); evolution skill atualizada.
+verified_in_browser (instancia temporaria :5299, Chrome pane):
+  - item na sidebar -> /app/attendance, titulo e selo corretos; item ativo = Atendimento Virtual (DOM).
+  - mascara de CEP (01310100 -> 01310-100), letras removidas dos minutos (50abc -> 50), frete R$ 10,50 (4 km) e R$ 20,50 (8 km) corretos,
+    barras e slider, linha do tempo com faixa 08-18h, contador, "Alteracoes nao salvas" -> "Tudo salvo" apos salvar.
+  - GET na API e recarregar a pagina trazem os mesmos valores; salvar a tela NAO sobrescreve o toggle da IA mudado no hub (enabled continuou false).
+  - hub: abas WhatsApp e Teste IA, sem instrucoes, com conexao, toggle da IA, lista de silencio e link para o modulo.
+not_tested:
+  - Mobile real (so desktop no painel). Mensagem real de WhatsApp.
+  - Sem testes novos (orientacao do usuario); basicas: node --check, frontend 112 ok, unit 148 ok.
+cleanup: configuracoes de teste do tenant clinica-vida-saude restauradas (IA ligada, tudo vazio).
+required: reiniciar o backend na 5298 (assistant-profile com settings) e Ctrl+F5.

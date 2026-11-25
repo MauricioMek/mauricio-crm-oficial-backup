@@ -1,0 +1,21 @@
+# Codex Work Log
+
+> **Agent:** Codex (Builder / Backend & Integration)  
+> **Repository:** M2K n8n SaaS  
+> **Purpose:** Append-only log tracking commits and features authored by Codex.
+
+| Date (UTC) | Task | Commit | Scope / Description | Handoff Manifest |
+|---|---|---|---|---|
+| 2026-11-11 | TASK-CATALOG-CONTEXT-CHIPS-001 | `e7009a4` | Serviços passam a exibir agendamento, modalidades e duração; retirada/entrega ficam exclusivas de Produtos; 210 testes frontend e build sem erros | [TASK-CATALOG-CONTEXT-CHIPS-001.yaml](../handoffs/TASK-CATALOG-CONTEXT-CHIPS-001.yaml) |
+| 2026-11-11 | TASK-CATALOG-HEADER-SWITCH-001 | `57b8b77` | Substituído o botão largo por seletor compacto Serviços/Produtos junto ao nome da empresa; interação real, responsividade, 210 testes frontend e build 0/0 aprovados | [TASK-CATALOG-HEADER-SWITCH-001.yaml](../handoffs/TASK-CATALOG-HEADER-SWITCH-001.yaml) |
+| 2026-11-11 | TASK-CATALOG-HYBRID-GATE-001 | `64ed05d` | Gate clean para tenant híbrido, nomenclatura padronizada, URLs diretas por tipo e seed idempotente da Clínica Vida & Saúde com 3 serviços e 3 produtos; build 0/0, 287 backend e 210 frontend aprovados | [TASK-CATALOG-HYBRID-GATE-001.yaml](../handoffs/TASK-CATALOG-HYBRID-GATE-001.yaml) |
+| 2026-11-11 | TASK-CATALOG-STRICT-FUNNELS-001-HOTFIX | `cf1f40b` | Removida referência residual ao campo `preferredDate` que interrompia o carregamento do catálogo; cache bust atualizado no shell e validação real no navegador aprovada | [TASK-CATALOG-STRICT-FUNNELS-001.yaml](../handoffs/TASK-CATALOG-STRICT-FUNNELS-001.yaml) |
+| 2026-11-11 | TASK-CATALOG-STRICT-FUNNELS-001 | `c50bd95` | Catálogo público separado entre agendamento de serviços e compra de produtos, sacolas isoladas, rejeição backend de payload misto e exclusão de serviços da esteira; build 0/0, 287 backend e 210 frontend aprovados | [TASK-CATALOG-STRICT-FUNNELS-001.yaml](../handoffs/TASK-CATALOG-STRICT-FUNNELS-001.yaml) |
+| 2026-10-13 | TASK-KANBAN-FLEX-SANITIZE-001 | `4af421c` | Reabertura automática de negócios fechados no Kanban, auditoria, provisionamento das quatro etapas padrão e isolamento visual landing/CRM; 110 testes unitários, 72 frontend e build aprovados | [TASK-KANBAN-FLEX-SANITIZE-001.yaml](../handoffs/TASK-KANBAN-FLEX-SANITIZE-001.yaml) |
+| 2026-10-12 | TASK-LEADS-FRONTEND | `0a2a443` | Abas Leads/Contatos/Empresas, origem visível no cadastro/lista/detalhe, conversão sem organização obrigatória e menu CRM Core simplificado; node check e build aprovados | [TASK-LEADS-FRONTEND.yaml](../handoffs/TASK-LEADS-FRONTEND.yaml) |
+| 2026-10-12 | TASK-LEADS-DECOUPLING-001 | `764e7e9` | Lead aceita empresa opcional e origem; conversão só cria Organization quando explicitamente solicitada; migration aplicada; 109 testes e build Release aprovados | [TASK-LEADS-DECOUPLING-001.yaml](../handoffs/TASK-LEADS-DECOUPLING-001.yaml) |
+| 2026-10-09 | TASK-PLAN-MODULES-FRONTEND-001 | `4d8e9ee` | Seletor de planos e módulos Custom no SuperAdmin; badges e feature gating da sidebar/URL direta; 108 testes unitários e build aprovados | [TASK-PLAN-MODULES-FRONTEND-001.yaml](../handoffs/TASK-PLAN-MODULES-FRONTEND-001.yaml) |
+| 2026-10-09 | TASK-PLAN-MODULES-BACKEND-001 | `015e646` | Finalização operacional do feature gating: migration TenantPlanAndModules gerada/aplicada, default Basic de módulos ajustado e build completo com 0 erros/avisos | [TASK-PLAN-MODULES-BACKEND-001.yaml](../handoffs/TASK-PLAN-MODULES-BACKEND-001.yaml) |
+| 2026-10-08 | TASK-SUPERADMIN-PASSWORD-OTP | `143fc63` | Endpoint e entidade `AdminPasswordResetCode`, gerador OTP 6 dígitos, limite 3 tentativas, expiração 10min | [TASK-SUPERADMIN-PASSWORD-OTP.yaml](../handoffs/TASK-SUPERADMIN-PASSWORD-OTP.yaml) |
+| 2026-10-08 | TASK-TENANT-THEME-MODE | `b2f30fa` | Suporte a `ThemeMode` (light/dark) por tenant, migração EF Core, seletor de tema na tela e isolamento de cores do admin | [TASK-TENANT-THEME-MODE.yaml](../handoffs/TASK-TENANT-THEME-MODE.yaml) |
+| 2026-10-08 | TASK-ADMIN-DASHBOARD-001 | `0b024e2` | Dashboard SuperAdmin com métricas reais, abas Clientes/White-Label/Segurança, busca, drawer, prévia isolada; migration TenantThemeMode aplicada no banco local; sem reset de credenciais de clientes | [TASK-ADMIN-DASHBOARD-001.yaml](../handoffs/TASK-ADMIN-DASHBOARD-001.yaml) |

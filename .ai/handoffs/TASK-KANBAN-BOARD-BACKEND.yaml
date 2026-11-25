@@ -1,0 +1,33 @@
+task_id: "KANBAN-BOARD-BACKEND"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-12T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "379ceb8"
+  head_commit: "3be42ac"
+scope:
+  module: "PipelinesOpportunities"
+  controllers_touched:
+    - "Controllers/Crm/OpportunitiesController.cs"
+    - "Controllers/Crm/PipelinesController.cs"
+  domain_entities: []
+  notes:
+    - "ChangeOpportunityStageCommand and GetPipelineBoardQuery already existed; extended instead of adding a duplicate MoveOpportunityStageCommand (reuse-before-rebuild). No schema change, no migration."
+changes:
+  - "PUT /api/crm/opportunities/{id}/stage accepts { stageId } and still accepts legacy { newStageId } (used by wwwroot/app.js); 400 when neither is provided."
+  - "GetPipelineBoardQuery(Guid? PipelineId = null): null resolves to the oldest active pipeline of the tenant; new route GET /api/crm/pipelines/board next to GET /api/crm/pipelines/{id}/board."
+  - "PipelineBoardOpportunityDto appended StageId, LeadId, LeadName (left join on Leads, tenant filter applies)."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS: web project built to an alternate OutDir (bin\ locked by a running dev server PID 42488): 0 warnings, 0 errors"
+  smoke_test: "PASS: dotnet test M2K.UnitTests 109/109. Integration tests not run (reserved for QA)."
+open_items:
+  - "Plan mentions days-in-stage on cards: there is no stage-entered timestamp on Opportunity (UpdatedAtUtc changes on any edit), so it was not added; needs a StageChangedAtUtc column + migration."
+  - "Plan mentions Lead decoupling (Plan 2) and lead-less ConvertLead; not in this task's scope."
+qa_expectations_for_jules:
+  checks_required:
+    - "Existing OpportunityEndpointsIntegrationTests board/stage tests still pass."
+    - "PUT stage with { stageId } and with { newStageId }; empty body returns 400; stage from another pipeline returns 400; closed opportunity returns 400."
+    - "GET /api/crm/pipelines/board returns the default pipeline; 404 when the tenant has no active pipeline; no cross-tenant cards/leads."

@@ -1,0 +1,36 @@
+task: TASK-WA-ASSISTANT-SETTINGS-UI
+agent: claude (builder)
+date: 2026-10-29
+summary: >
+  Interface de horario de atendimento, prazos e frete por CEP/km dentro do botao flutuante do WhatsApp
+  (nova aba "Atendimento"), ligada ao assistant-profile e ao assistant-context que a IA ja consome.
+  Referencia de UI: modulo de entrega do ZeroPaper (resumo com previa ao vivo, secoes numeradas, dicas).
+backend:
+  - WhatsAppAssistantProfileDto ganhou `Settings` (WhatsAppAssistantSettingsDto: serviceDays int[], serviceStart/End HH:mm,
+    pickup/deliveryEstimateMinutes, originZipCode, baseFee, franchiseKm, pricePerKm).
+  - GET/PUT /api/crm/whatsapp/assistant-profile leem e gravam no Tenant. `settings` e OPCIONAL no PUT: ausente = nao toca
+    nas configuracoes (o botao antigo "Salvar instrucoes" continua seguro). Presente = substitui o bloco.
+  - Validacao no servidor (WhatsAppAssistantSettings.Apply): dias 0-6, horarios HH:mm em par e diferentes, prazos 1-1440,
+    CEP 8 digitos, frete exige CEP de origem, limites de valor/km. 400 com mensagem em portugues.
+  - Sem migration nova (colunas ja existiam).
+frontend:
+  - wwwroot/app.js/app.css: aba "Atendimento" no hub: resumo (aberto agora / frete 4 km / retirada / entrega), 1 Horario
+    (chips de dias + type=time), 2 Prazos, 3 Frete (CEP mascarado 00000-000, taxa base, franquia, R$/km extra) com previa
+    que espelha WhatsAppFreight.Amount. Salvar faz GET novo antes do PUT (nao sobrescreve liga/desliga nem instrucoes).
+    Estados carregando/salvando/sucesso/erro.
+skills: criada .ai/skills/m2k-whatsapp-hub-settings (indexada no SKILLS-CATALOG, Em avaliacao); evolution skill atualizada.
+verified_in_browser (instancia temporaria 5299, Chrome pane):
+  - aba abre limpa; preenchi Seg-Sex 08:00-18:00, 25/50 min, CEP 01310-100, base 8, franquia 3, R$2,50/km => previa R$ 10,50 (correto);
+    salvou com toast; recarregar traz os mesmos valores; viewport mobile sem estouro interno do conteudo.
+verified_api:
+  - GET apos salvar; PUT antigo (so enabled+instructions) NAO apaga settings; assistant-context devolve estimates 25/50 e freight;
+    5 validacoes retornam 400 (dia 9, horario sem par, frete sem CEP, CEP curto, prazo 99999).
+not_tested:
+  - Mensagem real no WhatsApp/n8n (o n8n ainda nao le freight/cannedReply conforme a skill de evolucao).
+  - Teste unitario NAO criado (orientacao do usuario; Jules faz QA).
+notes:
+  - frontend-workspace skill descreve React/Vite; o M2K e SPA JS puro, entao segui app.js/app.css/tokens.
+  - Observacao (preexistente, fora do escopo): em viewport mobile o dashboard ganha rolagem horizontal e elementos fixed
+    (FAB/drawer) ancoram na viewport maior.
+cleanup: configuracoes de teste do tenant clinica-vida-saude restauradas ao padrao (vazio).
+required: reiniciar o backend na 5298 (DTO/handlers novos) e Ctrl+F5.

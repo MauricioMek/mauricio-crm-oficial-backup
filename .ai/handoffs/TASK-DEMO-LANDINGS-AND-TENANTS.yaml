@@ -1,0 +1,35 @@
+task_id: "TASK-DEMO-LANDINGS-AND-TENANTS"
+builder: "agent/antigravity"
+timestamp: "2026-10-14T11:20:00-03:00"
+git:
+  branch: "agent/antigravity"
+  base_commit: "ace70da"
+scope:
+  module: "PublicLeadsAndDemoLandings"
+  controllers_touched:
+    - "Controllers/PublicLeadsController.cs"
+  domain_entities: []
+  application_features:
+    - "src/M2K.Application/Features/Leads/Public/CreatePublicLead/CreatePublicLeadCommand.cs"
+    - "src/M2K.Application/Features/Leads/Public/CreatePublicLead/CreatePublicLeadCommandHandler.cs"
+    - "src/M2K.Application/Features/Leads/Public/CreatePublicLead/CreatePublicLeadCommandValidator.cs"
+  infrastructure:
+    - "src/M2K.Infrastructure/Identity/DemoTenantsSeeder.cs"
+    - "Program.cs"
+  assets:
+    - "wwwroot/demos/clinica/index.html"
+    - "wwwroot/demos/academia/index.html"
+    - "wwwroot/demos/imobiliaria/index.html"
+    - "docs/test credentials.txt"
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS (0 warnings, 0 errors in dotnet build 'M2K n8n Saas.sln')"
+  smoke_test: "PASS: 114/114 unit tests in M2K.UnitTests.csproj; 76/76 frontend tests in node --test tests/frontend/*.test.js"
+qa_expectations_for_jules:
+  checks_required:
+    - "Verify POST /api/public/leads rejects invalid or inactive TenantId with 404"
+    - "Verify POST /api/public/leads correctly tags lead with specified TenantId and source"
+    - "Verify demo landing pages submit leads properly across all 3 business verticals"
+    - "Verify rate limiting (public-forms) is honored for IP bursts"

@@ -1,0 +1,22 @@
+task: TASK-WA-HUB-FIX
+agent: claude (builder)
+date: 2026-10-26
+summary: >
+  Correcoes no hub flutuante (TASK-WA-FLOATING-HUB) encontradas testando no navegador real (localhost:5298,
+  tenant clinica-vida-saude ja com WhatsApp conectado 5511989275868).
+bugs_fixed:
+  - Icone do WhatsApp do FAB/botoes estava distorcido: o <path> do SVG tinha tokens numericos quebrados
+    (ex. "2.300 4.200"). Trocado pelo glifo oficial do WhatsApp (fill currentColor). Afeta tambem os botoes
+    wa.me do Kanban/Leads que usam WA_ICON.
+  - Botoes "Gerar QR Code" e "Desconectar" (e a imagem do QR) nao escondiam: a classe .btn define display e
+    vence o atributo [hidden] (mesma especificidade, ordem posterior). Verificado no navegador: hidden=true mas
+    display:flex. Fix: regra CSS `.wa-hub-drawer [hidden] { display: none !important; }`.
+  - Texto de ajuda do QR ("escaneie o QR Code") agora some quando ja esta conectado (id waHubHelp + toggle no paint).
+verified_in_browser:
+  - Conectado: aparece so "Desconectar", sem botao de QR, sem texto de ajuda; icone correto.
+  - Imagem do QR renderiza (display:block) quando ha qrCodeBase64.
+not_tested:
+  - QR ao vivo da Evolution com instancia DESCONECTADA: nao desconectei o numero real do usuario para nao
+    derrubar a conexao. Evolution esta no ar (localhost:8082) e o backend ja retorna QR; so nao exercitado o fluxo completo.
+files: [wwwroot/app.js, wwwroot/app.css]
+validation: node --check ok. Sem testes novos (Jules faz QA).

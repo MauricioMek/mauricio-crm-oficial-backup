@@ -1,0 +1,19 @@
+task: TASK-ALERTS-AND-CRM-CONTACTS-CLEANUP-DONE
+title: "Central de Alertas (/app/alerts) e Clientes sem abas legadas"
+date: 2026-11-06
+author: claude
+source_task: TASK-ALERTS-AND-CRM-CONTACTS-CLEANUP
+status: done
+
+delivered:
+  frontend:
+    - "Clientes (/app/leads): abas Contatos/Empresas removidas (inclusive helper directoryTabs); menu agora diz 'Clientes'; atalhos Contatos/Empresas saíram da paleta. Rotas /app/contacts e /app/organizations seguem existindo só para links antigos."
+    - "/app/alerts: item no topo do menu, sino com contador no header e bolha no menu; tela com conversas esperando atendente / IA pausada (Abrir conversa no wa.me, Religar IA), pedidos Recebido (Aceitar e preparar, wa.me) e cartão do WhatsApp do gestor (OwnerAlertPhone + aviso de transbordo)."
+    - "OrderWatch passou a consultar também /api/crm/attendance; contador = pedidos Recebido + conversas esperando atendente."
+  backend: "Nenhuma mudança: reaproveita GET /api/crm/attendance, PATCH ai-toggle, /api/crm/orders e GET/PUT /api/crm/whatsapp/assistant-profile."
+  tests: "tests/frontend/alerts-center.test.js (novo); crm-kanban-leads e frontend-auth-shell atualizados; public-catalog.test.js: 2 asserts obsoletos do redesenho do catálogo corrigidos. 184 unit e 129 frontend verdes."
+
+notes:
+  - "Verificado no navegador em 5298: /app/alerts carrega, salvar e remover o WhatsApp do gestor funciona; /app/leads sem abas."
+  - "O cartão do gestor só edita em planos com IA avançada (canCustomizeAi); nos demais mostra o aviso de plano."
+  - "Não houve pedido nem transbordo real na base de dev, então as listas foram vistas só vazias."

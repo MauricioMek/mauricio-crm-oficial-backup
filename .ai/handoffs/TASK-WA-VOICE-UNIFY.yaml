@@ -1,0 +1,24 @@
+task_id: "TASK-WA-VOICE-UNIFY"
+builder: "cursor"
+timestamp: "2026-10-30T14:05:00Z"
+git:
+  branch: "develop"
+  base_commit: "eec0015"
+  head_commit: "b84b217"
+scope:
+  module: "WhatsApp"
+  controllers_touched:
+    - "Controllers/Crm/AiController.cs"
+  domain_entities: []
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (M2K.UnitTests 147/147)"
+qa_expectations_for_jules:
+  checks_required:
+    - "POST /api/crm/ai/suggest-reply ignores any leftover tone field"
+    - "Suggested reply contains the tenant WhatsappAiInstructions when set"
+    - "The hub no longer renders #waHubAiTone"
+    - "Live WhatsApp replies still come from n8n until that node reads assistant-context"

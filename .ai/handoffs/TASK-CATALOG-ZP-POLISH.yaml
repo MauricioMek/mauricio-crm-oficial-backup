@@ -1,0 +1,19 @@
+task: TASK-CATALOG-ZP-POLISH
+agent: claude (builder)
+date: 2026-11-04
+summary: Lapidacao do catalogo publico apontada na comparacao com o Zero Paper.
+files: [wwwroot/catalog.js, wwwroot/catalog.css, wwwroot/catalog.html, wwwroot/index.html (cache-bust)]
+done:
+  - Aba "Todos" removida; o carrossel comeca na 1a categoria real, ja selecionada (underline preto). Na busca, todas as categorias sao pesquisadas.
+  - Lupa da busca em campo proprio (icone absoluto + padding-left 44px), sem sobrepor o placeholder.
+  - Barra inferior: Cardapio/Carrinho/Finalizar com flex:1 e TOTAL a direita separado por divisor.
+  - Mobile: cabecalho, categorias e barra fixos; so a lista de produtos rola (scroll suave proprio, overscroll contido). Verificado: pagina nao rola.
+  - Selo "+ X no pedido" no card (ja existia; verificado).
+  - Link universal /c/: checkbox "Lembrar meus dados para o proximo pedido (conforme LGPD)" agora realmente salva (antes so salvava no link /d/);
+    dados salvos pre-preenchem o checkout e aparecem no chip de perfil com "Esquecer meus dados".
+  - Link pessoal /d/: chip "Olá, Nome · Pedidos anteriores reconhecidos" com telefone mascarado.
+  - Botao "Duvidas no WhatsApp" oculto no link pessoal (cliente ja veio do WhatsApp); mantido no link universal.
+decisions:
+  - Checkbox LGPD NAO vem marcado por padrao (consentimento precisa de acao afirmativa); so marca se ja houver dados salvos.
+  - A API do link pessoal nao devolve contagem de pedidos; o chip diz "Pedidos anteriores reconhecidos" sem numero.
+verified: navegador na 5298, mobile 375 (scroll independente com 15 cards, barra, busca, perfil, esquecer dados). Frontend 113/113.

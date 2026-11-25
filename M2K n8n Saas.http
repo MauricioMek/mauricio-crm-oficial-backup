@@ -1,0 +1,6 @@
+@M2K_n8n_Saas_HostAddress = http://localhost:5298
+
+GET {{M2K_n8n_Saas_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

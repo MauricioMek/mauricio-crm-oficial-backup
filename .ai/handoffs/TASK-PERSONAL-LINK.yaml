@@ -1,0 +1,25 @@
+task_id: "TASK-PERSONAL-LINK"
+builder: "cursor"
+timestamp: "2026-11-02T14:10:00Z"
+git:
+  branch: "develop"
+  base_commit: "801cdb2"
+  head_commit: "ca2e88d"
+scope:
+  module: "WhatsApp"
+  controllers_touched:
+    - "Controllers/PublicDeliveryLinksController.cs"
+  domain_entities:
+    - "CustomerPersonalLink"
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (PersonalDeliveryLinkTests 3/3)"
+qa_expectations_for_jules:
+  checks_required:
+    - "Same normalized phone in one tenant reuses one code; another tenant gets a different code"
+    - "GET /api/public/delivery-links/{code} returns masked phone and last address, never the full number"
+    - "Expired and unknown codes both return not_found"
+    - "assistant-context catalogUrl includes &k={code} for that phone"

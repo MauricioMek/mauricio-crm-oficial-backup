@@ -1,0 +1,38 @@
+task: TASK-SIDEBAR-COLLAPSIBLE-AND-NAV-REDESIGN
+title: "Redesign da Sidebar Nexus: Grupos Colapsáveis, Eliminação de Glifos Quebrados e Ordem Operacional"
+date: 2026-11-06
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/frontend-workspace/SKILL.md
+  - .ai/skills/m2k-catalog-zeropaper-ux/SKILL.md
+  - .ai/skills/m2k-central-atendimento-inteligente/SKILL.md
+
+context: >
+  A barra lateral (sidebar) do Nexus CRM apresenta inconsistências visuais críticas:
+  um botão quebrado exibindo texto literal 'ab' e 'bb' via CSS (.nexus-chevron), excesso de itens
+  abertos simultaneamente gerando poluição cognitiva, e falta de hierarquia entre a operação diária
+  (pedidos, alertas, vitrine) e os módulos secundários de configuração e automação.
+
+objectives:
+  1_conserto_icone_ab_bb:
+    - Remover imediatamente os pseudo-elementos com content: ' ab' e content: ' bb' de wwwroot/app.css.
+    - Substituir por um toggle limpo de recolher/expandir com ícone SVG elegante de chevron (ou ícone de sidebar dock).
+  2_grupos_colapsaveis_acordeao:
+    - Transformar os títulos dos grupos da sidebar em botões colapsáveis com setinha (chevron-down / chevron-right).
+    - O ÚNICO grupo aberto por padrão deve ser o grupo principal de Operação Core.
+    - Todos os grupos secundários (Operação/Agenda, Mensagens, Captação & n8n, Configurações) nascem colapsados por padrão.
+    - Ao clicar na setinha/título do grupo, expande/recolhe suavemente com animação e persiste o estado no localStorage.
+  3_hierarquia_e_ordem_operacional:
+    - Grupo Principal (Sempre aberto):
+        1º Pedidos ao Vivo (/app/orders)
+        2º Central de Alertas (/app/alerts)
+        3º Vitrine & Cardápio (/app/products)
+        4º Clientes (/app/leads - com remoção das abas legadas Contatos e Empresas)
+        5º Pipeline Kanban (/app/pipeline)
+    - Todos os itens com ícones SVG profissionais e consistentes.
+  4_governance_and_tests:
+    - Manter dotnet test passando com 184/184.
+    - Atualizar e rodar testes de frontend (crm-shell-navigation.test.js e correlatos).
+

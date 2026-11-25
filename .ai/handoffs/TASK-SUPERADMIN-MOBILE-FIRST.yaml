@@ -1,0 +1,32 @@
+task_id: "SUPERADMIN-MOBILE-FIRST"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-12T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "ee708a2"
+  head_commit: "ff1a69e"
+scope:
+  module: "SuperAdminPortalFrontend"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+  notes:
+    - "Frontend only; no backend routes changed. Branding still saved via PUT /api/admin/tenants/{id}/branding and plan via PUT /api/admin/tenants/{id}/plan."
+changes:
+  - "Tenant table replaced by compact cards (name, slug, plan badge, status pill) with Ver Detalhes / Personalizar / Plano actions."
+  - "New openTenantDetailsModal and openTenantBrandingModal (one tenant at a time, live preview); existing plan dialog reused per tenant."
+  - "Removed the 'Estudio White-Label' tab that rendered every tenant's branding form at once."
+  - "Portal modals/drawers behave as bottom-sheets under 640px; primary touch targets min 44px."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: node --check wwwroot/app.js; dotnet test M2K.UnitTests 108/108"
+  smoke_test: "Not exercised in a browser in this session (no live viewport check)."
+qa_expectations_for_jules:
+  checks_required:
+    - "Visual at 375px/414px/desktop: cards do not overflow; modals open/close per tenant."
+    - "Branding save updates card list and persists theme/colors/logo; plan save still refreshes the list."
+    - "Focus returns sensibly after closing plan dialog opened from details modal."

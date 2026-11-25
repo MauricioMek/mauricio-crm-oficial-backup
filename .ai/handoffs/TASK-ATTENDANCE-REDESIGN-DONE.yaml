@@ -1,0 +1,18 @@
+task: TASK-ATTENDANCE-REDESIGN-DONE
+title: "Redesign compacto e padronizado de Atendimento Virtual (/app/attendance)"
+date: 2026-11-10
+author: claude
+status: done
+
+delivered:
+  - "Mesmas funcionalidades e mesma apresentação dos blocos (horário, regras de entrega com simulador, prazos, instruções e modo de teste); mudou só o layout, o espaçamento e a escala"
+  - "Um cabeçalho fixo no topo reúne título, estado do formulário (Tudo salvo / Alterações não salvas), pílula da IA e o botão Salvar (type=submit form=attForm); a barra de salvar do rodapé saiu"
+  - "Resumo em uma faixa única de 4 indicadores (antes eram 4 cartões altos)"
+  - "Página em duas colunas (máx. 1180px): Horário | Entrega, Prazos | Instruções e o Modo de Teste da IA em largura total, numa linha (botão, número, salvar). Entrega e retirada lado a lado no cartão de prazos"
+  - "Escala única em todos os cartões: padding 14x16, título .92rem, rótulo .78rem, campo 38px, chips 28px, dias 36px, simulador 60px; uma coluna abaixo de 1000px"
+  - "Altura da página caiu de ~1800px para ~1300px a 1280px de largura"
+  - "attendance-layout.test.js (novo); 204 de frontend verdes"
+
+notes:
+  - "Sem mudança de backend nem de ids: o JS da página continua igual, só a marcação do cabeçalho mudou."
+  - "Verificado no navegador (5298) em 1280px; o tema claro herda os tokens e não foi revisado pixel a pixel."

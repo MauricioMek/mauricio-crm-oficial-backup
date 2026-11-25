@@ -1,0 +1,35 @@
+task: TASK-ALERTS-AND-CRM-CONTACTS-CLEANUP
+title: "Central de Alertas no Topo e Limpeza do Legado de Contatos/Empresas"
+date: 2026-11-06
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/frontend-workspace/SKILL.md
+  - .ai/skills/m2k-central-atendimento-inteligente/SKILL.md
+  - .ai/skills/m2k-whatsapp-ai-attendance/SKILL.md
+
+context: >
+  A tela de Clientes (/app/leads) ainda exibe abas legadas de 'Contatos' e 'Empresas' herdadas
+  de um modelo CRM B2B antigo, gerando atrito e confusão, já que o M2K opera no modelo de Cliente
+  Único centrado em WhatsApp e pedidos. Além disso, o operador precisa de visibilidade imediata
+  de eventos críticos (pedidos novos e pedidos de transbordo humano da IA) através de uma tela e
+  atalho de Alertas de fácil acesso.
+
+objectives:
+  1_limpeza_legado_clientes:
+    - Remover as abas 'Contatos' e 'Empresas' do cabeçalho da tela de Clientes (/app/leads).
+    - Manter a tela 100% focada em Clientes Únicos por WhatsApp com histórico operacional e notas.
+    - Se necessário armazenar Razão Social/CNPJ, manter como campo secundário na ficha do cliente, sem rotas soltas.
+  2_central_de_alertas_topo:
+    - Criar ou expor rota dedicada /app/alerts (Central de Alertas) no topo do CRM e no menu.
+    - Adicionar no header global um indicador/badge de Alertas em tempo real (número de pendências não lidas).
+    - O que a tela de Alertas lista:
+        - Conversas com transbordo humano pendente (cliente aguardando atendimento ou IA pausada).
+        - Pedidos recém-chegados na esteira que demandam aceite/preparo.
+        - Atalho rápido com 1 clique para ir à conversa no WhatsApp ou avançar o pedido na esteira.
+        - Cartão de configuração rápida do WhatsApp de Alertas do Gestor (OwnerAlertPhone).
+  3_governance_and_tests:
+    - Garantir que dotnet test continue com 184/184 aprovados.
+    - Atualizar ou adicionar testes de frontend para a nova rota /app/alerts e para a tela limpa de Clientes.
+

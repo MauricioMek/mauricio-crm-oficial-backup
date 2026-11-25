@@ -1,0 +1,24 @@
+﻿task_id: "M2K-MOD-XX"
+builder: "local-agent" # e.g. cursor, gemini, claude
+timestamp: "2026-10-07T12:00:00Z"
+git:
+  branch: "feature/your-feature"
+  base_commit: "abc1234"
+  head_commit: "def5678"
+scope:
+  module: "LeadsAndContacts"
+  controllers_touched:
+    - "Controllers/LeadsController.cs"
+  domain_entities:
+    - "Lead.cs"
+assessment:
+  declared_risk: "MEDIUM" # LOW | MEDIUM | HIGH | CRITICAL
+  suggested_qa_level: 2   # 1 (Basic) | 2 (Functional) | 3 (Security) | 4 (Critical)
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (Happy path validated)"
+qa_expectations_for_jules:
+  checks_required:
+    - "Test negative inputs (invalid phone/email)"
+    - "Verify TenantId query filter boundary"
+    - "Reuse existing LeadBuilder / TenantFixture in M2K.UnitTests"

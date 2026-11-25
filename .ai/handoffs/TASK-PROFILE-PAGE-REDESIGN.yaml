@@ -1,0 +1,42 @@
+task: TASK-PROFILE-PAGE-REDESIGN
+title: "Transformação do Perfil/Empresa em Página Dedicada Visual (Eliminação do Modal Legado)"
+date: 2026-11-06
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/frontend-workspace/SKILL.md
+  - .ai/skills/m2k-catalog-zeropaper-ux/SKILL.md
+
+context: >
+  Atualmente, clicar no card de perfil no rodapé da sidebar abre um modal popup legado (openProfileModal)
+  recheado de texto explicativo em cinza, rádios tradicionais e estética ultrapassada.
+  O usuário exige uma página dedicada (/app/profile), no mesmo layout moderno das demais telas,
+  com abordagem Visual-First, botões interativos e zero excesso de texto.
+
+objectives:
+  1_eliminar_modal_e_criar_pagina:
+    - Adicionar a rota protegida /app/profile no Router.
+    - Fazer o clique no avatar/card de usuário do rodapé da sidebar navegar diretamente para /app/profile.
+    - Extinguir o modal openProfileModal e substituí-lo pela view Views.renderProfile(container).
+  2_estrutura_da_pagina_visual:
+    - Cabeçalho limpo com abas estilo pill moderno:
+        [Meu Perfil] e [Minha Empresa]
+    - Aba 'Meu Perfil':
+        - Avatar grande em destaque com upload direto.
+        - Botão vermelho de ação rápida 'Remover foto' caso exista avatar.
+        - Campos essenciais em grid moderno: Nome e E-mail.
+        - Bloco de Segurança: Botão direto para alterar senha.
+    - Aba 'Minha Empresa':
+        - Logo da empresa com preview em destaque e botão de upload/remoção.
+        - Nome da Empresa e WhatsApp oficial.
+        - Seletor de Tema do App e do Catálogo: botões visuais pill com ícone de Lua (Escuro) e Sol (Claro), eliminando radio buttons crus.
+        - Paleta de Cores: seletores visuais com prévia em tempo real das cores da marca.
+        - Card do Plano Ativo: badge elegante com o nome do plano (Básico, Pro, Avançado) e link do catálogo público com botão 'Copiar link'.
+  3_estetica_moderna_nexus:
+    - Estilo dark mode nativo, usando os tokens de design do Nexus (--surface-card, --line, bordas suaves de 12px/16px).
+    - Eliminar todo texto longo/explicativo desnecessário; a interface deve ser autoexplicativa por meio de ícones, botões e labels diretas.
+  4_governance_and_tests:
+    - Garantir que dotnet test continue 100% verde.
+    - Atualizar testes de frontend cobrindo a navegação para /app/profile e remoção do modal.
+

@@ -1,0 +1,26 @@
+task_id: "TASK-WA-AI-CONTEXT"
+builder: "cursor"
+timestamp: "2026-10-28T14:40:00Z"
+git:
+  branch: "develop"
+  base_commit: "90a8eac"
+  head_commit: "2a33f27"
+scope:
+  module: "WhatsApp"
+  controllers_touched:
+    - "Controllers/PublicWhatsAppController.cs"
+    - "Controllers/Crm/WhatsAppConnectionController.cs"
+  domain_entities:
+    - "Tenant.cs"
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (WhatsAppSilenceTests 3/3). Live n8n OpenAI node does not call assistant-context yet."
+qa_expectations_for_jules:
+  checks_required:
+    - "POST /api/public/webhooks/whatsapp/assistant-context resolves tenant by m2k-{slug}"
+    - "replyAllowed is false when WhatsappAiEnabled is false or the phone is on the silence list"
+    - "Prompt does not include Zero Paper Pix or ordering-link rules"
+    - "Tenant instructions over 4000 characters are rejected"

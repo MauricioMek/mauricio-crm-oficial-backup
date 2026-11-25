@@ -1,0 +1,36 @@
+task_id: "SIDEBAR-POLISH"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-19T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "b69b7b2"
+  head_commit: "de02fe1"
+scope:
+  module: "CrmShellFrontend"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+    - "tests/frontend/crm-shell-navigation.test.js"
+changes:
+  - "Header: crm-brand-lockup (gradient mark + NEXUS / CRM OS) beside #sidebarCollapseBtn; replaces the tenant name/logo/plan block from b69b7b2 per the new direction. Collapsed: only the centered mark and the rotated arrow."
+  - "Footer: user-profile-card with avatar wrapper (photo via user.avatarUrl/photoUrl http(s) only, else gradient initials), online dot, ellipsized name/tenant, integrated logout button; subtle separator shadow."
+  - "Collapsed (72px, desktop only): avatar centered, user-meta and logout hidden, tooltip 'Nome · Ver Perfil e Empresa'; profile modal gained 'Sair da conta' so logout stays reachable."
+  - "Profile modal shows the photo when present; tabs scroll horizontally on very small screens."
+  - "Tests updated (the previous test forbade 'CRM OS')."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: node --check app.js; dotnet test M2K.UnitTests 116/116"
+  smoke_test: "PASS: node --test tests/frontend 88/88. Not viewed in a browser."
+open_items:
+  - "The API does not return a user photo, so the img path is untested against real data; initials are the effective avatar today."
+  - "Online dot is static (always shown), not presence-based."
+  - "Tenant name/plan no longer appear in the sidebar header; tenant name remains under the user name in the footer and in the profile modal."
+qa_expectations_for_jules:
+  checks_required:
+    - "Expanded 1440px: header lockup aligned with the arrow; footer card shows name, tenant and logout without overflow."
+    - "Collapse to 72px: icons, avatar and mark centered; no stacked controls; state persists after reload; mobile (<900px) still uses the drawer."
+    - "Collapsed: clicking the avatar opens the profile modal and 'Sair da conta' logs out."

@@ -1,0 +1,29 @@
+task_id: "TASK-SIDEBAR-REDESIGN-AND-PLANS"
+builder: "antigravity"
+timestamp: "2026-11-11T12:47:00Z"
+git:
+  branch: "agent/antigravity"
+  base_commit: "f0c589f"
+  head_commit: "HEAD"
+scope:
+  module: "CrmNavigationAndPlanTiers"
+  controllers_touched: []
+  files_touched:
+    - "wwwroot/app.js"
+    - "tests/frontend/crm-shell-navigation.test.js"
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS"
+  smoke_test: "PASS (210/210 frontend tests passing, 287/287 .NET unit tests passing)"
+changes_summary:
+  - "Limpeza radical da sidebar: remoção de itens legados/fakes (forms, automation, tasks, activities, generic calendar, loose templates, workspace genérico)."
+  - "Nova sidebar estruturada em 3 grupos funcionais enxutos: Operação ao Vivo, Catálogo & Vendas e Gestão & Inteligência."
+  - "Command Palette (Ctrl+K) sincronizada com as novas rotas e com comandos legados removidos."
+  - "Alinhamento das permissões por plano no cliente (NAV_MODULE_BITS): WhatsApp e Atendimento liberados no Start, Alertas e Pipeline liberados no Pro+, Relatórios exclusivos Enterprise."
+qa_expectations:
+  checks_required:
+    - "Verificar visualmente que a sidebar exibe exatamente os 3 grupos com ícones e labels correspondentes."
+    - "Validar que itens bloqueados exibem o cadeado e acionam o modal de upgrade explicativo."
+    - "Garantir que a Command Palette (Ctrl+K) pesquisa e navega diretamente para as esteiras operacionais."

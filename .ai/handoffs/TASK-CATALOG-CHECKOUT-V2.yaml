@@ -1,0 +1,42 @@
+task: TASK-CATALOG-CHECKOUT-V2
+agent: claude (builder)
+date: 2026-11-03
+summary: >
+  Catalogo publico reformulado (mobile-first) com checkout de Entrega ou Retirada: frete por CEP vindo do motor em C#, endereco de retirada
+  da empresa, pedido gravado no CRM com o frete recalculado no servidor e confirmacao no WhatsApp com mensagem completa.
+backend (este commit):
+  - Tenant.PickupAddress (300) + migration 20261103120000_TenantPickupAddress. O snapshot do EF e o WhatsAppAssistantContext (settings.pickupAddress)
+    ja estavam no HEAD por terem sido varridos no commit ca2e88d do agente cursor; este commit traz o que faltava (Tenant, config, migration).
+  - GET /api/public/catalog/{id}: novo bloco fulfillment { deliveryAvailable, pickupAddress, pickupMinutes, deliveryMinutes, isOpenNow } lido do tenant
+    a cada visita (isOpenNow so existe se a empresa configurou horario).
+  - POST /api/public/catalog/freight {tenantId, zip}: usa o mesmo motor do assistente (WhatsAppFreight + ViaCEP/Nominatim com cache). Devolve
+    {available, amount, distanceKm, message, address:{street,district,city,state}} (dica de endereco pelo CEP via IZipAddressLookup, interface nova).
+  - POST /api/public/catalog/order: aceita fulfillment (pickup padrao | delivery) + CEP/rua/numero/complemento/bairro/cidade. Em entrega o FRETE E
+    RECALCULADO NO SERVIDOR (o navegador nunca define preco), a oportunidade soma itens + frete, as notas do lead levam endereco, CEP, frete e total.
+    Sem regra de frete, entrega e recusada (400). Resposta traz fulfillment, freightAmount e total. Clientes antigos sem modalidade seguem como retirada.
+  - Atendimento Virtual (app.js) ganhou o campo "Endereco de retirada".
+frontend (ja no HEAD via commit 88cab82 do agente cursor, que varreu meus arquivos): catalog.js/css/html reescritos - hero com logo/cores e chips
+  (aberto agora, retirada/entrega e prazos), grade 2 colunas com foto, selo de destaque, duracao e iniciais como fallback, botoes +/- com
+  vibracao e animacao, barra flutuante, modal de detalhe, gaveta de checkout (Retirada x Entrega, CEP com consulta automatica de frete e preenchimento do
+  endereco, totais, agendamento opcional), pos-pedido com resumo e botao "Continuar no WhatsApp da Empresa" com a mensagem completa. Sem bibliotecas,
+  imagens lazy, XSS via esc(), imagens so /uploads/products ou https, cor da marca com contraste automatico, claro/escuro pelo tenant.
+verified (instancia temporaria :5299, HTTP real): 24/24
+  - fulfillment em tempo real (sem regra => entrega indisponivel; com regra => disponivel, retirada, prazos); cotacao do frete (valor, km e endereco "Avenida
+    Paulista, Bela Vista, SP" pelo CEP); CEP invalido 400; empresa inexistente 404; sem regra available=false.
+  - pedido de retirada (total = itens, endereco de retirada nas notas); pedido de entrega (frete = cotacao do mesmo CEP, total = itens + frete, oportunidade soma
+    o frete, notas com endereco/CEP/frete/total); campos de preco enviados pelo navegador ignorados; entrega sem endereco/sem rua/modalidade invalida/sem regra => 400;
+    texto malicioso guardado como texto; pedido antigo sem modalidade => retirada.
+  - build da solucao 0 erros; unit 152 ok; frontend 113 ok.
+not_done:
+  - Nao verificados no navegador: fluxo de retirada ponta a ponta, tema claro e armadilha de foco por teclado.
+  - Testes novos (orientacao do usuario; Jules faz QA). Imagens grandes sao servidas como enviadas (sem miniaturas).
+  - Rate limit publico (30/min/IP) e compartilhado entre catalogo, frete e pedido.
+provenance_warning: >
+  Dois agentes (claude e cursor) editaram o mesmo diretorio ao mesmo tempo. O commit ca2e88d (cursor) levou trechos meus (snapshot e
+  WhatsAppAssistantContext) e o 88cab82 (cursor) levou toda a minha reescrita do front, deixando o HEAD sem compilar entre os commits. Este commit restaura a
+  consistencia. Combinar com o cursor para nao usar `git add` de pastas.
+verified_browser (painel do app, instancia :5299, mobile 375 e desktop): hero com chips, grade com fotos e selos, modal de detalhe, +/- com barra flutuante,
+  checkout de entrega (mascara de CEP, frete automatico, endereco preenchido), tela de sucesso com a mensagem do WhatsApp e registro no CRM. XSS: descricao
+  e selo com <img onerror>/<script> aparecem como texto, nada executa. Ajuste final: foto agora fica acima das iniciais (z-index em catalog.css).
+cleanup: cenario de teste revertido (configuracoes do tenant, fotos/selos dos produtos, descricao) e leads/oportunidades de teste removidos do banco de dev.
+required: reiniciar o backend na 5298 (migration + endpoints novos).

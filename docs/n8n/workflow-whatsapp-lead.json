@@ -1,0 +1,573 @@
+{
+  "name": "M2K - WhatsApp Lead (Evolution)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "evolution-messages",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4a5b-9a10-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "a1b2c3d4-0001-4a5b-9a10-0000000000a1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "from-me",
+              "leftValue": "={{ $json.body.data.key.fromMe }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "not-group",
+              "leftValue": "={{ String($json.body.data.key.remoteJid || '').endsWith('@g.us') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0002-4a5b-9a10-000000000002",
+      "name": "Somente mensagens recebidas",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        272,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Troque pelo GUID do tenant que deve receber os leads do WhatsApp.\nconst TENANT_ID = '00000000-0000-0000-0000-000000000000';\nconst root = $input.first().json.body || $input.first().json;\nconst data = root.data || {};\nconst key = data.key || {};\nconst jid = String(key.remoteJid || '');\nconst phone = jid.split('@')[0].replace(/\\D/g, '');\nconst msg = data.message || {};\nconst isAudio = !!msg.audioMessage || data.messageType === 'audioMessage';\nconst text = msg.conversation\n  || (msg.extendedTextMessage && msg.extendedTextMessage.text)\n  || (msg.imageMessage && msg.imageMessage.caption)\n  || '';\nconst ts = Number(data.messageTimestamp || 0);\nif (!phone) throw new Error('Mensagem sem numero (remoteJid).');\nreturn [{ json: {\n  tenantId: TENANT_ID,\n  phone,\n  customerName: String(data.pushName || '').trim() || undefined,\n  messageText: String(text).trim(),\n  messageId: key.id || undefined,\n  timestampUtc: ts ? new Date(ts * 1000).toISOString() : new Date().toISOString(),\n  isAudio,\n  instance: root.instance || undefined\n} }];"
+      },
+      "id": "a1b2c3d4-0003-4a5b-9a10-000000000003",
+      "name": "Mapear Mensagem",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "is-audio",
+              "leftValue": "={{ $json.isAudio }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0004-4a5b-9a10-000000000004",
+      "name": "E audio?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        784,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// PONTO DE EXTENSAO: aqui entra a transcricao (Whisper/Gemini) usando\n// Evolution /chat/getBase64FromMediaMessage/{instance} + o servico de transcricao da sua conta.\n// Sem transcricao configurada, o M2K recebe um aviso e o atendente ouve o audio no WhatsApp.\nconst base = $input.first().json;\nreturn [{ json: { ...base, messageText: base.messageText || '[audio recebido - transcricao nao configurada]' } }];"
+      },
+      "id": "a1b2c3d4-0005-4a5b-9a10-000000000005",
+      "name": "Transcrever audio (extensao)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Junta os caminhos texto/audio. Quem decide se e como responder e o M2K (assistant-context), nao o n8n.\nreturn [{ json: $input.first().json }];"
+      },
+      "id": "a1b2c3d4-0006-4a5b-9a10-000000000006",
+      "name": "Preparar texto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1312,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.aiRequest) }}",
+        "options": {
+          "timeout": 25000
+        }
+      },
+      "id": "a1b2c3d4-0007-4a5b-9a10-000000000007",
+      "name": "OpenAI: responder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2600,
+        0
+      ],
+      "notes": "Selecione a credencial \"Bearer Auth\" com a chave da OpenAI. Em erro ou timeout o fluxo segue e \"Montar payload\" envia o fallbackMessage do M2K.",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Monta o payload do CRM e o texto que volta para o WhatsApp.\n// Falha, timeout ou resposta vazia da OpenAI: o cliente recebe o fallbackMessage do M2K em vez de ficar sem resposta.\nconst base = $('Preparar texto').first().json;\nconst ctx = $('Contexto do assistente').first().json;\nlet ai = {};\ntry {\n  const raw = $input.first().json.choices && $input.first().json.choices[0].message.content;\n  if (raw) ai = JSON.parse(raw);\n} catch (e) { ai = {}; }\nconst reply = String(ai.resposta || '').trim() || String(ctx.fallbackMessage || '').trim();\nconst intent = ai.intencao ? ai.intencao + (ai.urgencia ? ' (urgencia ' + ai.urgencia + ')' : '') : undefined;\nreturn [{ json: {\n  tenantId: base.tenantId,\n  phone: base.phone,\n  customerName: base.customerName || ai.nome || undefined,\n  messageText: base.messageText,\n  messageId: base.messageId,\n  timestampUtc: base.timestampUtc,\n  intent,\n  summary: ai.resumo || undefined,\n  instance: base.instance,\n  replyText: reply || undefined\n} }];"
+      },
+      "id": "a1b2c3d4-0008-4a5b-9a10-000000000008",
+      "name": "Montar payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5298/api/public/webhooks/whatsapp",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Webhook-Secret",
+              "value": "TROQUE_PELO_SEGREDO (so e exigido se WhatsApp:IngressSecret estiver configurado no M2K)"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0009-4a5b-9a10-000000000009",
+      "name": "Enviar ao M2K",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3120,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://m2k-evolution:8080/message/sendText/{{ $json.instance }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "YOUR_EVOLUTION_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ number: $json.phone, text: $json.replyText || '' }) }}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0010-4a5b-9a10-000000000010",
+      "name": "Responder no WhatsApp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3120,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5298/api/public/webhooks/whatsapp",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Webhook-Secret",
+              "value": "TROQUE_PELO_SEGREDO (so e exigido se WhatsApp:IngressSecret estiver configurado no M2K)"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "options": {},
+        "jsonBody": "={{ (() => { const m = $('Preparar texto').first().json; return JSON.stringify({ tenantId: m.tenantId, phone: m.phone, customerName: m.customerName, messageText: m.messageText, messageId: m.messageId, timestampUtc: m.timestampUtc, instance: m.instance }); })() }}"
+      },
+      "id": "b1b2c3d4-0017-4a5b-9a10-000000000017",
+      "name": "Registrar sem IA (numero excluido)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2340,
+        220
+      ],
+      "notes": "Silencio total (IA desligada ou numero na lista): so grava a mensagem no CRM. Sem OpenAI e sem sendText."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5298/api/public/webhooks/whatsapp/assistant-context",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Webhook-Secret",
+              "value": "TROQUE_PELO_SEGREDO (so e exigido se WhatsApp:IngressSecret estiver configurado no M2K)"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ tenantId: $json.tenantId, instance: $json.instance, phone: $json.phone, message: $json.messageText }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "c1b2c3d4-0020-4a5b-9a10-000000000020",
+      "name": "Contexto do assistente",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1568,
+        0
+      ],
+      "notes": "POST assistant-context: horario, fusivel, lista de silencio, IA ligada, prazos, frete, prompt e historico. Se falhar, a execucao para (na duvida, silencio)."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "0021",
+              "leftValue": "={{ !!($json.cannedReply && String($json.cannedReply).trim()) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c1b2c3d4-0021-4a5b-9a10-000000000021",
+      "name": "Resposta fixa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1824,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Fora do horario ou fusivel aberto: o M2K ja entregou o texto pronto. Nao chama a OpenAI.\nconst base = $('Preparar texto').first().json;\nconst ctx = $input.first().json;\nreturn [{ json: {\n  tenantId: base.tenantId,\n  phone: base.phone,\n  customerName: base.customerName,\n  messageText: base.messageText,\n  messageId: base.messageId,\n  timestampUtc: base.timestampUtc,\n  instance: base.instance,\n  replyText: String(ctx.cannedReply).trim()\n} }];"
+      },
+      "id": "c1b2c3d4-0022-4a5b-9a10-000000000022",
+      "name": "Montar resposta fixa",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "0015",
+              "leftValue": "={{ $json.replyAllowed === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1b2c3d4-0015-4a5b-9a10-000000000015",
+      "name": "IA liberada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Monta a chamada da OpenAI com o contexto pronto do M2K: prompt da empresa (system), historico e a mensagem atual (user).\nconst base = $('Preparar texto').first().json;\nconst ctx = $input.first().json;\nconst turns = (ctx.recentTurns || [])\n  .filter(t => t && t.content)\n  .map(t => ({ role: t.role === 'assistant' ? 'assistant' : 'user', content: String(t.content) }));\nconst format = 'Responda SOMENTE JSON: {\"resposta\": string (a mensagem para o cliente, em portugues, seguindo as regras acima), '\n  + '\"nome\": string|null, \"resumo\": string (max 200 chars), '\n  + '\"intencao\": string (ex: agendamento, duvida, orcamento, reclamacao), \"urgencia\": \"baixa\"|\"media\"|\"alta\"}.';\nreturn [{ json: { ...base, aiRequest: {\n  model: 'gpt-4o-mini',\n  response_format: { type: 'json_object' },\n  messages: [\n    { role: 'system', content: ctx.systemPrompt },\n    { role: 'system', content: format },\n    ...turns,\n    { role: 'user', content: base.messageText }\n  ]\n} } }];"
+      },
+      "id": "c1b2c3d4-0023-4a5b-9a10-000000000023",
+      "name": "Montar chamada OpenAI",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Somente mensagens recebidas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Somente mensagens recebidas": {
+      "main": [
+        [
+          {
+            "node": "Mapear Mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mapear Mensagem": {
+      "main": [
+        [
+          {
+            "node": "E audio?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E audio?": {
+      "main": [
+        [
+          {
+            "node": "Transcrever audio (extensao)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcrever audio (extensao)": {
+      "main": [
+        [
+          {
+            "node": "Preparar texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar texto": {
+      "main": [
+        [
+          {
+            "node": "Contexto do assistente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contexto do assistente": {
+      "main": [
+        [
+          {
+            "node": "Resposta fixa?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resposta fixa?": {
+      "main": [
+        [
+          {
+            "node": "Montar resposta fixa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IA liberada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar resposta fixa": {
+      "main": [
+        [
+          {
+            "node": "Enviar ao M2K",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Responder no WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA liberada?": {
+      "main": [
+        [
+          {
+            "node": "Montar chamada OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar sem IA (numero excluido)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar chamada OpenAI": {
+      "main": [
+        [
+          {
+            "node": "OpenAI: responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI: responder": {
+      "main": [
+        [
+          {
+            "node": "Montar payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar payload": {
+      "main": [
+        [
+          {
+            "node": "Enviar ao M2K",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Responder no WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {}
+}

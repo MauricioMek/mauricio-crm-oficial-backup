@@ -1,0 +1,23 @@
+task: TASK-PERSONAL-LINK-SHORT-AND-PHONE-LOCK-DONE
+title: "Link pessoal curto /c/{slug}/{code} e trava do WhatsApp no checkout"
+date: 2026-11-06
+author: claude
+source_task: TASK-PERSONAL-LINK-SHORT-AND-PHONE-LOCK
+status: done
+
+delivered:
+  backend:
+    - "PersonalDeliveryCodes: código Base62 de 10 caracteres (RandomNumberGenerator.GetInt32, sem viés); IsWellFormed (6-12 letras/dígitos) barra ../, .html, %2e, espaços e SQL antes do banco; FindAsync usa o código só como valor parametrizado (exato; legado de 8 caracteres maiúsculos também acha em minúsculas)"
+    - "CatalogUrl e ShortPath agora são /c/{slug}/{code}: sem .html e sem query string (Issue, consentimento e contexto da IA do WhatsApp)"
+    - "GET api/public/delivery-links/{code}?slug=: código de outra empresa ou malformado = 404 igual a expirado"
+    - "SubmitCatalogOrder: PersonalCode válido troca o telefone enviado pelo WhatsApp verificado do link (lead e CustomerOrder.CustomerPhone); código inexistente/expirado/de outra empresa recusa o pedido; DeliveryContactPhone opcional vai para FulfillmentText ('Contato na entrega (recado/portaria): ...') e nunca vira identidade"
+  frontend:
+    - "Rota /c/{slug}/{code} (e /d/{code} legado) no roteador e no catalog.js; link inválido mostra 'Link pessoal não encontrado ou expirado'"
+    - "Checkout: WhatsApp readonly estilizado com selo '✓ WhatsApp Verificado'; nome e endereço pré-preenchidos pelo histórico; checkbox 'Informar outro telefone para a entrega (recado/portaria)' abre campo extra"
+  tests: "PersonalLinkPhoneLockTests (12 casos) + PersonalDeliveryLinkTests/HumanHandoffTests atualizados; personal-link-lock.test.js; 205 unit e 147 frontend verdes na árvore commitada"
+
+notes:
+  - "Links antigos /catalog.html?c=...&k=... continuam abrindo (compatibilidade), mas nada mais gera esse formato."
+  - "Códigos Base62 distinguem maiúsculas e minúsculas: copiar o link com a caixa alterada não abre."
+  - "Verificado no navegador (instância 5299): /c/clinica-vida-saude/XlPZTlZKa9 reconhece o cliente, ../ e empresa errada dão 404, telefone readonly com selo; dados de teste removidos."
+  - "Atenção: /p/{shortCode} não foi criado (a tarefa dava /c/{slug}/{code} como opção principal)."

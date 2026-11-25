@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/foundation/">
+    <Project Path="../Foundation/src/Foundation.Core/Foundation.Core.csproj" />
+    <Project Path="../Foundation/src/Foundation.Domain/Foundation.Domain.csproj" />
+    <Project Path="../Foundation/src/Foundation.Auditing/Foundation.Auditing.csproj" />
+    <Project Path="../Foundation/src/Foundation.Access/Foundation.Access.csproj" />
+    <Project Path="../Foundation/src/Foundation.ExternalApis/Foundation.ExternalApis.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/M2K.Domain/M2K.Domain.csproj" />
+    <Project Path="src/M2K.Application/M2K.Application.csproj" />
+    <Project Path="src/M2K.Infrastructure/M2K.Infrastructure.csproj" />
+    <Project Path="M2K n8n Saas.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/M2K.UnitTests/M2K.UnitTests.csproj" />
+    <Project Path="tests/M2K.IntegrationTests/M2K.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

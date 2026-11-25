@@ -1,0 +1,23 @@
+task: TASK-CATALOG-SERVICES-BACKEND
+agent: claude (builder)
+date: 2026-11-04
+summary: >
+  Fecha o contrato de Servicos no backend para a interface ja entregue (TASK-CATALOG-SERVICES-UI). O trabalho parcial de outro agente
+  (ServiceModality, Product.ServiceModalities/PreparationNotes, migration, catalogo publico e pedido) foi completado com o que faltava:
+  cadastro do servico pelo lojista, validacoes e consistencia do pedido.
+domain: Product.ServiceModalities (flags presencial/online/domicilio) e PreparationNotes (500); migration 20261104160000_ServiceOfferings
+  (servicos existentes viram presencial).
+admin_api (novo): POST/PUT /api/crm/products aceitam serviceModalities (["presencial","online","domicilio"]) e preparationNotes; GET detalhe e lista devolvem os dois.
+  Servico sempre tem >=1 modalidade (cliente antigo sem o campo => presencial); produto fisico com modalidade/orientacao => 400; update sem o campo mantem;
+  lista vazia => 400; produto que vira servico comeca presencial; servico que vira produto perde modalidades e orientacoes.
+  Mapeamento compartilhado em Application/Features/Products/ServiceModalityMap.cs.
+public_api: GET catalogo traz type, preparationNotes, serviceModalities, estimatedDurationMinutes; frete/entrega so se a loja vende produto fisico.
+order_api: scheduledDate/scheduledTimeSlot/serviceModality (preferredDate/preferredTimeSlot continuam valendo).
+  Ajustes feitos agora: scheduledDate validada (hoje..+12 meses); sem modalidade usa a que todos os servicos aceitam (sem comum => 400);
+  carrinho misto na retirada mantem o endereco de retirada; evento do calendario dura a soma das duracoes (antes 1h fixa); servico nunca paga frete.
+admin_ui (app.js/app.css): no modal do produto, tipo Servico mostra "Como o servico e prestado" (3 modalidades) e "Orientacoes e requisitos previos".
+verified: build 0 erros; 157 testes unitarios (inclui os 4 do agente anterior em CatalogServiceVersusProductTests); migration sem mudancas pendentes (dotnet ef);
+  HTTP real em instancia temporaria na 5299 (24/24: cadastro, validacoes, catalogo publico, pedidos online/domicilio/misto, evento 45 min); modal do admin no navegador.
+  Dados de teste removidos do banco. Frontend 113/113.
+decision: data NAO e obrigatoria no backend para servicos (testes existentes enviam servico sem data); o front exige.
+required: reiniciar o backend na 5298 (migration + campos novos).

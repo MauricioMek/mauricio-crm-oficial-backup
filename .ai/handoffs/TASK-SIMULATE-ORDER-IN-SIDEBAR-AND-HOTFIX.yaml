@@ -1,0 +1,37 @@
+task: TASK-SIMULATE-ORDER-IN-SIDEBAR-AND-HOTFIX
+title: "Ação Rápida de Simulação de Pedido na Sidebar, Feedback Detalhado e Hotfix de Processo"
+date: 2026-11-06
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/frontend-workspace/SKILL.md
+  - .ai/skills/backend-domain-feature/SKILL.md
+  - .ai/skills/m2k-catalog-zeropaper-ux/SKILL.md
+
+context: >
+  A ação de simulação de pedido (/api/crm/orders/simulate-test) falhou com erro genérico
+  porque o processo em execução na porta 5298 não havia sido recarregado após a criação do endpoint.
+  Além disso, o usuário solicita que a ferramenta de teste seja acessível globalmente a partir da Sidebar,
+  permitindo simular pedidos de qualquer tela do CRM.
+
+objectives:
+  1_acao_global_na_sidebar:
+    - Adicionar na Sidebar (dentro ou logo abaixo do grupo 'OPERAÇÃO DO LOJISTA'):
+        - Um botão/item estilizado: '⚡ Simular Pedido de Teste'.
+        - Ao clicar, chama Api.crm.orders.simulate(), toca o bip sonoro da esteira (WebAudio)
+          e exibe toast de sucesso: 'Pedido de teste #XYZ gerado na coluna Recebido!'.
+        - Atualiza o contador de pedidos ativos no menu instantaneamente.
+  2_manter_abrir_cardapio_na_esteira:
+    - Na tela /app/orders, manter o botão em destaque '[Abrir Cardápio ↗]'.
+    - Deixar o botão de simular pedido na esteira também funcional, sincronizado com a mesma função global.
+  3_feedback_de_erro_robusto:
+    - No tratamento de erro do Api.request, se a requisição falhar, exibir mensagem amigável contendo
+      o status retornado (ex: 404, 403, 500) e a mensagem detalhada do backend em vez do texto cego.
+  4_garantir_reinicio_do_backend:
+    - O executor deve compilar o projeto (dotnet build) e orientar ou reiniciar o processo na porta 5298
+      para que as novas rotas do OrdersController entrem em vigor.
+  5_governance_and_tests:
+    - dotnet test 100% verde (184 testes).
+    - Testes de frontend cobrindo a ação de simulação na sidebar e na esteira.
+

@@ -1,0 +1,35 @@
+task: TASK-DESIGN-SYSTEM-CONTRAST-AUTO
+title: "Design System de Contraste Automático: Cálculo de Luminância e Fim do Texto Branco no Branco"
+date: 2026-11-06
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/frontend-workspace/SKILL.md
+  - .ai/skills/m2k-catalog-zeropaper-ux/SKILL.md
+
+context: >
+  Quando o usuário personaliza as cores da empresa no Nexus CRM ou no catálogo,
+  cores claras (amarelo, branco, verde claro, ciano) deixam textos invisíveis
+  porque elementos como .user-avatar, botões de ação e badges possuem color: #fff hardcoded.
+  É mandatório criar um mecanismo de contraste dinâmico baseado em luminância (WCAG 2.1).
+
+objectives:
+  1_calculo_dinamico_de_luminancia:
+    - No script de Branding (Branding.apply e wwwroot/tokens.css):
+        - Adicionar função getReadableTextColor(hexColor) que calcula a luminância relativa.
+        - Se a luminância da cor de fundo for alta (> 0.45): injetar --on-brand-primary: #080c10.
+        - Se a luminância for baixa (<= 0.45): injetar --on-brand-primary: #ffffff.
+        - Fazer o mesmo para --on-brand-secondary.
+  2_substituicao_de_cores_hardcoded:
+    - Em wwwroot/app.css, tokens.css e catalog.css:
+        - Substituir color: #fff em .user-avatar por color: var(--on-brand-primary, #ffffff).
+        - Substituir color: #fff em .btn-emerald, .btn-primary e .catalog-preview-btn por color: var(--on-brand-primary, #ffffff).
+        - Garantir que ícones SVG dentro desses botões e avatares usem stroke/fill currentColor.
+  3_sanitizacao_de_tema_e_paleta:
+    - No seletor de cores de perfil/empresa, impedir ou alertar se a cor primária for idêntica ao fundo da aplicação.
+    - Criar classe utilitária no Design System: .text-on-brand { color: var(--on-brand-primary) !important; }.
+  4_governance_and_tests:
+    - Adicionar teste unitário de frontend em tests/frontend validando a alternância entre texto claro e escuro conforme o hex escolhido (#ffffff -> texto escuro, #000000 -> texto branco).
+    - Garantir que dotnet test continue 184/184 aprovados.
+

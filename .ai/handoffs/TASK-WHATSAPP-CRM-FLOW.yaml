@@ -1,0 +1,29 @@
+task: TASK-WHATSAPP-CRM-FLOW
+agent: claude (builder)
+date: 2026-10-20
+summary: >
+  Fluxo comercial WhatsApp -> n8n -> CRM. Fases 1, 2 e 3 implementadas; fase 4 (E2E) e testes novos
+  nao criados por orientacao do usuario (QA fica com o Jules).
+backend:
+  - POST /api/public/webhooks/whatsapp (PublicWhatsAppController, rate limit public-forms, segredo opcional
+    WhatsApp:IngressSecret via header X-Webhook-Secret).
+  - ProcessWhatsAppInboundCommand: dedupe por telefone (DDD + ultimos 8 digitos, ignora formatacao/55/nono digito)
+    em Lead e Contact; novo => Lead (origem WhatsApp) + Opportunity na etapa "Novo" do pipeline ativo;
+    existente => CommunicationMessage + Activity ligadas ao lead e a oportunidade aberta. messageId repetido nao duplica.
+  - DTOs: board card (+LeadPhone, LeadSource, LastMessage), LeadDetail (+Messages), OpportunityDetail (+LeadPhone, LeadSource).
+n8n:
+  - docs/n8n/workflow-whatsapp-lead.json reescrito (filtro, mapeamento, ramo de audio, IA opcional desativada, envio ao novo endpoint).
+  - docs/n8n/test-whatsapp-flow.ps1 e README atualizado.
+frontend:
+  - Botao WhatsApp (wa.me com 55) nos cards do Kanban, tabela de Leads, detalhe do lead e da oportunidade.
+  - Badge WhatsApp, telefone e previa da ultima mensagem no card; conversa em baloes no detalhe do lead.
+validation:
+  - dotnet build 0/0, dotnet test unit 135 ok, node --test frontend 107 ok.
+  - Fumaca manual na instancia temporaria: 1a mensagem cria lead+card em Novo, 2a entra no mesmo lead, telefone invalido => 400.
+  - NAO testado em navegador nem com Evolution/n8n reais.
+open_items:
+  - Transcricao de audio e um ponto de extensao (sem servico configurado).
+  - Dedupe carrega telefones do tenant em memoria (ok para milhares; indexar telefone normalizado se crescer).
+  - Endpoint anonimo recebe tenantId no corpo; use WhatsApp:IngressSecret em producao.
+  - Dados de teste "Teste WA Builder" no banco local.
+  - Reiniciar o backend (sem migration nova nesta tarefa).

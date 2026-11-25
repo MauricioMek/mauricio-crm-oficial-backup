@@ -1,0 +1,21 @@
+task_id: "TASK-MODAL-LOGOUT-001"
+builder: "antigravity"
+timestamp: "2026-10-09T13:42:00Z"
+git:
+  branch: "develop"
+  base_commit: "4155cd7"
+  head_commit: "pending"
+scope:
+  module: "UI/LogoutModal"
+  controllers_touched: []
+  domain_entities: []
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: node --check wwwroot/app.js passed with zero syntax errors"
+  smoke_test: "PASS: confirmModal replaces blocking window.confirm() in Admin logout, CRM logout, and calendar event cancellation"
+qa_expectations_for_jules:
+  checks_required:
+    - "Verify modal opens properly and resolves true on confirm and false on cancel."
+    - "Verify no native window.confirm() calls remain in client bundle."

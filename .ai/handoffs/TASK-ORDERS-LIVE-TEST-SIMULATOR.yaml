@@ -1,0 +1,37 @@
+task: TASK-ORDERS-LIVE-TEST-SIMULATOR
+title: "Simulador de Pedidos de Teste e Atalho para o Cardápio na Esteira ao Vivo"
+date: 2026-11-06
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/frontend-workspace/SKILL.md
+  - .ai/skills/m2k-catalog-zeropaper-ux/SKILL.md
+  - .ai/skills/backend-domain-feature/SKILL.md
+
+context: >
+  Para validar a esteira operacional (Pedidos ao Vivo /app/orders) e permitir que o lojista
+  teste o fluxo de ponta a ponta sem atrito, a tela precisa de acesso imediato ao seu cardápio público
+  e de uma ferramenta de simulação de pedidos com 1 clique para ver os cards entrarem em tempo real.
+
+objectives:
+  1_atalho_abrir_cardapio:
+    - Na barra superior da tela /app/orders (ao lado dos filtros e controle de som), adicionar o botão
+      'Abrir Cardápio' que leva direto para a URL pública /c/{tenantSlug} em nova aba.
+  2_simulador_de_pedidos_teste:
+    - Adicionar botão 'Simular Pedido de Teste' na toolbar de /app/orders.
+    - Ao acionar, gera um CustomerOrder de simulação:
+        - Nome: 'Cliente Teste (Simulador)'
+        - Telefone: WhatsApp do tenant ou '(11) 99999-0000'
+        - Itens: 1 ou 2 produtos ativos do cardápio do tenant (ou fallback genérico se a vitrine estiver vazia).
+        - Total calculado corretamente.
+        - Identificador/Notas marcado com [TESTE].
+    - O pedido é gravado no banco via API (ou endpoint dedicado POST api/crm/orders/simulate-test)
+      e aparece imediatamente na coluna 'Recebido' com o bip sonoro ativado.
+  3_gestao_e_limpeza_de_testes:
+    - Cards de teste exibem um badge sutil 'Teste'.
+    - Botão de descarte/cancelar rápido para não poluir o histórico operacional.
+  4_governance_and_tests:
+    - dotnet test 100% verde.
+    - Testes de frontend validando a presença dos botões e a injeção do pedido simulado.
+

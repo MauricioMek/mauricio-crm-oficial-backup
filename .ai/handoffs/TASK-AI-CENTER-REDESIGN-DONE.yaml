@@ -1,0 +1,22 @@
+task: TASK-AI-CENTER-REDESIGN-DONE
+title: "/app/ai vira a Central do Assistente IA (fim do copiloto mock legado)"
+date: 2026-11-10
+author: claude
+status: done
+
+decision: "Em vez de apagar a tela, ela passou a ser o lugar único da IA: como responde, teste, conversas e homologação. O botão do WhatsApp continua, mas não é mais o único caminho."
+
+delivered:
+  - "Cabeçalho com estado da IA, botão Ligar/Desligar (PUT /api/crm/whatsapp/assistant) e atalho 'Editar regras' para Atendimento Virtual"
+  - "Faixa de resumo: estado da IA, atendimento agora (aberto/fechado), modo de teste e conversas aguardando atendente"
+  - "1 Como a IA responde: horário, frete, retirada, prazos, boas-vindas e instruções em uso, lidos de assistant-profile; aviso do plano Start"
+  - "2 Testar a IA: chat com perguntas de exemplo usando POST /api/crm/ai/suggest-reply"
+  - "3 Conversas em tempo real com pausa/religar da IA por cliente (PATCH /api/crm/attendance/{phone}/ai-toggle)"
+  - "4 Teste seguro (homologação): o mesmo cartão do Atendimento Virtual; consumo de mensagens Meta quando o canal for Meta"
+  - "5 Últimas respostas da IA: histórico real (GET /api/crm/ai/history), no lugar do histórico fictício"
+  - "Removidos wwwroot/mocks/mock-ai.js, o script no index.html e a lógica do copiloto fictício; menu e título agora dizem Assistente IA; módulo marcado como Real"
+  - "Mesma escala visual do Atendimento Virtual (att-page); crm-ai.test.js reescrito; 207 de frontend verdes"
+
+notes:
+  - "Limite conhecido: o teste usa o endpoint genérico de sugestão de resposta e responde uma mensagem por vez, sem memória e sem aplicar as regras de horário/frete da empresa; a resposta real no WhatsApp vem do fluxo n8n com assistant-context. Próximo passo possível: um endpoint de simulação que monte o mesmo prompt do assistant-context."
+  - "CSS antigo do copiloto (.ai-prompt-box, .ai-insight-card...) ficou sem uso e pode ser removido depois."

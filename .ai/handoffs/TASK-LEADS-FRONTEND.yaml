@@ -1,0 +1,27 @@
+task_id: "TASK-LEADS-FRONTEND"
+builder: "codex"
+timestamp: "2026-10-12T16:20:00Z"
+git:
+  branch: "develop"
+  base_commit: "79cbae5"
+  head_commit: "0a2a443"
+scope:
+  module: "LeadsAndContacts"
+  files:
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 2
+builder_validation:
+  syntax: "PASS - node --check wwwroot/app.js"
+  build: "PASS - Release solution build, 0 warnings, 0 errors"
+  smoke_test: "Reviewed lead create, detail, conversion payload and directory tab routing; browser session not exercised"
+known_contract_limits:
+  - "UpdateLead does not accept Source; existing lead origin is shown read-only in edit form"
+  - "OrganizationName is sent as null when blank so conversion does not create an organization"
+qa_expectations_for_jules:
+  checks_required:
+    - "Create lead without company and with each source option; verify list and detail"
+    - "Convert a lead with CompanyName populated but OrganizationName blank; verify no Organization is created"
+    - "Verify legacy contacts, organizations and opportunities URLs remain reachable"

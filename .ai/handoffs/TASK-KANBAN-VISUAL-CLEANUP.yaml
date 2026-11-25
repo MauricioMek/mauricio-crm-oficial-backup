@@ -1,0 +1,35 @@
+task_id: "KANBAN-VISUAL-CLEANUP"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-15T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "8d18d2d"
+  head_commit: "43b10f8"
+scope:
+  module: "CrmPipelineFrontend"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+    - "docs/sql/cleanup-legacy-pipelines-dev.sql"
+changes:
+  - "Columns carry stage-step-N classes with accents: Novo sky, Qualificacao amber, Proposta violet, Fechamento emerald."
+  - "Header: structured bar, stage name 1rem/600 with colored dot, total below, count badge, per-stage + button."
+  - "Cards: person/building icons for lead-contact/organization, stronger title, softer hover. Empty drop hint gets an icon and dashed border."
+  - "renderPipeline lists only active pipelines (list(true))."
+data_changes:
+  - "Local dev DB only, via docs/sql/cleanup-legacy-pipelines-dev.sql (no deletes): pipeline 4c1532d6... renamed to 'Pipeline Comercial', stage TEste renamed to Qualificacao and orders set to Novo,Qualificacao,Proposta,Fechamento; pipeline 27d06256... ('Teste 2') deactivated. Both still hold 1 opportunity each."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: node --check app.js; dotnet test M2K.UnitTests 114/114"
+  smoke_test: "PASS: node --test tests/frontend 76/76. Not viewed in a browser."
+open_items:
+  - "The 'Teste 2' opportunity is no longer reachable from the board because its pipeline is inactive; reactivate or move it if needed."
+  - "Light-theme look of the new header not visually verified."
+qa_expectations_for_jules:
+  checks_required:
+    - "Four columns show distinct accents and readable headers in dark and light themes; no stray 'TEste' text."
+    - "Drag between columns still recalculates counts and totals; + per column and + Negocio open the form with the stage preselected."

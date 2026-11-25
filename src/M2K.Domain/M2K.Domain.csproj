@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Core\Foundation.Core.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Domain\Foundation.Domain.csproj" />
+    <ProjectReference Include="..\..\..\Foundation\src\Foundation.Access\Foundation.Access.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

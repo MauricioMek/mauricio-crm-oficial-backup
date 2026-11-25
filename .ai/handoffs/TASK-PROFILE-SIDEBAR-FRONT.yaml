@@ -1,0 +1,36 @@
+task_id: "PROFILE-SIDEBAR-FRONT"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-19T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "b5182e1"
+  head_commit: "52caad5"
+scope:
+  module: "CrmShellFrontend"
+  controllers_touched: []
+  domain_entities: []
+  assets_touched:
+    - "wwwroot/app.js"
+    - "wwwroot/app.css"
+    - "tests/frontend/crm-shell-navigation.test.js"
+changes:
+  - "Component 1: sidebar header renders tenant logo (http/https only) or initials badge, tenant name and plan label; static 'M2K CRM OS' removed."
+  - "Component 2: #sidebarCollapseBtn toggles .collapsed (72px, desktop >900px only), persisted in localStorage key crm-sidebar-collapsed; nav items get their label as tooltip while collapsed."
+  - "Component 3 (read-only): footer profile is a button that opens Views.openProfileModal with tabs Meus dados / Empresa / Plano (colors, theme, logo, included modules)."
+  - "Component 4 (dashboard catalog link banner) was already in the working tree and was committed separately as b5182e1."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS: node --check app.js; dotnet test M2K.UnitTests 116/116"
+  smoke_test: "PASS: node --test tests/frontend 83/83. Not viewed in a browser."
+open_items:
+  - "Profile/company editing and password change are NOT implemented: the backend has no tenant self-service endpoint (only /api/admin/tenants/{id}/branding for PlatformAdmin, and no profile/password endpoint). Needs backend with RBAC first. The modal says branding is managed by the platform admin."
+  - "Plan limits (user count) and renewal date are not exposed by the API, so the Plano tab shows plan and included modules only."
+  - "Avatar photo upload not implemented (no API)."
+  - "The catalog banner links to /c/{slug}; catalog.html exists but its behaviour was not reviewed here."
+qa_expectations_for_jules:
+  checks_required:
+    - "Tenant users see their company name/logo/plan in the sidebar; PlatformAdmin sees 'Platform Admin' without plan badge."
+    - "Collapse button shrinks the sidebar to 72px on desktop, state survives reload, hidden on mobile where the drawer is used."
+    - "Clicking the user name/avatar opens the profile modal; logout button still logs out."

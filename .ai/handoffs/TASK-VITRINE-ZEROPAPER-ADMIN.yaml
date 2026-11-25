@@ -1,0 +1,26 @@
+task: TASK-VITRINE-ZEROPAPER-ADMIN
+agent: claude (builder)
+date: 2026-11-04
+summary: >
+  Tela /app/products (Vitrine & Cardapio) redesenhada. Corrige o estado travado de produtos sem categoria com o card
+  "Sem Categoria" e refaz cabecalho, metricas, grade de categorias, categoria aberta e modais no padrao Zero Paper.
+files: [wwwroot/app.js, wwwroot/app.css, wwwroot/index.html (cache-bust), tests/frontend/public-catalog.test.js (asserts atualizados)]
+fixed_bug:
+  - Produtos sem categoryId (ou com categoria inexistente) agora aparecem num card "Sem Categoria" com contagem real (N itens · M visiveis),
+    aviso e botao Abrir. Dentro: switch iOS, Editar (seletor de categoria) e foto. Ao categorizar o ultimo item o card some sozinho.
+  - Reproduzido no banco de dev com SQL (5 itens, 0 categorias) e restaurado ao estado original ao final.
+ui:
+  - Cabecalho: titulo + subtitulo, botao primario "Link do Cardapio" e secundario "Aparencia"; familia unica de botoes (.vit-btn).
+  - Metricas: Categorias, Produtos, Visiveis no Cardapio e "Sem Foto" (chip de aviso que abre o upload em lote).
+  - Link do Cardapio: QR gerado NO NAVEGADOR (gerador proprio, sem servico externo; verificado com leitor zxing em 4 tamanhos),
+    link /c/{slug} com Copiar, Abrir em nova aba e Baixar QR (PNG).
+  - Aparencia: so a cor de destaque (o catalogo publico e sempre claro); tema preservado no PUT.
+  - Categoria: criar/editar com foto, visivel/oculta e excluir (itens vao para "Sem Categoria").
+  - Produto: campo Categoria virou seletor (inclui "+ Nova categoria"); busca de itens (#productSearchInput) mantida.
+verified (navegador, instancia 5298 do usuario): card Sem Categoria, abrir, editar/categorizar ate o card sumir, criar/excluir categoria,
+  upload em lote (5 -> 4), modal do link com QR, aparencia, mobile 375 sem overflow, tema claro. Frontend: 113/113.
+notes:
+  - Atualizar um produto (inclusive enviar foto) vincula/cria a categoria pelo nome no backend (CategoryLinker); por isso itens com nome
+    legado "Teste" aparecem como "(criar categoria)" no seletor.
+  - Nenhum teste novo (regra do usuario); so ajustei asserts existentes de public-catalog.test.js que a reescrita do catalogo publico quebrou.
+not_done: Adicionais/opcionais com acrescimo no catalogo publico (nao ha modelo de dados no backend).

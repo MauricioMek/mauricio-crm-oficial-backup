@@ -1,0 +1,33 @@
+task_id: "TASK-CATALOG-CONTEXT-CHIPS-001"
+builder: "codex"
+timestamp: "2026-11-11T15:46:07Z"
+git:
+  branch: "agent/antigravity"
+  base_commit: "b6af54e"
+  head_commit: "e7009a4"
+  delivery_target: "origin/develop"
+scope:
+  module: "PublicCatalog"
+  files_touched:
+    - "wwwroot/catalog.js"
+    - "wwwroot/catalog.html"
+    - "wwwroot/index.html"
+    - "tests/frontend/public-catalog.test.js"
+  delivered:
+    - "Chips de serviços agora descrevem agendamento, modalidades reais e duração."
+    - "Retirada e entrega aparecem somente no Catálogo de Produtos."
+    - "Cache bust atualizado para entregar o conteúdo corrigido imediatamente."
+assessment:
+  declared_risk: "LOW"
+  suggested_qa_level: 1
+builder_validation:
+  build: "PASS - 0 errors; 20 existing Money deprecation warnings after full rebuild"
+  frontend_tests: "PASS - 210/210 tests/frontend/*.test.js"
+  javascript_syntax: "PASS - node --check wwwroot/catalog.js"
+  smoke_test: "PASS - Serviços and Produtos inspected and alternated in Browser in-app."
+  design_qa: "PASS - design-qa.md; no remaining P0/P1/P2."
+qa_expectations_for_jules:
+  checks_required:
+    - "Confirm services never display pickup or delivery descriptions."
+    - "Confirm product mode still displays configured pickup and delivery estimates."
+    - "Confirm modality summary reflects the active service catalog data."

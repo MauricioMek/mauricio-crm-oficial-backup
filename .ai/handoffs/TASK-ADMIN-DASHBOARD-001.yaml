@@ -1,0 +1,25 @@
+task_id: "TASK-ADMIN-DASHBOARD-001"
+builder: "codex"
+timestamp: "2026-10-08T21:20:00Z"
+git:
+  branch: "develop"
+  base_commit: "b2f30fa"
+  head_commit: "see AI-WORK-LOG.md"
+scope:
+  module: "SuperAdminDashboard"
+  controllers_touched:
+    - "Controllers/Admin/AdminTenantController.cs"
+  domain_entities: []
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 2
+builder_validation:
+  build: "PASS: dotnet build M2K n8n Saas.sln -c Release --no-restore; 0 errors, 0 warnings"
+  smoke_test: "PASS: node --check wwwroot/app.js; browser validation left to human on develop"
+  migration: "PASS: dotnet ef database update applied 20261008204919_TenantThemeMode to local development database"
+qa_expectations_for_jules:
+  checks_required:
+    - "Verify /api/admin/metrics rejects non-PlatformAdmin callers and counts real tenants."
+    - "Verify tenant search/filter, create drawer, branding preview and OTP tab."
+    - "Verify the admin palette remains dark/green after tenant color and theme changes."
+    - "Verify no client-credential reveal/reset endpoint was introduced."

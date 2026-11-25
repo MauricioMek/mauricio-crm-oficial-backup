@@ -1,0 +1,41 @@
+task: TASK-PROFILE-FULLWIDTH-REDESIGN
+title: "Redesign Completo da Página de Perfil e Empresa: Layout Full-Width e Abas Independentes"
+date: 2026-11-06
+author: antigravity
+target_agent: cursor / claude
+
+skills:
+  - .ai/skills/frontend-workspace/SKILL.md
+  - .ai/skills/m2k-catalog-zeropaper-ux/SKILL.md
+
+context: >
+  A tela de Perfil (/app/profile) foi renderizada em uma coluna estreita e desproporcional (max-width: 860px),
+  com as seções de Perfil e Empresa misturadas na mesma tela (apesar das abas no topo),
+  inputs de senha desordenados e moldura de avatar gigante com iniciais minúsculas perdidas.
+  É mandatório redesenhar a tela com layout full-width e abas verdadeiras que isolam Perfil de Empresa.
+
+objectives:
+  1_layout_fullwidth_e_dashboard_moderno:
+    - Remover max-width: 860px estreito de .pf. O container deve ocupar a largura total do CRM (max-width: 1300px ou 100%) com espaçamentos fluidos e cartões elegantes.
+  2_abas_verdadeiras_e_isoladas:
+    - Ao selecionar 'Meu Perfil', exibe EXCLUSIVAMENTE o painel do usuário. O painel da empresa fica completamente oculto (hidden).
+    - Ao selecionar 'Minha Empresa', exibe EXCLUSIVAMENTE o painel da empresa.
+    - Persistir ou manter a troca de abas instantânea e sem vazamento de conteúdo entre elas.
+  3_hierarquia_da_aba_meu_perfil:
+    - Card de Identidade: Avatar proporcional (88x88px squircle) preenchido pela foto/iniciais, com botões 'Enviar foto' e 'Remover foto' alinhados horizontalmente.
+    - Grid de Dados Pessoais: Nome completo e E-mail em campos bem proporcionados.
+    - Card Separado de Segurança da Conta:
+        - Título 'Segurança e Senha'.
+        - Campos 'Senha atual' e 'Nova senha' organizados, com botão dedicado 'Atualizar Senha'.
+    - Botão 'Sair da Conta' no final, em estilo minimalista de perigo (vermelho outline).
+  4_hierarquia_da_aba_minha_empresa:
+    - Card de Marca: Logo com moldura proporcional, botões 'Enviar logo' e 'Remover logo'.
+    - Grid de Informações: Nome da empresa e WhatsApp oficial.
+    - Identidade Visual:
+        - Seletor de cor da marca com prévia visual dos botões do catálogo e do app.
+        - Seletor de Tema do App (Pills com ícones Sol ☀️ e Lua 🌙).
+    - Catálogo da Empresa: Card destacando a URL pública do catálogo com botão 'Copiar Link' e 'Abrir Catálogo ↗'.
+  5_governance_and_tests:
+    - dotnet test 100% verde (184 testes).
+    - Testes de frontend cobrindo a alternância de abas de perfil e ausência de overlap de seções.
+

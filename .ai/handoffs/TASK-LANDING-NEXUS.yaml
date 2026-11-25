@@ -1,0 +1,45 @@
+task_id: "LANDING-NEXUS"
+builder: "claude-sonnet-5-5"
+timestamp: "2026-10-14T00:00:00Z"
+git:
+  branch: "develop"
+  base_commit: "337a157"
+  head_commit: "4dbd552"
+scope:
+  module: "LandingAndPublicForms"
+  controllers_touched:
+    - "Controllers/PublicFormsController.cs"
+  domain_entities: []
+  assets_touched:
+    - "wwwroot/index.html"
+    - "Program.cs"
+    - "src/M2K.Application/Features/Forms/Public/SubmitPublicForm/SubmitPublicFormCommand.cs"
+    - "docs/integracao-landing-pages.md"
+    - "tests/frontend/frontend-auth-shell.test.js"
+notes:
+  - "Phase 1 did NOT add POST /api/public/leads: the existing /api/public/forms/{token}/submit already creates leads with the tenant resolved from the token. A tenantId in the body would violate m2k-core.md (payload must never declare TenantId)."
+  - "No migration."
+changes:
+  - "Landing: new M2K Nexus hero (CSS Kanban mockup with fictitious data), 4 pillars, niche tabs, demo form, footer; header/drawer links and brand updated; ROI calculator and engineering-internal copy removed."
+  - "Demo form posts to /api/public/forms/{token}/submit; token read from meta m2k-lead-form-token; empty token falls back to WhatsApp. Honeypot field included."
+  - "Public submit: Lead.Source = web_form, message stored as Notes, payload limits (30 fields / 100 key / 2000 value)."
+  - "Program.cs: CORS policy and per-IP rate limit policy public-forms (config PublicForms:RateLimitPerMinute, default 30), applied to PublicFormsController."
+  - "frontend-auth-shell test asserts updated to the Nexus title/brand."
+assessment:
+  declared_risk: "MEDIUM"
+  suggested_qa_level: 3
+builder_validation:
+  build: "PASS: web project built to alternate OutDir: 0 warnings, 0 errors"
+  smoke_test: "PASS: dotnet test M2K.UnitTests 112/112; node --test tests/frontend 73/73; inline landing script node --check OK; tag balance checked. Not viewed in a browser."
+open_items:
+  - "Set meta m2k-lead-form-token in wwwroot/index.html to the token of a form created in the platform tenant (needs fields nome/email/whatsapp required as desired). Until then the form falls back to WhatsApp."
+  - "wa.me/5511999999999 is the pre-existing placeholder number."
+  - "Old landing CSS (~900 lines in index.html) is now mostly dead and can be pruned."
+  - "Phase 3 (lead-capture.js SDK, per-tenant landing setting) not done."
+  - "Landing visuals (responsive layout, mockup) were not checked in a browser."
+qa_expectations_for_jules:
+  checks_required:
+    - "Anonymous POST to /api/public/forms/{token}/submit: lead created with Source web_form, tenant from token, message in Notes; >30 fields or >2000-char value returns 400; 31st request/min per IP returns 429."
+    - "Cross-origin preflight/POST from another origin succeeds only for GET/POST with Content-Type; no credentials."
+    - "Inactive or unknown token returns 404 and creates nothing."
+    - "Landing renders at 375px/desktop, drawer links scroll to sections, Entrar goes to /login, form success/error states."

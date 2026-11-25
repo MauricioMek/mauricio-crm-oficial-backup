@@ -1,0 +1,16 @@
+task: TASK-LIGHT-THEME-CONTRAST-DONE
+title: "Contraste AA no tema claro: sidebar ativa, badges e card do usuário"
+date: 2026-11-06
+author: claude
+source_task: TASK-LIGHT-THEME-CONTRAST-AND-INFO-SEPARATION
+status: done
+
+delivered:
+  - "tokens.css (light): --nav-active-text #065f46, --nav-active-bg, --badge-real-* (#166534 sobre #dcfce7, borda #86efac) e --badge-plan-* (#92400e sobre #fef3c7, borda #fde68a)"
+  - "app.css (bloco no fim): .crm-nav-item.active e seu svg com texto/traço escuro, fundo 12% da marca sobre branco e borda 35%; .badge-real e .badge-plan legíveis; .user-profile-card branco com borda --line, nome #0f172a peso 700 e tenant #334155"
+  - "tests/frontend/light-theme-contrast.test.js calcula as razões WCAG dos pares (>= 4.5:1), inclusive o item ativo sobre marcas muito claras (#ffeb3b, #00e5ff, #ffffff), e proíbe --brand-300/400 nessas regras"
+
+notes:
+  - "Desvio consciente: o texto do item ativo usa var(--nav-active-text, #065f46) em vez de var(--brand-700): --brand-700 deriva da cor secundária do cliente e ficaria abaixo de 4.5:1 com marcas claras. Mesmo valor padrão pedido (#065f46)."
+  - "Verificado no navegador em 5298 com data-theme=light: cores computadas batem com o especificado (as transições do tema precisam terminar antes de medir)."
+  - "O bloco de CSS foi commitado sobre o HEAD; o CSS da página de perfil (.pf-*) de outro agente ficou de fora."
