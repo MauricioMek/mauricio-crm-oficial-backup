@@ -1,84 +1,72 @@
 # ACADEMIA M2K — AULA PILOTO 01
-## Conhecendo o M2K CRM: visão geral e primeiros caminhos
+## Conhecendo o M2K Nexus
 
-**Status:** piloto de conteúdo — não publicado no player  
-**Público:** proprietário, gestor e operador iniciante  
-**Duração-alvo:** 04:40 (280 segundos)  
-**Formato:** captura real do CRM + narração PT-BR + legendas WebVTT  
-**Objetivo:** ao final, a pessoa deve saber reconhecer o painel, localizar os principais grupos de trabalho e entender o caminho básico de navegação.
+**Status:** roteiro revisado para o piloto; ainda não publicado no player  
+**Duração-alvo:** 03:15 (195 segundos), compatível com a duração exibida no catálogo atual  
+**Formato:** captura real da tela + narração em português brasileiro + legendas WebVTT  
+**Objetivo:** apresentar a organização visual do CRM e ensinar o aluno a reconhecer o painel, os grupos do menu e os principais elementos que aparecem na tela.
 
-> **Regra de produção:** gravar a interface real da versão local funcional. Não usar telas simuladas, nomes de módulos que não existam ou dados de clientes reais. Antes da gravação, confirmar visualmente os nomes e a ordem dos itens do menu. Usar dados demonstrativos sem informações pessoais.
+> **Limite desta versão:** o print enviado confirma os nomes visíveis nesta tela, mas não comprova o funcionamento interno de cada recurso. A narração deve apresentar o que está visível sem prometer comportamentos que ainda não foram demonstrados.
 
----
+## Direção visual e de áudio
 
-## Direção didática e visual
-
-- Tela em 1920×1080, proporção 16:9, zoom do navegador em 100%.
-- Cursor ampliado e suave; destacar o alvo com contorno discreto âmbar e uma etiqueta curta. Evitar retângulo verde gigante.
-- Quando uma área for apresentada, manter a tela parada tempo suficiente para leitura.
-- Alternar captura de tela real com cartões explicativos simples, sem cobrir os controles.
-- Narração em português brasileiro, voz natural, ritmo calmo (aprox. 125–135 palavras/minuto).
-- Não acelerar a tela para caber na duração. A duração deve acompanhar a explicação.
-- Legendas sempre sincronizadas com a fala; não deixar uma legenda genérica ocupando vários minutos.
-- Não mostrar senhas, tokens, telefones ou dados reais.
+- Formato 16:9, 1920×1080, 30 fps.
+- Usar captura da interface real, sem telas inventadas.
+- Narração em português brasileiro, voz natural, ritmo calmo e didático.
+- Cursor suave, com halo discreto e contorno âmbar fino no elemento citado.
+- Não usar moldura verde grande nem caixa de texto cobrindo o conteúdo.
+- Mostrar um elemento por vez e deixar tempo para o aluno observar.
+- Legendas curtas, em até duas linhas, sincronizadas com a fala.
+- Não exibir senhas, tokens, telefones ou dados reais.
 
 ## Roteiro cronometrado
 
 ### Cena 1 — Boas-vindas (00:00–00:20)
-**Tela:** abertura limpa com a marca M2K e, em seguida, a tela inicial real do CRM.  
-**Ação:** pausa de 2 segundos; cursor aponta para o título do painel sem clicar.  
+**Tela:** abertura curta com a marca Academia M2K; em seguida, mostrar a tela do CRM.
+**Ação:** deixar a tela limpa, sem caixa de texto sobre o centro.
 **Narração:**
-“Olá! Seja bem-vindo à Academia M2K. Nesta primeira aula, vamos fazer um reconhecimento geral do CRM. A ideia é simples: entender onde você está, para que serve cada área principal e como encontrar as funções mais usadas no dia a dia. Não precisa decorar tudo agora. Vamos percorrer a ferramenta com calma.”
+“Olá! Seja bem-vindo à Academia M2K. Nesta aula, vamos conhecer a organização visual do M2K Nexus. Você vai identificar o painel principal, reconhecer os grupos do menu e entender por onde começar a navegar. Vamos com calma, sem precisar decorar tudo de uma vez.”
 
-### Cena 2 — O painel inicial (00:20–00:55)
-**Tela:** painel inicial real. Enquadrar o conteúdo principal; não inventar indicadores.  
-**Ação:** apontar, um por vez, apenas para cards e informações que realmente estejam visíveis na instalação gravada.  
+### Cena 2 — Reconhecendo a tela (00:20–00:50)
+**Tela:** enquadramento geral da interface que aparece no print.
+**Ação:** destacar primeiro a área central e depois o menu lateral.
 **Narração:**
-“Esta é a tela inicial. Pense nela como um ponto de partida para acompanhar a operação. Os indicadores e avisos disponíveis dependem dos dados cadastrados e das permissões do seu usuário. Por isso, se algum número aparecer zerado em uma conta nova, não significa necessariamente que exista um erro: pode ser apenas que ainda não houve movimentação registrada. Hoje, nosso foco é aprender a navegar. Nas próximas aulas, vamos entrar em cada recurso e mostrar como alimentar essas informações.”
+“Observe que a tela está dividida em áreas. À esquerda fica o menu, que reúne os caminhos para acessar os recursos. Na região central aparecem os painéis e informações da operação. Na parte superior ficam os controles gerais da plataforma. Por enquanto, nosso objetivo é reconhecer onde cada coisa está localizada.”
 
-### Cena 3 — Menu e organização (00:55–01:35)
-**Tela:** menu lateral real, em enquadramento legível.  
-**Ação:** mover o cursor lentamente pelos grupos visíveis, sem clicar em sequência rápida. Pausar em Leads, Contatos, Oportunidades/Pipeline, Agenda/Tarefas e demais itens somente se estiverem presentes no menu real.  
+### Cena 3 — Menu lateral e grupos (00:50–01:35)
+**Tela:** menu lateral legível, aproximando sem cortar os nomes.
+**Ação:** apontar lentamente para os itens que estão visíveis no print: Pedidos ao Vivo, Agenda ao Vivo, Caixa Diário, WhatsApp IA e Catálogo e Vendas. Só abrir uma área se a tela real estiver disponível e confirmada durante a gravação.
 **Narração:**
-“À esquerda fica o menu de navegação. É por ele que você acessa as áreas do sistema. No trabalho comercial, você vai encontrar recursos para organizar leads, manter o cadastro de contatos e acompanhar oportunidades no funil. Também existem áreas de apoio à rotina, como agenda e tarefas, além dos recursos adicionais habilitados para a sua empresa. Os nomes e as opções podem variar conforme o perfil de acesso e a configuração contratada. Se você não visualizar algum item, consulte o administrador da sua conta.”
+“No menu lateral, esta versão mostra a área de Operação ao Vivo, com Pedidos ao Vivo, Agenda ao Vivo, Caixa Diário e WhatsApp IA. Mais abaixo aparece o grupo Catálogo e Vendas. Esses nomes ajudam a localizar os assuntos dentro do sistema. Nesta primeira aula, estamos apenas identificando os caminhos. Nas aulas específicas, vamos demonstrar cada recurso com mais detalhes.”
 
-### Cena 4 — Como pensar o fluxo de trabalho (01:35–02:25)
-**Tela:** abrir, um de cada vez, as telas reais de Leads, Contatos e Pipeline/Oportunidades, apenas se os menus confirmarem esses nomes.  
-**Ação:** em cada tela, destacar o título e a área central; não criar nem alterar registros nesta aula.  
+### Cena 4 — Painéis e informações (01:35–02:15)
+**Tela:** destacar os cartões que aparecem na imagem: Faturamento Hoje, Pedidos ao Vivo, WhatsApp Inteligente e Caixa do Dia.
+**Ação:** destacar um cartão por vez. Não afirmar que os valores são reais; usar dados de demonstração ou ocultar informações sensíveis.
 **Narração:**
-“Uma forma fácil de entender o CRM é acompanhar o caminho de um relacionamento comercial. Primeiro, uma pessoa interessada pode entrar como lead. Depois, você registra ou completa as informações do contato. Quando existe uma negociação em andamento, acompanha essa oportunidade no pipeline, também chamado de funil de vendas. Assim, a equipe consegue visualizar em que etapa cada negociação está e qual deve ser a próxima ação. Nesta aula estamos apenas reconhecendo as telas. O cadastro e a movimentação dos registros serão demonstrados passo a passo nas aulas específicas.”
+“Na área central, aparecem cartões com informações resumidas. No exemplo da tela, vemos Faturamento Hoje, Pedidos ao Vivo, WhatsApp Inteligente e Caixa do Dia. Eles ajudam a visualizar informações importantes sem precisar abrir cada área. Os números e status exibidos podem depender dos dados cadastrados e da configuração da conta. Por isso, nesta aula, vamos observar a organização da tela, sem interpretar valores específicos.”
 
-### Cena 5 — Agenda, tarefas e acompanhamento (02:25–03:05)
-**Tela:** abrir Agenda e/ou Tarefas conforme existirem na versão gravada.  
-**Ação:** mostrar a tela sem expor compromissos reais. Se não houver dados de demonstração, usar a tela vazia e explicar.  
+### Cena 5 — Como navegar com segurança (02:15–02:50)
+**Tela:** mostrar o menu e, se confirmado na gravação, abrir uma área e retornar ao painel.
+**Ação:** fazer apenas uma navegação demonstrativa, sem criar, editar ou excluir registros.
 **Narração:**
-“Além de organizar os contatos e as oportunidades, é importante não perder o próximo passo. A agenda e as tarefas ajudam a lembrar retornos, reuniões e atividades que precisam ser concluídas. Uma boa prática é terminar cada atendimento definindo uma próxima ação: por exemplo, retornar o contato amanhã ou enviar uma proposta. Dessa maneira, o CRM deixa de ser apenas uma lista de nomes e passa a apoiar a rotina da equipe.”
+“Quando quiser acessar uma função, localize primeiro o nome dela no menu e selecione com calma. Para voltar, utilize o caminho de retorno disponível na própria tela ou o menu principal. Evite clicar em opções de cadastro, edição ou exclusão enquanto estiver apenas conhecendo o sistema. A prática dessas operações ficará para as próximas aulas.”
 
-### Cena 6 — Ajuda, atalhos e orientação (03:05–03:45)
-**Tela:** demonstrar Ctrl+K somente se o atalho estiver funcional na versão gravada. Mostrar a Academia M2K se estiver acessível no menu.  
-**Ação:** pressionar Ctrl+K, digitar um termo neutro, abrir a opção apenas se o comportamento for confirmado; depois retornar à Academia.  
+### Cena 6 — Recapitulação (02:50–03:15)
+**Tela:** retornar à visão geral; exibir as palavras Painel, Menu e Navegação.
+**Ação:** destacar cada palavra e encerrar com a marca Academia M2K.
 **Narração:**
-“Para encontrar funções com mais rapidez, esta versão também pode oferecer uma busca rápida por atalho. Vamos testar o Ctrl mais K na tela. Se estiver habilitado para o seu perfil, você poderá localizar áreas sem percorrer todo o menu. E quando surgir uma dúvida, volte à Academia M2K para consultar as aulas disponíveis. Se o atalho não estiver ativo na sua instalação, use normalmente o menu lateral.”
+“Pronto! Nesta primeira aula, você reconheceu a divisão da tela, identificou os grupos do menu e observou os cartões do painel. O próximo passo é aprender a acessar a plataforma e conhecer as configurações básicas da sua conta. Assista às aulas na ordem e pratique primeiro com dados de demonstração. Até a próxima!”
 
-### Cena 7 — Recapitulação e próximo passo (03:45–04:40)
-**Tela:** retornar ao painel inicial; exibir resumo visual com quatro palavras: Painel, Menu, Relacionamentos, Próxima ação.  
-**Ação:** cursor aponta para cada palavra no cartão final; encerrar com a marca Academia M2K.  
-**Narração:**
-“Vamos recapitular. O painel é o ponto de partida. O menu lateral leva você às áreas do sistema. Leads, contatos e oportunidades ajudam a organizar o relacionamento comercial. Agenda e tarefas ajudam a manter os próximos passos em dia. Você não precisa aprender tudo de uma vez: assista às aulas na ordem, pratique com dados de demonstração e só depois utilize os recursos na operação real. Na próxima aula, vamos mostrar como acessar sua conta e conhecer as configurações básicas do perfil. Até lá!”
+## Checklist de aprovação
 
----
-
-## Checklist de aprovação do piloto
-
-- [ ] Todas as telas foram capturadas na versão real do CRM.
-- [ ] Os nomes dos menus narrados correspondem ao que aparece na gravação.
+- [ ] A duração final fica próxima de 03:15.
+- [ ] Os nomes narrados correspondem exatamente aos nomes que aparecem na captura.
+- [ ] O vídeo usa somente telas reais e não inventa funcionalidades.
+- [ ] A narração, o cursor e as legendas permanecem sincronizados.
+- [ ] O destaque é discreto e não cobre informações importantes.
 - [ ] Nenhum dado pessoal, senha ou token aparece.
-- [ ] A narração dura aproximadamente 04:40, sem acelerar artificialmente.
-- [ ] O cursor e os destaques apontam exatamente para o elemento citado.
-- [ ] As legendas foram testadas do início ao fim no player.
-- [ ] A aula foi assistida em desktop e em tela menor.
-- [ ] A gravação final foi aprovada antes de replicar o padrão para outras aulas.
+- [ ] A aula foi assistida do início ao fim antes de qualquer publicação.
 
 ## Nota técnica
 
-Este arquivo é o roteiro mestre do piloto. Ele não substitui o vídeo final: a captura de tela, a gravação/geração da voz e a renderização do MP4 ainda precisam ser produzidas e revisadas. Não conectar este piloto ao catálogo ativo até a aprovação.
+Este arquivo contém o roteiro revisado do piloto. O vídeo MP4 ainda precisa ser capturado, narrado, montado e revisado. O player atual mostra 03:15 para esta aula; por isso, a versão piloto mantém essa duração como referência. Não alterar o catálogo ativo nem substituir o vídeo atual antes da aprovação.
