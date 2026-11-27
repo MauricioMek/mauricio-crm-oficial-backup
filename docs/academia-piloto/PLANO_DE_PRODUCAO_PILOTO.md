@@ -1,38 +1,44 @@
 # Pacote de produção — Piloto Academia M2K / Aula 01
 
-## Entregáveis do piloto
-1. Roteiro mestre: `AULA_01_CONHECENDO_M2K_CRM.md`
-2. Legendas sincronizadas: `AULA_01_CONHECENDO_M2K_CRM.vtt`
-3. Este plano de gravação e controle de qualidade.
+## Referência visual recebida
+O print enviado mostra o player da Academia M2K com a aula “Conhecendo o M2K Nexus”, duração exibida de 03:15, e uma tela de demonstração com estes rótulos visíveis:
+- Menu: Pedidos ao Vivo, Agenda ao Vivo, Caixa Diário, WhatsApp IA e Catálogo e Vendas.
+- Cartões: Faturamento Hoje, Pedidos ao Vivo, WhatsApp Inteligente e Caixa do Dia.
 
-## Padrão audiovisual proposto
+Esses rótulos podem ser usados no roteiro. O print, sozinho, não confirma o comportamento interno dos recursos; a gravação não deve inventar ações ou resultados.
+
+## Entregáveis
+1. Roteiro mestre: `AULA_01_CONHECENDO_M2K_CRM.md`
+2. Legendas WebVTT: `AULA_01_CONHECENDO_M2K_CRM.vtt`
+3. Este plano de captura e controle de qualidade.
+
+## Padrão audiovisual
 - 1920×1080, 30 fps, 16:9.
-- Captura limpa do navegador, sem abas pessoais ou notificações.
-- Narração PT-BR, tom acolhedor e didático, 125–135 palavras por minuto.
-- Música opcional muito baixa; priorizar inteligibilidade da voz.
-- Cursor com halo discreto e destaque âmbar fino; sem moldura verde grande.
-- Zoom apenas quando necessário, com transição suave e sem cortar rótulos.
-- Legendas em até duas linhas, alto contraste, respeitando a fala.
-- Pausas curtas após cada ação para o aluno observar a interface.
+- Narração PT-BR, clara, acolhedora e sem pressa.
+- Cursor com halo discreto e contorno âmbar fino.
+- Não usar caixa grande cobrindo a tela nem moldura verde exagerada.
+- Legendas de até duas linhas, sincronizadas com a fala.
+- Pausas curtas para o aluno observar cada área.
+- Sem dados pessoais, senhas, tokens ou notificações particulares.
 
 ## Plano de captura
-| Trecho | Captura necessária | Verificação antes de gravar |
+
+| Tempo | Captura | Cuidados |
 |---|---|---|
-| 00:00–00:20 | Marca e painel inicial | Confirmar que a tela inicial abre sem erro |
-| 00:20–00:55 | Painel inicial | Narrar apenas cards/indicadores realmente visíveis |
-| 00:55–01:35 | Menu lateral | Conferir nomes e permissões na conta usada |
-| 01:35–02:25 | Leads, Contatos, Pipeline | Confirmar rotas e títulos reais; não criar registros |
-| 02:25–03:05 | Agenda e Tarefas | Usar dados fictícios ou tela vazia |
-| 03:05–03:45 | Busca rápida e Academia | Testar Ctrl+K; se não funcionar, não simular |
-| 03:45–04:40 | Painel e cartão-resumo | Garantir leitura do resumo e encerramento |
+| 00:00–00:20 | Abertura e visão geral | Evitar texto sobre o centro da tela |
+| 00:20–00:50 | Divisão da interface | Mostrar menu, área central e topo |
+| 00:50–01:35 | Menu lateral | Usar somente os rótulos confirmados no print |
+| 01:35–02:15 | Cartões do painel | Ocultar dados sensíveis; não interpretar números |
+| 02:15–02:50 | Navegação simples | Só demonstrar ações confirmadas; não editar dados |
+| 02:50–03:15 | Recapitulação | Retornar à visão geral e encerrar |
 
-## Critérios objetivos para aprovar
-- Duração final entre 04:30 e 04:55.
-- Nenhuma divergência entre narração, cursor, legenda e tela.
-- Sem telas fictícias ou módulos não confirmados.
-- Áudio inteligível, sem cortes de sílabas ou silêncio excessivo.
-- Legendas revisadas em pelo menos três pontos: início, meio e fim.
-- O vídeo deve continuar compreensível sem áudio, graças às legendas e aos títulos de cena.
+## Critérios de aprovação
+- Duração final próxima de 03:15, coerente com o catálogo atual.
+- Fala, legenda, cursor e tela sincronizados.
+- Nenhum recurso ou comportamento inventado.
+- Áudio inteligível, sem cortes ou pausas excessivas.
+- Destaques discretos e sem encobrir a interface.
+- Revisão completa antes de substituir ou publicar qualquer vídeo.
 
-## Limite deste commit
-Este pacote contém roteiro e legendas do piloto. Não altera o JavaScript, CSS, player, banco de dados nem o catálogo ativo da Academia. O MP4 só deve ser produzido depois de capturar a interface real e validar os caminhos de navegação.
+## Limite desta etapa
+O pacote contém roteiro, legendas e plano. Ainda não existe MP4 final. A captura da interface, a gravação da voz, a montagem e a revisão do vídeo continuam pendentes. O conteúdo permanece isolado na branch `academia-piloto-aula1`; não foi alterado o catálogo ativo nem o código do CRM.
